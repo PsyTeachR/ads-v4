@@ -81,3 +81,7 @@ glossary_table <- function(as_kable = TRUE) {
 #   }
 # }
 # registerS3method("knit_print", "data.frame", knit_print.data.frame)
+
+# fixed seed so random examples and shuffled MCQ options are the same
+# on every render (each chapter renders in its own R session)
+set.seed(8675309)
