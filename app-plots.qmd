@@ -18,10 +18,12 @@ library(tidytext)    # for manipulating text for word clouds
 library(gganimate)   # for animated plots
 library(rnaturalearth) # for map data
 library(rnaturalearthdata) # extra mapping data
+library(sf)          # for mapping geoms
 
 # Non-CRAN packages
-#install.packages("rnaturalearthhires", repos = "http://packages.ropensci.org", type = "source")
-library(sf)          # for mapping geoms
+# rnaturalearthhires is needed for ne_states() but is not on CRAN
+# install.packages("rnaturalearthhires", repos = "https://ropensci.r-universe.dev")
+# waffle and ggbump have been archived on CRAN, so install from GitHub
 # devtools::install_github("hrbrmstr/waffle")
 library(waffle)      # for waffle plots
 # devtools::install_github("davidsjoberg/ggbump")
@@ -54,10 +56,12 @@ library(tidytext)    # for manipulating text for word clouds
 library(gganimate)   # for animated plots
 library(rnaturalearth) # for map data
 library(rnaturalearthdata) # extra mapping data
+library(sf)          # for mapping geoms
 
 # Non-CRAN packages
-#install.packages("rnaturalearthhires", repos = "http://packages.ropensci.org", type = "source")
-library(sf)          # for mapping geoms
+# rnaturalearthhires is needed for ne_states() but is not on CRAN
+# install.packages("rnaturalearthhires", repos = "https://ropensci.r-universe.dev")
+# waffle and ggbump have been archived on CRAN, so install from GitHub
 # devtools::install_github("hrbrmstr/waffle")
 library(waffle)      # for waffle plots
 # devtools::install_github("davidsjoberg/ggbump")
@@ -119,7 +123,7 @@ bar + point
 ```
 
 ::: {.try}
-Try changing the theme using built-in themes or customising the colours or linetypes with scale_* functions. See Appendix\ \@ref(plotstyle) for details.
+Try changing the theme using built-in themes or customising the colours or linetypes with scale_* functions. See @sec-plotstyle for details.
 :::
 
 
@@ -272,10 +276,10 @@ Hover over the data points above and click on the legend items.
 
 #### Waffle Plots
 
-In Chapter\ \@ref(ggplot), we mentioned that pie charts are such a poor way to visualise proportions that we refused to even show you how to make one. Waffle plots are a delicious alternative. 
+In @sec-viz, we mentioned that pie charts are such a poor way to visualise proportions that we refused to even show you how to make one. Waffle plots are a delicious alternative. 
 
 ::: {.callout-warning}
-Use `r pkg("waffle")` by [hrbrmstr on GitHub](https://github.com/hrbrmstr/waffle/) using the `install_github()` function below, rather than the one on CRAN you get from using `install.packages()`.
+`r pkg("waffle")` has been archived on CRAN, so install it from [hrbrmstr on GitHub](https://github.com/hrbrmstr/waffle/) using the `install_github()` function below, rather than with `install.packages()`.
 
 ```{r, eval = FALSE}
 devtools::install_github("hrbrmstr/waffle")
@@ -298,7 +302,8 @@ survey_data |>
     radius = grid::unit(0.1, "npc") # set to 0.5 for circles
   ) +
   theme_enhance_waffle() + # gets rid of axes
-  scale_fill_colorblind(name = "Issue Category")
+  scale_fill_manual(name = "Issue Category",
+                    values = unname(palette.colors(palette = "Okabe-Ito")))
 ```
 
 The waffle plot can also be used to display the counts as proportions To achieve these, set `n_rows = 10` and `make_proportional = TRUE`. Now, rather than each tile representing one observation, each tile represents 1% of the data. 
@@ -316,7 +321,8 @@ survey_data |>
     radius = grid::unit(0.1, "npc") 
   ) +
   theme_enhance_waffle() + 
-  scale_fill_colorblind(name = "Issue Category")
+  scale_fill_manual(name = "Issue Category",
+                    values = unname(palette.colors(palette = "Okabe-Ito")))
 ```
 
 #### Treemap
@@ -501,9 +507,9 @@ First, let's make a word cloud for customers who gave a 1-star rating:
 ```{r}
 rating1 <- filter(words, rating == 1) |> # <1>
   ggplot(aes(label = word,               # <2>
-             colour = "red",             # <3>
-             size = n)) +                # <4>
-  geom_text_wordcloud_area() +           # <5>
+             size = n)) +                # <3>
+  geom_text_wordcloud_area(              # <4>
+    colour = "red") +                    # <5>
   scale_size_area(max_size = 10) +       # <6>
   ggtitle("Rating = 1") +
   theme_minimal(base_size = 14)
@@ -511,9 +517,9 @@ rating1 <- filter(words, rating == 1) |> # <1>
 
 1. Filter retains only the data for 1-star ratings. 
 2. `label` comes from the `word` column and is the data to plot (i.e., the words).
-3. `colour` makes the words red (you could also set this to `word` to give each word a different colour or `n` to vary colour continuously by frequency).
-4. `size` makes the size of the word proportional to `n`, the number of times the word appeared.
-5. `geom_text_wordcloud_area()` is the word cloud geom. 
+3. `size` makes the size of the word proportional to `n`, the number of times the word appeared.
+4. `geom_text_wordcloud_area()` is the word cloud geom. 
+5. `colour` makes the words red. Because it is set outside `aes()`, it applies to every word (you could instead map `colour = word` inside `aes()` to give each word a different colour, or `colour = n` to vary colour continuously by frequency).
 6. `scale_size_area()` controls how big the word cloud is (this usually takes some trial-and-error).  
 
 ```{r}
@@ -526,9 +532,9 @@ rating1
 We can now do the same but for 5-star ratings and paste the plots together with `patchwork` (word clouds don't play well with facets). 
 
 ```{r}
-#| lbel: fig-word-cloud-1-5
+#| label: fig-word-cloud-1-5
 #| fig-height: 3
-#| fig-cap: "Word cloud."
+#| fig-cap: "Word clouds of 1-star and 5-star ratings."
 rating5 <- filter(words, rating == 5) |>
   ggplot(aes(label = word, size = n)) +
   geom_text_wordcloud_area(colour = "darkolivegreen3") +
@@ -563,7 +569,7 @@ world_sf <- ne_countries(returnclass = "sf", scale = "medium")
 
 # plot them on a light blue background
 ggplot() + 
-  geom_sf(data = world_sf, size = 0.3) +
+  geom_sf(data = world_sf, linewidth = 0.3) +
   theme(panel.background = element_rect(fill = "lightskyblue2"))
 ```
 
@@ -637,14 +643,15 @@ ggplot() +
   geom_sf(data = scotmap_pop,
           mapping = aes(fill = population), # <1>
           color = "white", 
-          size = .1) +
+          linewidth = .1) +
   coord_sf(xlim = c(-8, 0), ylim = c(54, 61)) +
   scale_fill_viridis_c(name = "Population", # <2>
                        breaks = seq(from = 0, to = 6e5, by = 1e5),  # <3>
                        limits = c(0, 6e5), # <4>
                        labels = paste0(0:6, "00 K")) + # <5>
   theme(legend.justification = c(0,1), # <6>
-        legend.position = c(0, 1)) 
+        legend.position = "inside",
+        legend.position.inside = c(0, 1)) 
 ```
 
 1. Setting the fill to population in `geom_sf()` gives each region a colour based on its population. 
@@ -652,7 +659,7 @@ ggplot() +
 3. The breaks of the fill scale are set to increments of 100K (1e5 in scientific notation) 
 4. The scale is set to span 0 to 600K. 
 5. Creates the labels by taking the numbers 0 through 6 and adding "00 k" to them.
-6. The position of the legend is moved into the sea by setting `legend.justification` and `legend.position` to c(0,1), which places the top left corner of the legend at the top left corner of the plot..
+6. The position of the legend is moved into the sea by setting `legend.position` to `"inside"` and setting `legend.justification` and `legend.position.inside` to c(0,1), which places the top left corner of the legend at the top left corner of the plot..
 
 #### Animated Plots
 
@@ -727,7 +734,7 @@ There are actually not many plots that are really improved by animating them. Th
 ```{r anim-alternative, echo = FALSE}
 worldpop |>
   ggplot(aes(x = year, y = pop, color = region)) +
-  geom_line(size = 2) +
+  geom_line(linewidth = 2) +
   geom_text(aes(label = region), 
             # only label last year
             data = filter(worldpop, year == max(year)),
