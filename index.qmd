@@ -63,7 +63,7 @@ Learning to code involves making a **lot** of mistakes. These mistakes are compl
 # automatically create a bib database for R packages
 # list packages explicitly: .packages() only sees what .Rprofile attached,
 # and this chunk only re-runs when index.qmd changes (freeze: auto)
-knitr::write_bib(c(
+write_bib(c(
   "base", "tidyverse", "knitr", "rmarkdown", "tinytex",
   "glossary", "webexercises", "patchwork"
 ), "include/packages.bib")

@@ -11,16 +11,10 @@
 
 ## Functions used {#sec-functions-intro -}
 
-```{r}
-#| include: false
-
-library(beepr)
-library(devtools)
-```
-
 * built-in (you can always use these without loading any packages)
-    * base:: `.rs.restartR()`, `as.Date()`, `library()`, `paste()`, `sample()`, `Sys.Date()`
-    * utils:: `?`, `install.packages()`, `vignette()`
+    * base:: `.rs.restartR()`, `as.Date()`, `library()`, `paste()`, `sample()`, `set.seed()`, `Sys.Date()`
+    * utils:: `?`, `help()`, `help.start()`, `install.packages()`, `vignette()`
+    * stats:: `rnorm()`
 * other (you need to load each package to use these)
     * beepr:: `beepr::beep()`
     * devtools:: `devtools::install_github()`
@@ -152,7 +146,7 @@ Never install a package from inside a script. Only do this from the console pane
 :::
 
 ::: {.callout-tip .activity}
-Here are some other packages you'll want to install for the first two chapters.
+Here are some other packages you'll want to install for this course.
 
 ```{r}
 #| label: install-pckg-2
@@ -160,6 +154,8 @@ Here are some other packages you'll want to install for the first two chapters.
 #| code-summary: "Run in the console"
 install.packages("beepr")     # for beeps
 install.packages("devtools")  # for installing packages from github
+install.packages("patchwork") # for combining plots
+install.packages("janitor")   # for cleaning data tables
 ```
 
 Once you've installed the <pkg>devtools</pkg> package, you can also install packages from repositories other than CRAN, such as github. The following code installs the development version of a package for making waffle plots, which we will use later in this book.
@@ -168,7 +164,7 @@ Once you've installed the <pkg>devtools</pkg> package, you can also install pack
 #| label: install-waffle
 #| eval: false
 #| code-summary: "Run in the console"
-# install waffle package 
+# install waffle package
 devtools::install_github("hrbrmstr/waffle")
 ```
 
@@ -185,6 +181,7 @@ After installing the <pkg>beepr</pkg> package, you can load it for your current 
 
 ```{r}
 #| label: library-pckg
+#| eval: false
 #| code-summary: "Run in the console"
 library(beepr)
 ```
@@ -275,7 +272,7 @@ help("beepr")
 
 # works whether or not the package is loaded
 ?beepr::beep
-help("beep", package="beepr") 
+help("beep", package = "beepr")
 
 # shows a list of potentially matching functions
 ??beep
@@ -573,10 +570,10 @@ There are no solutions provided for the pair programming activities. Everything 
 ```{r}
 #| eval: false
 
-message <- paste("Hi", name, 
-                 "— there are", 
-                 days_left, 
-                 "days until your report is due")
+greeting <- paste("Hi", name,
+                  "— there are",
+                  days_left,
+                  "days until your report is due")
 ```
 
 10. Print the message. How many days are there until the final report is due?
