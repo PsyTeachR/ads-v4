@@ -33,11 +33,11 @@ Please start using a reference manager consistently through your research career
 :::
 
 ```{r}
-#| label: zotero
+#| label: fig-zotero
 #| echo: false
 #| fig-cap: Export a bibliography file from Zotero
 #| fig-alt: The Zotero interface showing the location of the Export menu (like a try with an up arrow)
-knitr::include_graphics("images/reports/zotero.png")
+include_graphics("images/reports/zotero.png")
 ```
 
 The exported file should look like this:
@@ -80,18 +80,18 @@ See [A complete guide to the BibTeX format](https://www.bibtex.com/g/bibtex-form
 You can get the reference for an R package using the functions `citation()` and `toBibtex()`. You can paste the bibtex entry into your bibliography.bib file. Make sure to add a short name (e.g., "ggplot2") before the first comma to refer to the reference.
 
 ```{r}
-citation(package="ggplot2") |> toBibtex()
+citation(package = "ggplot2") |> toBibtex()
 ```
 
 
 [Google Scholar](https://scholar.google.com/) entries have a BibTeX citation option. This is usually the easiest way to get the relevant values if you can't add a citation through the Zotero browser connector, although you have to add the DOI yourself. You can keep the suggested shortname or change it to something that makes more sense to you.
 
 ```{r}
-#| label: google-scholar
+#| label: fig-google-scholar
 #| echo: false
 #| fig-cap: "Get BibTex citations from Google Scholar."
 #| fig-alt: A screenshot of Google Scholar, showing the location of the BibTeX format link
-knitr::include_graphics("images/present/google-scholar.png")
+include_graphics("images/present/google-scholar.png")
 ```
 
 

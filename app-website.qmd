@@ -32,8 +32,7 @@ Now you need to install Git.
 
 After you have installed git, open RStudio then go to the Terminal tab (next to the Console) and type:
 
-```{bash}
-#| eval: false
+```bash
 git --version
 ```
 
@@ -51,9 +50,7 @@ You only have to do this once per computer. After that, Git will use the same de
 
 In the RStudio Terminal, type:
 
-```{bash}
-#| eval: false
-
+```bash
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 git config --global pull.rebase false
@@ -65,8 +62,7 @@ git config --global pull.rebase false
 
 To check that everything worked, type:
 
-```{bash}
-#| eval: false
+```bash
 git config --list
 ```
 
