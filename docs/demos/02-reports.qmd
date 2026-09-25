@@ -30,7 +30,7 @@ Now I can make:
 * headers
 * paragraphs
 * lists
-* [links](https://psyteachr.github.io/ads-v3/)
+* [links](https://psyteachr.github.io/ads-v4/)
 
 1. **bold**
 2. *italic*
@@ -45,9 +45,9 @@ Now I can make:
 ```{r}
 # this is a code chunk
 name <- "Lisa"
-age <- 47
+age <- 48
 today <- Sys.Date()
-halloween <- as.Date("2024-10-31")
+halloween <- as.Date("2026-10-31")
 ```
 
 My name is `r name` and I am `r age` years old. 
@@ -57,7 +57,7 @@ which is my favourite holiday.
 ## Data Analysis
 
 ```{r}
-smalldata <- read_csv("https://psyteachr.github.io/ads-v3/data/smalldata.csv")
+smalldata <- read_csv("https://psyteachr.github.io/ads-v4/data/smalldata.csv")
 ```
 
 ```{r}
@@ -70,10 +70,10 @@ The total number of participants in the **control** condition was `r group_count
 ### Visualisation
 
 ```{r}
-ggplot(data = smalldata, 
-       mapping = aes(x = pre, 
-                     y = post, 
-                     color = group)) +
+ggplot(data = smalldata,
+       mapping = aes(x = pre,
+                     y = post,
+                     colour = group)) +
   geom_point() +
   labs(x = "Pre-test Score",
        y = "Post-test Score")
