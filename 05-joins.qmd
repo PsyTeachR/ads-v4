@@ -20,7 +20,7 @@ library(tidyverse)
     * readr:: `write_csv()`, `read_csv()`
     * dplyr:: `left_join()`, `right_join()`, `inner_join()`, `full_join()`, `semi_join()`, `anti_join()`, `bind_rows()`, `bind_cols()`, `intersect()`, `union()`, `setdiff()`, `mutate()`
     * tibble:: `tibble()`, `as_tibble()`
-    * purrr:: `map_df()`
+    * purrr:: `map()`, `list_rbind()`
     * stringr:: `str_replace_all()`
 
 
@@ -57,7 +57,7 @@ For this demo, rather than loading in data, we'll create two small data tables f
 -   When entering data like this, it's important that the order of each variable matches up. So number 1 will correspond to "Port Ellen" and "PA42 7DU".
 
 
-```{r subject}
+```{r patients}
 patients <- tibble(
   id = 1:5,
   city = c("Port Ellen", "Dufftown", NA, "Aberlour", "Tobermory"),
@@ -97,6 +97,8 @@ All the mutating joins have this basic syntax:
 
 ::: {.callout-note}
 You can leave out the `by` argument if you're matching on all of the columns with the same name, but it's good practice to always specify it so your code is robust to changes in the loaded data.
+
+`by = "id"` is shorthand for `by = join_by(id)`. You'll see both styles in other people's code; `join_by()` is more flexible, for example, `join_by(id == patient_id)` matches columns with different names.
 :::
 
 ::: {.callout-tip .activity}
@@ -118,6 +120,12 @@ A `left_join` keeps all the data from the first (left) table and adds anything t
 ```{r left_join}
 left_data <- left_join(patients, visits, by = "id")
 left_data
+```
+
+If you expect a row in the left table to match more than one row in the right table, you can make this explicit with the `relationship` argument, and dplyr will give you an error if the data don't match your expectation:
+
+```{r, eval=FALSE}
+left_join(patients, visits, by = "id", relationship = "one-to-many")
 ```
 
 ::: join
@@ -397,21 +405,22 @@ files
 
 Next, we'll iterate over this list to read in the data from each file. Whilst this won't be something we cover in detail in the core resources of this course, `r glossary("iteration")` is an important concept to know about. Iteration is where you perform the same task on multiple different inputs. As a general rule of thumb, if you find yourself copying and pasting the same thing more than twice, there's a more efficient and less error-prone way to do it, although these functions do typically require a stronger grasp of programming.
 
-The <pkg>purrr</pkg> package contains functions to help with iteration. `purrr::map_df()` maps a function to a list and returns a data frame (table) of the results.
+The <pkg>purrr</pkg> package contains functions to help with iteration. `purrr::map()` maps a function to each item in a list and returns a list of the results, and `purrr::list_rbind()` binds that list of tables into a single data frame (table).
 
 * `.x` is the list of file paths 
 * `.f` specifies the function to map to each of those file paths.
 * The resulting object `all_files` will be a data frame that combines all the files together, similar to if you had imported them separately and then used `bind_rows()`. 
 
 ```{r, message=FALSE}
-all_files <- purrr::map_df(.x = files, .f = read_csv)
+all_files <- purrr::map(.x = files, .f = read_csv) |>
+  purrr::list_rbind()
 ```
 
 ::: {.callout-note}
 If all of your data files have the _exact_ same structure (i.e., the same number of columns with the same names), you can just use `read_csv()` and set the `file` argument to a vector of the file names. However, the pattern above is safer if you might have a file with an extra or missing column.
 
 ```{r, eval=FALSE}
-files <- c("data/patients1.csv", "data/patients1.csv")
+files <- c("data/patients1.csv", "data/patients2.csv")
 all_files <- read_csv(files)
 ```
 :::
@@ -444,9 +453,9 @@ intersect_data
 ```
 
 ::: {.callout-warning}
-If you've forgotten to load dplyr or the tidyverse, `r glossary("base R")` also has a `base::intersect()` function that doesn't work like `dplyr::intersect()`. The error message can be confusing and looks something like this:
+If you've forgotten to load dplyr or the tidyverse, `r glossary("base R")` also has a `base::intersect()` function that doesn't work like `dplyr::intersect()`. You won't get an error message, but instead of a table of matching rows, you'll get an empty list:
 
-```{r base-intersect, error = TRUE}
+```{r base-intersect}
 base::intersect(patients, new_patients)
 ```
 :::
@@ -512,7 +521,7 @@ base::setdiff(patients, new_patients)
 
 1. You have a master list of staff IDs expected in an annual pay gap analysis (master_staff) and a list of staff IDs present in the HR export you received (hr_export). You want to identify staff who are in the master list but missing from the export. Which should you use?
 
-`r mcq(c(answer = "union", "bind_rows", "bind_cols", answer = "setdiff"))`
+`r mcq(c("union", "bind_rows", "bind_cols", answer = "setdiff"))`
 
 `r hide("Explain this answer")`
 `setdiff(master_staff, hr_export)` returns the IDs that are in master_staff but not in hr_export, which is exactly what you want for a missingness check. Order matters, so reversing the inputs would answer a different question (who is in the export but not the master list).
@@ -520,7 +529,7 @@ base::setdiff(patients, new_patients)
 
 1. You have a dataset with one row per patient (patients) and a separate table with model predictions in the same row order (preds), with no shared identifier. You want to add the prediction column to the patients dataset. Which should you use?
 
-`r mcq(c("union", "bind_rows", answer = "bind_cols", answer = "setdiff"))`
+`r mcq(c("union", "bind_rows", answer = "bind_cols", "setdiff"))`
 
 `r hide("Explain this answer")`
 `bind_cols()` adds columns side by side, which is the right choice when patients and preds have the same number of rows and are already aligned in the same row order. Because there is no shared identifier to join on, a join would be inappropriate and could silently misalign records if the order differs.
@@ -547,7 +556,7 @@ str(new_patients2)
 If you try to join this dataset to any of the other datasets where `id` is stored as a `r glossary("numeric")` variable, it will produce an error. 
 
 ```{r error=TRUE}
-inner_join(patients, new_patients2)
+inner_join(patients, new_patients2, by = "id")
 ```
 
 The same goes for `bind_rows()`:
@@ -574,7 +583,7 @@ new_patients2 <- new_patients2 |>
 Once you've done this, the joins will now work:
 
 ```{r}
-inner_join(visits, new_patients2)
+inner_join(visits, new_patients2, by = "id")
 ```
 
 ## Advanced {#sec-advanced-joins}
@@ -620,7 +629,7 @@ The University of Glasgow's Schedule A grading scheme uses a 22-point alphanumer
 Often when we're working with student grades they are provided to us in only one of these forms, but we need to be able to go between the two. For example, we need the numeric form in order to be able to calculate descriptive statistics about the mean grade, but we need the alphanumeric form to release to student records.
 
 
-5. Download <a href="data/grade_data1.csv" download>grade_data.csv</a>, <a href="data/grade_data2.csv" download>grade_data2.csv</a> and <a href="data/scheduleA.csv" download>scheduleA.csv</a> into your data folder.
+5. Download <a href="data/grade_data1.csv" download>grade_data1.csv</a>, <a href="data/grade_data2.csv" download>grade_data2.csv</a> and <a href="data/scheduleA.csv" download>scheduleA.csv</a> into your data folder.
 
 6. Read each file into R and store them as grades1, grades2, and schedule.
 
@@ -636,7 +645,7 @@ grades2 <- read_csv("data/grade_data2.csv")
 
 ### Matching the variable types 
 
-At UofG, all students are given a GUID, a numeric ID number. However, that ID number is also then combined with the first letter from your surname to create your username that is used with your email address. For example, if your ID is 1234567 and your surname is Nordmann, your username would be 1234567n. From a data wrangling perspective this is very annoying because the numeric ID will be stored as numeric data, but the username will be stored as character because of the letter at the end. `grades1` has a numeric id whilst `grades2` has the additional letter. In order to join these datasets, we need to standardise the variables.
+At UofG, all students are given a GUID, a numeric ID number. However, that ID number is also then combined with the first letter from your surname to create your username that is used with your email address. For example, if your ID is 1234567 and your surname is Nordmann, your username would be 1234567n. From a data wrangling perspective this is very annoying because the numeric ID will be stored as numeric data, but the username will be stored as character because of the letter at the end. `grades2` has a numeric id whilst `grades1` has the additional letter. In order to join these datasets, we need to standardise the variables.
 
 7. First, remove the letter character from `id` using the function `stringr::str_replace_all()`, which replaces text that matches a pattern. Here, we're using the pattern `"[a-z]"`, which matches all lowercase letters a through z, and replacing them with `""`. See the help for `?about_search_regex` for more info about how to set patterns (these can get really complex).
 
@@ -705,7 +714,7 @@ It's worth noting that in reality you wouldn't actually go back to the raw data 
 `r unhide()`
 
 
-13. Now, create a dataset `completes` that joins the grades for students who have a grade for **both** the essay and the exam.  Because both `exam_grades` and `essay_grades` have the variables `Assessment`, `Points` and `Grades` that are named the same, but have different data, you should amend the suffix so that the resulting variables are named `Points_exam` and `Points_essay` etc. You may need to consult the help documentation to see an example to figure this out. 
+13. Now, create a dataset `completes` that joins the grades for students who have a grade for **both** the essay and the exam.  Because both `exam_grades` and `essay_grades` have the variables `assessment`, `Points` and `Grade` that are named the same, but have different data, you should amend the suffix so that the resulting variables are named `Points_exam` and `Points_essay` etc. You may need to consult the help documentation to see an example to figure this out. 
 
 14. Clean up the file with `select()` and only keep the variables `id`, `Grade_exam`, and `Grade_essay`
 
@@ -735,7 +744,7 @@ no_essay <- anti_join(exam_grades, essay_grades, by = "id")
 no_exam <- anti_join(essay_grades, exam_grades, by = "id")
 ```
 
-17.  How many students have a grade for the exam but not the essay? `r fitb(nrow(no_exam))`
+17.  How many students have a grade for the essay but not the exam? `r fitb(nrow(no_exam))`
 
 :::
 
@@ -752,11 +761,3 @@ glossary_table()
 * [Chapter 19: Joins](https://r4ds.hadley.nz/joins) in *R for Data Science*
 * [Chapter 26: Iteration](https://r4ds.hadley.nz/iteration) in *R for Data Science*.
 * [purrr cheatsheet](https://raw.githubusercontent.com/rstudio/cheatsheets/main/purrr.pdf)
-
-```{r, include = FALSE}
-# clean up temp datasets
-files <- c("data/avatar_na.csv", "data/family.csv")
-
-files[file.exists(files)] |>
-  file.remove()
-```
