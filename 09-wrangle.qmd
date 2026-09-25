@@ -3,9 +3,9 @@
 ```{r}
 #| label: setup-wrangle
 #| include: false
-library(tidyverse)  # data wrangling 
+library(tidyverse) # data wrangling
 library(readxl)    # read excel files
-library(janitor)    # data table cleaning
+library(janitor)   # data table cleaning
 ```
 
 ## Intended Learning Outcomes {#sec-ilo-wrangle .unnumbered}
@@ -17,15 +17,15 @@ library(janitor)    # data table cleaning
 ## Functions used {#functions-wrangle}
 
 * built-in (you can always use these without loading any packages)
-  * base:: `round()`, `mean()`, `min()`, `max()`, `sum()`, `paste0()`, `as.character()`, `as.numeric()`, `factor()`, `tolower()`, `toupper()`
+  * base:: `round()`, `mean()`, `min()`, `max()`, `sum()`, `paste0()`, `as.character()`, `as.numeric()`, `factor()`, `tolower()`, `toupper()`, `is.na()`
   * stats:: `median()`
   * utils:: `head()`, `packageVersion()`
 
 * tidyverse (you can use all these with `library(tidyverse)`)
   * readr:: `read_csv()`
   * tibble:: `tibble()`
-  * dplyr:: `count()`, `filter()`, `arrange()`, `mutate()`, `summarise()`, `group_by()`, `ungroup()`, `rename()`, `relocate()`, `slice_max()`, `bind_rows()`, `drop_na()`, `case_when()`, `na_if()`, `across()`, `row_number()`, `min_rank()`
-  * tidyr:: `pivot_wider()`
+  * dplyr:: `count()`, `select()`, `filter()`, `arrange()`, `desc()`, `mutate()`, `summarise()`, `group_by()`, `ungroup()`, `rename()`, `relocate()`, `slice_max()`, `bind_rows()`, `case_when()`, `na_if()`, `across()`, `row_number()`, `min_rank()`
+  * tidyr:: `pivot_wider()`, `drop_na()`
   * stringr:: `str_detect()`
   * tidyselect:: `starts_with()`, `ends_with()`, `contains()`, `matches()`, `num_range()`, `all_of()`, `any_of()`, `everything()`, `where()`
 
@@ -42,7 +42,7 @@ library(janitor)    # data table cleaning
 1. Open your `ADS-2026` project 
 1. Download the [Data transformation cheat sheet](https://rstudio.github.io/cheatsheets/html/data-transformation.html)
 1. Download a data file into the "data" folder: 
-    * <a href="https://psyteachr.github.io/ads-v4/data/SDG-11.2.1.xlsx" download>SDG-11.2.1.xlsx</a>
+    * <a href="data/SDG-11.2.1.xlsx" download>SDG-11.2.1.xlsx</a>
 1. Create a new quarto file called `09-wrangle.qmd`
 1. Update the YAML header 
 1. Replace the setup chunk with the one below
@@ -70,12 +70,6 @@ Data wrangling refers to the process of cleaning, transforming, and restructurin
 
 It's worth highlighting that in this chapter we're going to cover these common functions and common uses of said functions. However, <pkg>dplyr</pkg> (and packages beyond it) has a huge number of additional wrangling functions and each function has many different arguments. Essentially, if you think you should be able to wrangle your data in a particular way that we haven't explicitly shown you, you almost certainly can, it might just take a bit of Googling to find out how. 
 
-```{r}
-#| echo: false
-#| eval: false
-
-```
-
 We'll use data from the United Nations [SDG Indicators Database](https://unstats.un.org/sdgs/dataportal/database) on sustainable development goal 11.2.1: Proportion of population that has convenient access to public transport, by sex, age and persons with disabilities. You can access [metadata about this data](https://unstats.un.org/sdgs/metadata/files/Metadata-11-02-01.pdf) to find out more.
 
 ::: {.callout-tip .activity}
@@ -83,8 +77,8 @@ We'll use data from the United Nations [SDG Indicators Database](https://unstats
 Load the data into an object:
 
 ```{r}
-transport <- readxl::read_xlsx("data/SDG-11.2.1.xlsx")  |>
-  janitor::clean_names()
+transport <- read_xlsx("data/SDG-11.2.1.xlsx") |>
+  clean_names()
 ```
 
 :::
@@ -150,10 +144,10 @@ You can select columns by name or number (which is sometimes referred to as the 
 
 ```{r}
 # select single column by name
-value_col <- transport |> select(value) 
+value_col <- transport |> select(value)
 
 # select single column by number
-value_col <- transport |> select(9) 
+value_col <- transport |> select(9)
 ```
 
 You can select each column individually, separated by commas (e.g., `age, sex`) but you can also select all columns from one to another by separating them with a colon (e.g., `goal:value`).
@@ -163,11 +157,11 @@ The colon notation can be much faster because you don't need to type out each in
 ```{r}
 #| label: select-name
 # select columns individually
-country_year <- transport |> 
+country_year <- transport |>
   select(geo_area_name, time_period, value)
 
 # select columns with colon
-country_year <- transport |> 
+country_year <- transport |>
   select(geo_area_name:value)
 ```
 
@@ -176,8 +170,8 @@ You can rename columns at the same time as selecting them by setting `new_name =
 ```{r}
 #| label: select-newname
 country_year <- transport |>
-  select(country = geo_area_name, 
-         year = time_period, 
+  select(country = geo_area_name,
+         year = time_period,
          value)
 
 head(country_year, 2)
@@ -191,17 +185,17 @@ You can select columns either by telling R which ones you want to keep as in the
 #| label: select-unselect
 # de-select individual columns
 transport_clean <- transport |>
-  select(-time_coverage, 
-         -upper_bound, 
-         -lower_bound, 
-         -base_period, 
-         -geo_info_url, 
+  select(-time_coverage,
+         -upper_bound,
+         -lower_bound,
+         -base_period,
+         -geo_info_url,
          -custom_breakdown)
 
 # de-select a range of columns
 transport_clean <- transport |>
-  select(-(time_coverage:base_period), 
-         -geo_info_url, 
+  select(-(time_coverage:base_period),
+         -geo_info_url,
          -custom_breakdown)
 ```
 
@@ -254,22 +248,18 @@ There is a way to do this without having to type in all of the column names, but
 vector of their names. This is probably overkill for small tables, but invaluable if you have a table with hundreds of columns, or you need to do this to many different tables.
 
 ```{r}
-n_values <- transport |> 
+n_values <- transport |>
   summarise(across(                    # <1>
     .cols = everything(),              # <2>
     .fns = \(col) unique(col) |> length() # <3>
   ))
-one_val <- n_values == 1               # <4>
-one_val_cols <- one_val[, one_val] |>  # <5>
-  names()                              # <6>
+one_val_cols <- names(n_values)[n_values == 1] # <4>
 ```
 
 1. Use `across()` to apply a function to multiple columns
 2. Use `everything()` to select all columns
 3. Create an anonymous function (`\(col)`) that makes a vector of the unique values for each column and returns its length
-4. Check which values are equal to 1
-5. Choose the columns where this is TRUE
-6. Get the names of these columns
+4. Get the names of the columns where the number of unique values is equal to 1
 
 :::
 
@@ -340,7 +330,7 @@ transport_clean |> filter(country != "Togo")
 transport_clean |> filter(value > 99)
 
 # select rows where sex is FEMALE or MALE
-transport_clean |> filter(sex %in%  c("FEMALE", "MALE"))
+transport_clean |> filter(sex %in% c("FEMALE", "MALE"))
 ```
 
 ::: {.callout-warning}
@@ -351,7 +341,7 @@ Remember to use `==` and not `=` to check if two things are equivalent. A single
 ```{r}
 #| label: filter-mcq
 #| echo: false
-class_tbl <- tibble(id = 1:4, 
+class_tbl <- tibble(id = 1:4,
                grade = c("A", "A", "C", "B"),
                score = c(95, 91, 76, 84)
                )
@@ -397,22 +387,22 @@ You can also select on multiple criteria by separating them by commas (rows will
 #| eval: false
 
 # only data from Togo in 2020
-togo_2020 <- transport_clean |> 
+togo_2020 <- transport_clean |>
   filter(
     country == "Togo",
     year == 2020
   )
 
 # the same as above, using & instead of a comma
-togo_2020 <- transport_clean |> 
+togo_2020 <- transport_clean |>
   filter(
     country == "Togo" &
     year == 2020
   )
 
 # values under 10 or over 90
-extreme_values <- transport_clean |>  
-  filter( value < 10 | value > 90 )
+extreme_values <- transport_clean |>
+  filter(value < 10 | value > 90)
 ```
 
 If you want the filter to retain multiple specific values in the same variable, the "match operator" (`%in%`) should be used rather than `|` (or). The `!` can also be used in combination here, but it is placed before the variable name.
@@ -456,18 +446,18 @@ Note that `str_detect()` is case sensitive so it would not return values of "isl
 Let's narrow down our dataset to just the rows that report values aggregated by age, but separate for sex.
 
 ```{r}
-transport_filtered <- transport_clean |> 
+transport_filtered <- transport_clean |>
   filter(sex %in% c("FEMALE", "MALE"),
          age == "ALLAGE")
 ```
 
-::: {.try}
+::: {.callout-tip .activity}
 What check would you do to make sure the filtering above worked as intended?
 
 ```{r}
 #| webex.hide: true
-# this should produce only two rows, 
-# with MALE and FEMALE as sex 
+# this should produce only two rows,
+# with MALE and FEMALE as sex
 # and ALLAGE as age
 count(transport_filtered, sex, age)
 ```
@@ -480,7 +470,7 @@ You can sort your dataset using `arrange()`. You will find yourself needing to s
 
 ```{r}
 #| label: arrange
-# arranging the table 
+# arranging the table
 # first by country in alphabetical order
 # then by year in reverse order
 transport_arranged <- transport_filtered |>
@@ -544,7 +534,7 @@ transport_data <- transport_factor |>
     category = case_when(
       value < 70 ~ "low",
       value < 85 ~ "average",
-      value >=85 ~ "high",
+      value >= 85 ~ "high",
       .default = NA
     )
   )
@@ -599,8 +589,8 @@ Example (overall summary):
 transport_data |>
   summarise(
     mean = mean(value, na.rm = TRUE),
-    min  = min(value, na.rm = TRUE),
-    max  = max(value, na.rm = TRUE)
+    min = min(value, na.rm = TRUE),
+    max = max(value, na.rm = TRUE)
   )
 ```
 
@@ -619,10 +609,10 @@ Key points to remember:
 # One-off grouping (recommended when you only need grouping once)
 transport_data |>
   summarise(
-    .by  = sex,
+    .by = sex,
     mean = mean(value, na.rm = TRUE),
-    min  = min(value, na.rm = TRUE),
-    max  = max(value, na.rm = TRUE)
+    min = min(value, na.rm = TRUE),
+    max = max(value, na.rm = TRUE)
   )
 
 # Persistent grouping (useful when you want several grouped operations)
@@ -642,11 +632,11 @@ How would you find out the maximum value for each country, separately by sex?
 ```{r}
 #| results: asis
 #| echo: false
-c(x      = "<pre>transport_data |>\n  summarise(.by = value, country, max = max(sex))</pre>",
+c(x = "<pre>transport_data |>\n  summarise(.by = value, country, max = max(sex))</pre>",
   answer = "<pre>transport_data |>\n  summarise(.by = c(sex, country), max = max(value))</pre>",
-  x      = "<pre>transport_data |>\n  summarise(by = c(value, country), max = max(sex))</pre>",
-  x      = "<pre>transport_data |>\n  summarise(.by = sex, country, max = max(value))</pre>") |>
-  sample() |> webexercises::longmcq() |> cat()
+  x = "<pre>transport_data |>\n  summarise(by = c(value, country), max = max(sex))</pre>",
+  x = "<pre>transport_data |>\n  summarise(.by = sex, country, max = max(value))</pre>") |>
+  sample() |> longmcq() |> cat()
 ```
 
 :::
@@ -654,9 +644,9 @@ c(x      = "<pre>transport_data |>\n  summarise(.by = value, country, max = max(
 You can also use `group_by()` or `by` in combination with other functions. For example, `slice_max()` returns the top N rows, ordered by a specific variable.
 
 ```{r}
-# return top 2 values 
+# return top 2 values
 transport_data |>
-  slice_max(n = 2, order_by = value)
+  slice_max(value, n = 2)
 ```
 
 But this can be combined with `by` to return the top values for each sex:
@@ -664,7 +654,7 @@ But this can be combined with `by` to return the top values for each sex:
 ```{r}
 # return top 2 values per sex
 transport_data |>
-  slice_max(n = 2, order_by = value, by = sex)
+  slice_max(value, n = 2, by = sex)
 ```
 
 ## Complications
@@ -712,7 +702,7 @@ First, we're going to recode the data to add in the missing values. We can use `
 missing_bad <- transport_data |>
   mutate(value = case_when(
     # set to missing when year is 2000 and country is Uzbekistan
-    year == 2000 & country == "Uzbekistan" ~ "missing", 
+    year == 2000 & country == "Uzbekistan" ~ "missing",
     # otherwise, set to the existing value
     .default = as.character(value)
   ))
@@ -747,7 +737,7 @@ Now, if we try to calculate the mean value for each country, we get missing valu
 missing_data |>
   summarise(
     mean = mean(value),
-    .by= country
+    .by = country
   )
 ```
 
@@ -759,7 +749,7 @@ The reason that `summarise()` returns `NA` even if there's a single missing valu
 missing_data |>
   summarise(
     mean = mean(value, na.rm = TRUE),
-    .by= country
+    .by = country
   )
 ```
 
@@ -773,7 +763,7 @@ missing_data |>
     n_valid = sum(!is.na(value)),
     n_missing = sum(is.na(value)),
     prop_missing = mean(is.na(value)),
-    .by= country
+    .by = country
   )
 ```
 

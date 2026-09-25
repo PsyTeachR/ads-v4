@@ -25,7 +25,7 @@ tidy <- read_csv("data/parliament_simple.csv") |>
   mutate(year = as.numeric(year)) |>
   filter(!is.na(sum(pcnt_women)), .by = country_name) |>
   left_join(members, by = c("country_code", "year")) |>
-  mutate(women = round(pcnt_women/100 * members)) |>
+  mutate(women = round(pcnt_women / 100 * members)) |>
   select(-pcnt_women) |>
   filter(country_code %in% c("USA", "JOR", "PHL", "CHL", "BRA", "RL", "ITA", "ARG"))
 write_csv(tidy, "data/tidy.csv")
@@ -51,7 +51,7 @@ write_csv(untidy, "data/untidy.csv")
 * tidyverse (you can use all these with `library(tidyverse)`)
     * readr:: `read_csv()`
     * dplyr:: `summarise()`, `mutate()`, `filter()`, `select()`, `rename()`, `relocate()`
-    * tidyr:: `pivot_longer()`, `pivot_wider()`, `separate()`
+    * tidyr:: `pivot_longer()`, `pivot_wider()`, `separate()`, `fill()`
     * ggplot2:: `ggplot()`, `aes()`, ...
     * stringr:: `str_to_title()`, `str_replace()`
 * Other
@@ -66,8 +66,8 @@ write_csv(untidy, "data/untidy.csv")
 1. Open your `ADS-2026` project 
 1. Download the [Data tidying cheat sheet](https://rstudio.github.io/cheatsheets/html/tidyr.html)
 1. Download two data files into the "data" folder:
-    * <a href="https://psyteachr.github.io/ads-v4/data/tidy.csv" download>tidy.csv</a>
-    * <a href="https://psyteachr.github.io/ads-v4/data/untidy.csv" download>untidy.csv</a>
+    * <a href="data/tidy.csv" download>tidy.csv</a>
+    * <a href="data/untidy.csv" download>untidy.csv</a>
 1. Create a new quarto file called `08-tidy.qmd`
 1. Update the YAML header 
 1. Replace the setup chunk with the one below
@@ -199,7 +199,6 @@ To calculate the average proportion of women in parliaments each year in R, you 
 2.  calculate the average of this value for each year
 
 ```{r}
-#| message: false
 tidy |>
   mutate(prop_women = women / members) |>
   summarise(
@@ -220,7 +219,7 @@ If you have control over how the data are recorded, it will make your life easie
 Data tables can be in `r glossary("wide")` format or `r glossary("long")` format (or a mix of the two). Wide data are where all of the observations about one thing are in the same row, while long data are where each observation is on a separate row. You often need to convert between these formats to do different types of summaries or visualisation. You may have done something similar using pivot tables in Excel.
 
 ```{r}
-#| label: img-pivot-table
+#| label: fig-pivot-table
 #| echo: false
 #| fig-cap: "Converting between wide and long formats using pivot tables in Excel."
 
@@ -355,12 +354,12 @@ Figure out how to split the `country` column into `country_name` and `country_co
 
 
 ```{r}
-#|  webex.hide: true
+#| webex.hide: true
 
 tidy_data <- separate(
   data = split_data,
-  col = country, 
-  into = c("country_name", "country_code"), 
+  col = country,
+  into = c("country_name", "country_code"),
   extra = "drop" # ignore extra values
 )
 ```
@@ -386,18 +385,18 @@ long <- pivot_longer(
 
 split_data <- separate(
   data = long,
-  col = women_members, 
+  col = women_members,
   into = c("women", "members"),
-  sep = " / ",   
-  remove = TRUE, 
-  convert = TRUE 
+  sep = " / ",
+  remove = TRUE,
+  convert = TRUE
 )
 
 tidy_data <- separate(
   data = split_data,
-  col = country, 
-  into = c("country_name", "country_code"), 
-  extra = "drop" 
+  col = country,
+  into = c("country_name", "country_code"),
+  extra = "drop"
 )
 ```
 
@@ -415,16 +414,16 @@ tidy_data <- read_csv(file = "data/untidy.csv", show_col_types = FALSE) |>
     values_to = "women_members"
   ) |>
   separate(
-    col = women_members, 
+    col = women_members,
     into = c("women", "members"),
-    sep = " / ",   
-    remove = TRUE, 
-    convert = TRUE 
+    sep = " / ",
+    remove = TRUE,
+    convert = TRUE
   ) |>
   separate(
-    col = country, 
-    into = c("country_name", "country_code"), 
-    extra = "drop" 
+    col = country,
+    into = c("country_name", "country_code"),
+    extra = "drop"
   )
 ```
 
@@ -468,16 +467,16 @@ You can debug a pipe by highlighting from the beginning to just before the pipe 
 
 Let's load a fairly messy dataset to do some realistic data processing.
 
-* <a href="https://psyteachr.github.io/ads-v4/data/WPP2019_POP_F01_1_TOTAL_POPULATION_BOTH_SEXES.xlsx" download>World Population Data</a>
+* <a href="data/WPP2019_POP_F01_1_TOTAL_POPULATION_BOTH_SEXES.xlsx" download>World Population Data</a>
 
 ### Read in data
 
 If you try to read it in before you look at it, you'll see the column names are a mess because there are 16 rows of text before the main table. So let's skip those 16 rows and use `janitor::clean_names()` to fix the names.
 
 ```{r}
-file <- "data/WPP2019_POP_F01_1_TOTAL_POPULATION_BOTH_SEXES.xlsx"
-pop <- readxl::read_xlsx(file, skip = 16) |>
-  janitor::clean_names()
+pop_file <- "data/WPP2019_POP_F01_1_TOTAL_POPULATION_BOTH_SEXES.xlsx"
+pop <- read_xlsx(pop_file, skip = 16) |>
+  clean_names()
 ```
 
 Have a look at the first 10 columns (we already know there are a ton of year columns).
@@ -493,8 +492,8 @@ The population values for each year all imported as characters. We could fix tha
 You'll also see a bunch of highlighted rows that are aggregate data. We only want to look at countries, so we want to filter the result to just the countries, but then we wouldn't know what region they're from. Here's a trick if you have data that are organised like this.
 
 ```{r}
-pop <- readxl::read_xlsx(file, skip = 16) |>
-  janitor::clean_names() |>
+pop <- read_xlsx(pop_file, skip = 16) |>
+  clean_names() |>
   rename(country = 3) |>                                            # <1>
   mutate(region = ifelse(type == "SDG region", country, NA),        # <2>
          subregion = ifelse(type == "Subregion", country, NA)) |>
@@ -522,16 +521,16 @@ pop[1:5, 1:5]
 Now we have data from 1950 to 2020 each in their own column, so we need to make this table longer.
 
 ```{r}
-pop <- readxl::read_xlsx(file, skip = 16) |>
-  janitor::clean_names() |>
-  rename(country = 3) |>                                            
-  mutate(region = ifelse(type == "SDG region", country, NA),        
+pop <- read_xlsx(pop_file, skip = 16) |>
+  clean_names() |>
+  rename(country = 3) |>
+  mutate(region = ifelse(type == "SDG region", country, NA),
          subregion = ifelse(type == "Subregion", country, NA)) |>
-  fill(region, subregion) |>                                        
-  relocate(region, subregion, .after = country) |>                  
+  fill(region, subregion) |>
+  relocate(region, subregion, .after = country) |>
   filter(type == "Country/Area") |>
-  pivot_longer(x1950:x2020, 
-               names_to = "year", 
+  pivot_longer(x1950:x2020,
+               names_to = "year",
                values_to = "population"
               )
 ```
@@ -548,16 +547,16 @@ slice_sample(pop, n = 10)
 Now we can clean up some things. 
 
 ```{r}
-pop <- readxl::read_xlsx(file, skip = 16) |>
-  janitor::clean_names() |>
-  rename(country = 3) |>                                            
-  mutate(region = ifelse(type == "SDG region", country, NA),        
+pop <- read_xlsx(pop_file, skip = 16) |>
+  clean_names() |>
+  rename(country = 3) |>
+  mutate(region = ifelse(type == "SDG region", country, NA),
          subregion = ifelse(type == "Subregion", country, NA)) |>
-  fill(region, subregion) |>                                        
-  relocate(region, subregion, .after = country) |>                  
+  fill(region, subregion) |>
+  relocate(region, subregion, .after = country) |>
   filter(type == "Country/Area") |>
-  pivot_longer(x1950:x2020, 
-               names_to = "year", 
+  pivot_longer(x1950:x2020,
+               names_to = "year",
                names_prefix = "x", # <1>
                names_transform = list(year = as.integer), # <2>
                values_to = "population",
@@ -597,25 +596,32 @@ by_region <- pop |>
 Now plot it.
 
 ```{r}
-ggplot(by_region, aes(x = year, y = population, color = region)) +
+#| label: fig-region-pop-basic
+#| fig-cap: "Total population by region from 1950 to 2020."
+#| fig-alt: "Line plot of total population (in thousands) by year from 1950 to 2020, with one coloured line per SDG region and a default legend in alphabetical order."
+ggplot(by_region, aes(x = year, y = population, colour = region)) +
   geom_line()
 ```
 
 It's OK, but we could do better. Here's a trick to get the regions into the same order as they are at the right side of the plot. There is also some code to move the legend on top of the plot and other visual improvements.
 
 ```{r}
+#| label: fig-region-pop-ordered
+#| fig-cap: "Total population by region from 1950 to 2020, with the legend ordered by 2020 population."
+#| fig-alt: "Line plot of total population in billions by year from 1950 to 2020, with thick lines coloured by SDG region using a spectral palette; the legend sits inside the top-left corner, ordered from the most to least populous region in 2020."
 region_order <- by_region |>
-  filter( year == 2020) |>
+  filter(year == 2020) |>
   arrange(desc(population)) |>
   pull(region)
 
 # set region as a factor in desc 2020 population order
-by_region$region <- factor(by_region$region, region_order)
+by_region <- by_region |>
+  mutate(region = factor(region, levels = region_order))
 
 ggplot(by_region, aes(x = year, y = population, colour = region)) +
   geom_line(linewidth = 1.5) +
   scale_x_continuous(breaks = seq(1950, 2020, 10)) +
-  scale_y_continuous(breaks = seq(0, 2.5e6, 5e5), 
+  scale_y_continuous(breaks = seq(0, 2.5e6, 5e5),
                      labels = c(0, "0.5B", "1.0B", "1.5B", "2.0B", "2.5B")) +
   scale_colour_brewer(palette = "Spectral") +
   labs(x = "Year", y = "Population (in Billions)", colour = NULL) +
@@ -641,7 +647,7 @@ If you are enrolled on PSYCH1012 Applied Data Skills, do not do these exercises 
 
 3. Create a new quarto document and save it as `ads-week8-pivot.qmd`
 
-4. Download a copy of [wide_exercise-1.csv](https://psyteachr.github.io/ads-v4/data/wide_exercise-1.csv){download} and [wide_exercise-2.csv](https://psyteachr.github.io/ads-v4/data/wide_exercise-2.csv){download} into your data folder.
+4. Download a copy of [wide_exercise-1.csv](data/wide_exercise-1.csv){download} and [wide_exercise-2.csv](data/wide_exercise-2.csv){download} into your data folder.
 
 5. In the set-up code chunk, load the <pkg>tidyverse</pkg> then load the two data files in using `read_csv()` and name the objects `wide1` and `wide2`.
 
@@ -649,8 +655,7 @@ If you are enrolled on PSYCH1012 Applied Data Skills, do not do these exercises 
 #| echo: false
 #| message: false
 
-library(tidyverse) 
-wide1 <- read_csv("data/wide_exercise-1.csv") 
+wide1 <- read_csv("data/wide_exercise-1.csv")
 wide2 <- read_csv("data/wide_exercise-2.csv")
 ```
 
@@ -679,8 +684,8 @@ As noted, it's important to think through what your tidied data should look like
 ```{r}
 #| echo: false
 
-tidy1 <- wide1 |> pivot_longer(cols = q1:q5, 
-                               names_to = "question", 
+tidy1 <- wide1 |> pivot_longer(cols = q1:q5,
+                               names_to = "question",
                                values_to = "response")
 ```
 
@@ -713,8 +718,8 @@ There will be 500 rows of data because each participant will have 10 rows: 5 for
 ```{r}
 #| echo: false
 
-tidy2a <- wide2 |> pivot_longer(cols = q1_sat:q5_rec, 
-                                names_to = c("question", "category"), 
+tidy2a <- wide2 |> pivot_longer(cols = q1_sat:q5_rec,
+                                names_to = c("question", "category"),
                                 names_sep = "_", values_to = "response")
 ```
 
@@ -739,10 +744,10 @@ There will be 250 rows of data because, just like `tidy1`, each participant will
 ```{r}
 #| echo: false
 
-tidy2b <- wide2 |> pivot_longer(cols = q1_sat:q5_rec, 
-                                names_to = "question", 
-                                values_to = "response") |> 
-  separate(col = "question", into = c("question", "category")) |> 
+tidy2b <- wide2 |> pivot_longer(cols = q1_sat:q5_rec,
+                                names_to = "question",
+                                values_to = "response") |>
+  separate(col = "question", into = c("question", "category")) |>
   pivot_wider(names_from = "category", values_from = "response")
 ```
 
@@ -759,12 +764,13 @@ You can reuse the code from `tidy2a`, you just need to add on an extra line that
 
 
 ```{r}
+#| label: fig-sat-rec-scatter
 #| echo: false
-#| message: false
-#| warning: false
+#| fig-cap: "Relationship between satisfaction and recommendation scores for new and repeat patients."
+#| fig-alt: "Jittered scatterplot of satisfaction score (x-axis) against recommendation score (y-axis), coloured by repeat_patient, with a separate linear regression line and confidence band for each patient group, in a classic theme."
 ggplot(tidy2b, aes(x = sat, y = rec, colour = repeat_patient)) +
   geom_jitter() +
-  geom_smooth(method = "lm") +
+  geom_smooth(method = "lm", formula = y ~ x) +
   labs(x = "Satisfaction score", y = "Recommendation score", title = "Satisfaction and recommendation scores") +
   theme_classic()
 ```
@@ -772,10 +778,13 @@ ggplot(tidy2b, aes(x = sat, y = rec, colour = repeat_patient)) +
 15. Replicate the following boxplots showing satisfaction and recommends scores for new and repeat patients separately.
 
 ```{r}
+#| label: fig-response-boxplots
 #| echo: false
+#| fig-cap: "Satisfaction and recommendation scores for new and repeat patients."
+#| fig-alt: "Boxplots of response scores for new and repeat patients, filled by patient type with the Dark2 palette and no legend, in two facets: rec (recommendation) and sat (satisfaction)."
 ggplot(tidy2a, aes(x = repeat_patient, y = response, fill = repeat_patient)) +
   geom_boxplot(show.legend = FALSE) +
-  facet_wrap(~category)+
+  facet_wrap(~category) +
   theme_bw() +
   scale_fill_brewer(palette = "Dark2")
 ```
@@ -783,7 +792,10 @@ ggplot(tidy2a, aes(x = repeat_patient, y = response, fill = repeat_patient)) +
 16. Replicate the following histogram showing the distribution of all responses, across questions and categories.
 
 ```{r}
+#| label: fig-response-hist
 #| echo: false
+#| fig-cap: "Distribution of all responses across questions and categories."
+#| fig-alt: "Histogram with a binwidth of 1 of all response scores across every question and both categories, with grey bars outlined in black."
 ggplot(tidy2a, aes(x = response)) +
   geom_histogram(binwidth = 1, colour = "black", fill = "grey") +
   labs(x = "Responses across all questions and categories") +

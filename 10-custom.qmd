@@ -1,14 +1,5 @@
 # Wrapping up {#sec-next}
 
-```{r}
-#| label: setup-next
-#| include: false
-
-# packages needed for this chapter section
-library(tidyverse)
-library(webexercises)
-```
-
 ## Intended Learning Outcomes {#sec-ilo-next .unnumbered}
 
 - [ ] Write effective methodological explanations for data analysis decisions
@@ -60,10 +51,10 @@ Which of the following is the best methodological explanation for a figure showi
 #| label: writing-mcq1
 #| results: asis
 #| echo: false
-c(x      = "I used group_by(country) and summarise(mean_score = mean(life_satisfaction)) to calculate the means, then made a bar chart with ggplot.",
-  x      = "I made a bar chart of life satisfaction by country.",
+c(x = "I used group_by(country) and summarise(mean_score = mean(life_satisfaction)) to calculate the means, then made a bar chart with ggplot.",
+  x = "I made a bar chart of life satisfaction by country.",
   answer = "Mean life satisfaction scores were calculated for each country. Countries with fewer than 30 respondents were excluded to avoid unreliable estimates (n = 3 countries removed). A bar chart was chosen to allow direct comparison across the 12 remaining countries.",
-  x      = "The data was grouped and summarised. Missing values were removed using drop_na(). The results are shown in Figure 1.") |>
+  x = "The data was grouped and summarised. Missing values were removed using drop_na(). The results are shown in Figure 1.") |>
   sample() |> longmcq() |> cat()
 ```
 
@@ -78,10 +69,10 @@ Which of the following is the best methodological explanation for a table showin
 #| label: writing-mcq2
 #| results: asis
 #| echo: false
-c(x      = "I used count() to count the number of respondents in each age group and then displayed it as a table.",
+c(x = "I used count() to count the number of respondents in each age group and then displayed it as a table.",
   answer = "Respondents were grouped into four age categories (18–24, 25–34, 35–44, 45+). A frequency table was used to show the distribution of respondents across groups, as the primary goal was to summarise the sample composition rather than compare a continuous measure.",
-  x      = "The age column was recoded with case_when() into four groups, then I used count() and kable() to display the results.",
-  x      = "Table 1 shows respondents by age group. The data was wrangled and displayed using tidyverse.") |>
+  x = "The age column was recoded with case_when() into four groups, then I used count() and kable() to display the results.",
+  x = "Table 1 shows respondents by age group. The data was wrangled and displayed using tidyverse.") |>
   sample() |> longmcq() |> cat()
 ```
 :::
@@ -108,8 +99,7 @@ dat_filtered <- dat |>
 
 # group by condition and calculate the mean
 dat_summary <- dat_filtered |>
-  group_by(condition) |>
-  summarise(mean_score = mean(score, na.rm = TRUE))
+  summarise(mean_score = mean(score, na.rm = TRUE), .by = condition)
 ```
 
 **Better commenting:**
@@ -123,8 +113,7 @@ dat_filtered <- dat |>
 
 # compare mean scores across conditions, removing 4 missing values
 dat_summary <- dat_filtered |>
-  group_by(condition) |>
-  summarise(mean_score = mean(score, na.rm = TRUE))
+  summarise(mean_score = mean(score, na.rm = TRUE), .by = condition)
 ```
 
 :::
@@ -150,10 +139,10 @@ Which of the following is the best code comment for the line `dat <- dat |> drop
 #| label: comment-mcq
 #| results: asis
 #| echo: false
-c(x      = "# use drop_na to remove NAs from score",
-  x      = "# drop NAs",
+c(x = "# use drop_na to remove NAs from score",
+  x = "# drop NAs",
   answer = "# remove 6 participants with missing scores (incomplete survey responses)",
-  x      = "# data cleaning step 3") |>
+  x = "# data cleaning step 3") |>
   sample() |> longmcq() |> cat()
 ```
 
@@ -197,10 +186,10 @@ Why is it important to restart R and run all chunks in order before rendering yo
 #| label: repro-mcq
 #| results: asis
 #| echo: false
-c(x      = "It clears the console so the report looks tidy.",
-  x      = "It ensures your packages are up to date.",
+c(x = "It clears the console so the report looks tidy.",
+  x = "It ensures your packages are up to date.",
   answer = "It checks that your script does not depend on objects that only exist because you ran chunks out of order during development.",
-  x      = "It is faster than rendering the document directly.") |>
+  x = "It is faster than rendering the document directly.") |>
   sample() |> longmcq() |> cat()
 ```
 
@@ -210,10 +199,10 @@ What is wrong with the following file path in a Quarto report: `read_csv("C:/Use
 #| label: path-mcq
 #| results: asis
 #| echo: false
-c(x      = "The file extension should be .xlsx, not .csv.",
+c(x = "The file extension should be .xlsx, not .csv.",
   answer = "It uses an absolute file path which will not work on another computer, making the report non-reproducible.",
-  x      = "You should use read.csv() instead of read_csv().",
-  x      = "The folder name 'ADS' should be in lowercase.") |>
+  x = "You should use read.csv() instead of read_csv().",
+  x = "The folder name 'ADS' should be in lowercase.") |>
   sample() |> longmcq() |> cat()
 ```
 
@@ -225,10 +214,10 @@ You load a dataset and run `count(dat, gender)` and see the values "Female", "fe
 #| label: data-check-mcq
 #| results: asis
 #| echo: false
-c(x      = "The data has too many columns.",
-  x      = "The gender column should be numeric, not character.",
+c(x = "The data has too many columns.",
+  x = "The gender column should be numeric, not character.",
   answer = "There are inconsistent labels that need to be recoded before analysis.",
-  x      = "The count() function is not appropriate for character variables.") |>
+  x = "The count() function is not appropriate for character variables.") |>
   sample() |> longmcq() |> cat()
 ```
 
@@ -238,10 +227,10 @@ Which of the following is the best first step when you receive a new dataset?
 #| label: first-step-mcq
 #| results: asis
 #| echo: false
-c(x      = "Start writing ggplot code to visualise the main variables.",
-  x      = "Run a statistical test to check for significant differences.",
+c(x = "Start writing ggplot code to visualise the main variables.",
+  x = "Run a statistical test to check for significant differences.",
   answer = "Inspect the structure of the data using functions like glimpse(), summary(), or head() to understand what each variable contains.",
-  x      = "Immediately filter out any rows with missing data using drop_na().") |>
+  x = "Immediately filter out any rows with missing data using drop_na().") |>
   sample() |> longmcq() |> cat()
 ```
 
