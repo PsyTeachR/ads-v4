@@ -139,10 +139,11 @@ In RStudio
 
 By selecting Quarto website, it will automatically build the files you need for a simple website.
 
-* `example_website.Rproj` is your RStudio Project file. Opening this file launches RStudio with the correct working directory and project settings.* `_quarto.yml` is the control file for your website. It tells Quarto how to build the site, things like the title, navigation bar, theme, and output folder. Every time you render your website, Quarto reads this file first to decide which pages to include and how they should look.
+* `myname_website.Rproj` is your RStudio Project file. Opening this file launches RStudio with the correct working directory and project settings.
+* `_quarto.yml` is the control file for your website. It tells Quarto how to build the site, things like the title, navigation bar, theme, and output folder. Every time you render your website, Quarto reads this file first to decide which pages to include and how they should look.
 * `styles.css` controls your site’s styling, things like colours, fonts, and spacing. CSS stands for Cascading Style Sheets. 
 * `.gitignore` is a hidden housekeeping file used by Git. It lists any files or folders that should not be tracked or uploaded to GitHub (for example, large data files or temporary build folders). When you see a filename starting with a dot (.), it usually means “hidden system file.” You should not delete it, but you rarely need to edit it manually.
-* `index.qmd` is the homepage of your website. When someone visits your site (for example, https://yourname.github.io), Quarto uses this file as the first page they see. You can customise it with text, images, or links to other pages (like about.qmd).
+* `index.qmd` is the homepage of your website. When someone visits your site (for example, https://yourusername.github.io/reponame/), Quarto uses this file as the first page they see. You can customise it with text, images, or links to other pages (like about.qmd).
 * `about.qmd` is one of your content pages written in Quarto Markdown (.qmd). It usually becomes your About Me or Biography page once the site is published.
 You can open it in RStudio and edit the text just like you would for any other Quarto report.
 
@@ -209,7 +210,7 @@ usethis::use_github()
 
 ## GitHub pages
 
-GitHub Pages is a free service from GitHub that lets you turn a repository into a live website. Instead of just storing your files on GitHub, you can publish them so that anyone can view them in a web browser — for example, at a URL like https://yourusername.github.io/.
+GitHub Pages is a free service from GitHub that lets you turn a repository into a live website. Instead of just storing your files on GitHub, you can publish them so that anyone can view them in a web browser — for example, at a URL like https://yourusername.github.io/reponame/.
 
 It works by taking the files in your repository (for example, HTML pages created by Quarto or Markdown) and automatically serving them as a website. Every time you push new changes to GitHub, the site updates within a few minutes. You don’t need to buy hosting or manage servers,  GitHub handles everything behind the scenes.
 
@@ -218,7 +219,7 @@ For this course, GitHub Pages is what allows you to publish your Quarto website 
 ::: {.callout-tip .activity}
 
 1. In your repository on GitHub, click on Settings then click Pages, which is in the left hand pane. 
-2. Under Branch, select `master` and then `docs` then click save.
+2. Under Branch, select `main` and then `docs` then click save.
 3. Your website will then be available at https://yourusername.github.io/reponame/ 
 :::
 
@@ -236,7 +237,7 @@ We don't need them straight away but it will help us to set up a few new folders
 In the Files pane, create four new folders in your main website folder (e.g., where your `_quarto.yml` is stored).
 
 1. A folder named `images`
-2. A folder named `blog`
+2. A folder named `posts`
 3. A folder named `data`
 4. A folder names `files`
 
@@ -431,7 +432,7 @@ h3, .h3 { font-size: 1.5rem; }
 
 ::: {.callout-tip .activity}
 
-1. Update your `style.css` with my styling. Change some of the numbers then render the site to see how it changes the look.
+1. Update your `styles.css` with my styling. Change some of the numbers then render the site to see how it changes the look.
 2. Once you've settled on a style, render your website again. Your profile should now be a sensible size.
 
 :::
@@ -507,7 +508,6 @@ format:
     theme:
       light: cosmo
       dark: slate
-    toggle: true           # adds the dark/light switch in the navbar
 ```
 
 2. Inside your `posts` folder, create a file called `index.qmd.`
@@ -554,7 +554,7 @@ By default, when you created a new Quarto Website project it gave you a file nam
   navbar:
     left:
       - text: "Blog"
-        href: post.qmd
+        href: posts/index.qmd
       - text: "Contact"
         href: contact.qmd
       - text: "CV"
