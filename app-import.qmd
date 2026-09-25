@@ -28,7 +28,7 @@ You should have all of these packages installed already, but if you get the mess
 #| verbatim: r setup, include=FALSE
 library(tidyverse)     # includes readr & tibble
 library(rio)           # for almost any data import/export
-library(haven)         # for SPSS, Stata,and SAS files
+library(haven)         # for SPSS, Stata, and SAS files
 library(readxl)        # for Excel files
 library(googlesheets4) # for Google Sheets
 ```
@@ -136,7 +136,7 @@ Download this [directory of data files](data/data.zip), unzip the folder, and sa
 #| include: false
 demo <- tibble(
   character = LETTERS[1:6],
-  factor = factor(rep(c("high", "low", "med"), 2), 
+  factor = factor(rep(c("high", "low", "med"), 2),
                   levels = c("low", "med", "high")),
   integer = 1:6,
   double = 1.5:6.5,
@@ -157,10 +157,10 @@ export(demo, "data/demo.json")
 The type of data files you have to work with will likely depend on the software that you typically use in your workflow. The <pkg>rio</pkg> package has very straightforward functions for reading and saving data in most common formats: `rio::import()` and `rio::export()`. 
 
 ```{r}
-demo_tsv  <- import("data/demo.tsv")  # tab-separated values
-demo_csv  <- import("data/demo.csv")  # comma-separated values
-demo_xls  <- import("data/demo.xlsx") # Excel format
-demo_sav  <- import("data/demo.sav")  # SPSS format
+demo_tsv <- import("data/demo.tsv")  # tab-separated values
+demo_csv <- import("data/demo.csv")  # comma-separated values
+demo_xls <- import("data/demo.xlsx") # Excel format
+demo_sav <- import("data/demo.sav")  # SPSS format
 ```
 
 
@@ -170,10 +170,10 @@ However, it is also useful to know the specific functions that are used to impor
 
 ```{r}
 #| message: false
-demo_tsv <- readr::read_tsv("data/demo.tsv")
-demo_csv <- readr::read_csv("data/demo.csv")
-demo_xls <- readxl::read_excel("data/demo.xlsx")
-demo_sav <- haven::read_sav("data/demo.sav")
+demo_tsv <- read_tsv("data/demo.tsv")
+demo_csv <- read_csv("data/demo.csv")
+demo_xls <- read_excel("data/demo.xlsx")
+demo_sav <- read_sav("data/demo.sav")
 ```
 
 ::: {.callout-tip .activity}
@@ -186,7 +186,7 @@ If you keep data in Google Sheets, you can access it directly from R using `r pk
 #| message: false
 gs4_deauth() # skip authorisation for public data
 
-demo_gs4  <- googlesheets4::read_sheet(
+demo_gs4 <- read_sheet(
   ss = "16dkq0YL0J7fyAwT1pdgj1bNNrheckAU_2-DKuuM6aGI"
 )
 ```
@@ -215,7 +215,7 @@ glimpse(demo_gs4)
 The <pkg>readr</pkg> functions display a message when you import data explaining what `r glossary("data type")` each column is.
 
 ```{r}
-demo <- readr::read_csv("data/demo.csv")
+demo <- read_csv("data/demo.csv")
 ```
 
 The "Column specification" tells you which `r glossary("data type")` each column is. You can review data types in @sec-data-types. Options are:
@@ -249,7 +249,7 @@ corrected_cols <- cols(
   date = col_date(format = "%Y-%m-%d")
 )
 
-demo <- readr::read_csv("data/demo.csv", col_types = corrected_cols)
+demo <- read_csv("data/demo.csv", col_types = corrected_cols)
 ```
 
 ::: {.callout-note}
@@ -261,7 +261,7 @@ The functions from <pkg>readxl</pkg> for loading `.xlsx` sheets have a different
 For SPSS data, whilst `rio::import()` will just read the numeric values of factors and not their labels, the function `read_sav()` from <pkg>haven</pkg> reads both. However, you have to convert factors from a haven-specific "labelled double" to a factor (we have no idea why haven doesn't do this for you).
 
 ```{r}
-demo_sav$factor <- haven::as_factor(demo_sav$factor)
+demo_sav <- mutate(demo_sav, factor = as_factor(factor))
 
 glimpse(demo_sav)
 ```
@@ -279,7 +279,7 @@ Let's create a small table with the names of three [Avatar](https://en.wikipedia
 
 If you don't know the value for one of the cells, you can enter `r glossary("NA")`, which we have to do for Sokka because he doesn't have any bending ability. If all the values in the column are the same, you can just enter one value and it will be copied for each row.
 
-```{r}    
+```{r}
 #| label: tibble-define
 avatar <- tibble(
   name = c("Katara", "Toph", "Sokka"),
@@ -327,12 +327,12 @@ You can authorise interactively using the following code (and your own email), w
 
 ```{r}
 #| eval: false
-# authorise your account 
+# authorise your account
 # this only needs to be done once per script
 gs4_auth(email = "myemail@gmail.com")
 
 # create a new sheet
-sheet_id <- gs4_create(name = "demo-file", 
+sheet_id <- gs4_create(name = "demo-file",
                        sheets = "letters")
 
 # define the data table to save
@@ -341,11 +341,11 @@ letter_data <- tibble(
   integer = 1:5,
   double = c(1.1, 2.2, 3.3, 4.4, 5.5),
   logical = c(TRUE, FALSE, TRUE, FALSE, TRUE),
-  date = lubridate::today()
+  date = today()
 )
 
-write_sheet(data = letter_data, 
-            ss = sheet_id, 
+write_sheet(data = letter_data,
+            ss = sheet_id,
             sheet = "letters")
 
 ## append some data
@@ -354,7 +354,7 @@ new_data <- tibble(
   integer = 6L,
   double = 6.6,
   logical = FALSE,
-  date = lubridate::today()
+  date = today()
 )
 sheet_append(data = new_data,
              ss = sheet_id,
@@ -402,7 +402,8 @@ What if you import some data and it guesses the wrong column type? The most comm
 The data directory you downloaded contains a file called "mess.csv". Let's try loading this dataset.
 
 ```{r}
-mess <- rio::import("data/mess.csv")
+#| warning: false
+mess <- import("data/mess.csv")
 ```
 
 When importing goes wrong, it's often easier to fix it using the  specific importing function for that file type (e.g., use `read_csv()` rather than `rio::import()`. This is because the problems tend to be specific to the file format and you can look up the help for these functions more easily. For CSV files, the import function is `readr::read_csv`.
@@ -422,7 +423,7 @@ First, the file starts with a note: "This is my messy dataset" and then a blank 
 
 ```{r}
 #| label: mess
-mess <- read_csv("data/mess.csv", 
+mess <- read_csv("data/mess.csv",
                  skip = 2)
 glimpse(mess)
 ```
@@ -463,7 +464,7 @@ ct <- cols(
   date = col_date(format = "%Y-%m-%d")
 )
 
-tidier <- read_csv("data/mess.csv", 
+tidier <- read_csv("data/mess.csv",
                    skip = 2,
                    col_types = ct)
 ```
@@ -483,7 +484,7 @@ prob <- problems(tidier)
 The output of `problems()` tells you what row (`r prob$row[[1]]`) and column (`r prob$col[[1]]`) the error was found in, what kind of data was expected (`r prob$expected[[1]]`), and what the actual value was (`r prob$actual[[1]]`). If you specifically tell `read_csv()` to import a column as an integer, any characters (i.e., not numbers) in the column will produce a warning like this and then be recorded as `NA`. You can manually set what missing values are recorded as with the `na` argument.
 
 ```{r}
-tidiest <- read_csv("data/mess.csv", 
+tidiest <- read_csv("data/mess.csv",
                    skip = 2,
                    na = c("", "NA", "missing"),
                    col_types = ct)
@@ -524,7 +525,6 @@ We're going to use the built-in `starwars` dataset that contains data about Star
 `r hide()`
 
 ```{r}
-#| eval: true
 data(starwars)
 export(starwars, "data/starwars.csv")
 starwars <- read_csv("data/starwars.csv")
@@ -541,7 +541,6 @@ starwars <- read_csv("data/starwars.csv")
 `r hide()`
 
 ```{r}
-#| eval: true
 spec(starwars)
 corrected_cols <- cols(
   name = col_character(),
@@ -571,18 +570,27 @@ starwars <- read_csv("data/starwars.csv", col_types = corrected_cols)
 Produce the following plots and one plot of your own choosing. Write a brief summary of what each plot shows and any conclusions you might reach from the data. 
 
 ```{r}
+#| label: fig-sw-height
 #| echo: false
 #| warning: false
+#| fig-cap: Histogram of Star Wars character heights.
+#| fig-alt: A histogram of the heights in cm of Star Wars characters, in bins
+#|   25 cm wide from about 50 to 275 cm, with most characters between 150 and 200 cm.
 ggplot(starwars, aes(height)) +
-  geom_histogram(binwidth = 25, colour = "black", alpha = .3) +
+  geom_histogram(binwidth = 25, colour = "black", alpha = 0.3) +
   labs(title = "Height (cm) distribution of Star Wars Characters") +
   theme_classic() +
   scale_x_continuous(breaks = seq(from = 50, to = 300, by = 25))
 ```
 
 ```{r}
+#| label: fig-sw-mass-height
 #| echo: false
 #| warning: false
+#| fig-cap: Scatterplot of Star Wars character mass by height.
+#| fig-alt: A scatterplot of mass in kg against height in cm for Star Wars
+#|   characters. Most characters weigh under 200 kg, with one outlier at
+#|   about 175 cm and over 1300 kg.
 ggplot(starwars, aes(height, mass)) +
   geom_point() +
   labs(title = "Mass (kg) by height (cm) distribution of Star Wars Characters") +
@@ -593,11 +601,16 @@ ggplot(starwars, aes(height, mass)) +
 ```
 
 ```{r}
+#| label: fig-sw-gender
 #| echo: false
+#| fig-cap: Bar chart of the number of Star Wars characters of each gender.
+#| fig-alt: A bar chart of the number of Star Wars characters of each gender,
+#|   with bars for Masculine (66), Feminine (17), and Missing (4) in shades of
+#|   blue-green.
 ggplot(starwars, aes(x = gender, fill = gender)) +
   geom_bar(show.legend = FALSE, colour = "black") +
-  scale_x_discrete(name = "Gender of character", labels = (c("Masculine", "Feminine", "Missing"))) +
-  scale_fill_brewer(palette = 2) +
+  scale_x_discrete(name = "Gender of character", labels = c("Masculine", "Feminine", "Missing")) +
+  scale_fill_brewer(palette = "BuGn") +
   theme_bw() +
   labs(title = "Number of Star Wars characters of each gender")
 ```
@@ -606,10 +619,10 @@ ggplot(starwars, aes(x = gender, fill = gender)) +
 ```{r}
 #| eval: false
 ggplot(starwars, aes(height)) +
-  geom_histogram(binwidth = 25, colour = "black", alpha = .3) +
-  scale_x_continuous(breaks = seq(from = 50, to = 300, by = 25)) +
+  geom_histogram(binwidth = 25, colour = "black", alpha = 0.3) +
   labs(title = "Height (cm) distribution of Star Wars Characters") +
-  theme_classic()
+  theme_classic() +
+  scale_x_continuous(breaks = seq(from = 50, to = 300, by = 25))
 ```
 
 ```{r}
@@ -627,10 +640,10 @@ ggplot(starwars, aes(height, mass)) +
 #| eval: false
 ggplot(starwars, aes(x = gender, fill = gender)) +
   geom_bar(show.legend = FALSE, colour = "black") +
-  scale_x_discrete(name = "Gender of character", labels = (c("Masculine", "Feminine", "Missing"))) +
-  scale_fill_brewer(palette = 2) +
-  labs(title = "Number of Star Wars characters of each gender") +
-  theme_bw()
+  scale_x_discrete(name = "Gender of character", labels = c("Masculine", "Feminine", "Missing")) +
+  scale_fill_brewer(palette = "BuGn") +
+  theme_bw() +
+  labs(title = "Number of Star Wars characters of each gender")
 ```
 
 `r unhide()`
@@ -651,8 +664,10 @@ knitr::include_graphics("https://upload.wikimedia.org/wikipedia/commons/thumb/c/
 ```
 
 ```{r}
+#| label: fig-sw-logo
 #| echo: false
 #| out-width: 50%
+#| fig-alt: The Star Wars logo.
 #| fig-cap: Adaptation of Star Wars logo created by Weweje; original logo by Suzy Rice,
 #|   1976. CC-BY-3.0
 knitr::include_graphics("https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Star_wars2.svg/2880px-Star_wars2.svg.png")

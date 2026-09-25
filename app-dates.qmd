@@ -35,7 +35,7 @@ date_formats <- tibble(
 write_csv(date_formats, "data/date_formats.csv")
 
 # read it in
-df <- read_csv("data/date_formats.csv")
+date_data <- read_csv("data/date_formats.csv")
 ```
 
 You can see that only the first column read as a date, and the rest read as characters. You can set the date format using the `col_types` argument and two helper functions, `cols()` and `col_date()`.
@@ -45,9 +45,9 @@ ct <- cols(ok = col_date("%Y %B %d"),
            bad = col_date("%B %d, %Y"),
            terrible = col_date("%a is %d %y %m"))
 
-df <- read_csv("data/date_formats.csv", 
-               col_types = ct)
-df
+date_data <- read_csv("data/date_formats.csv",
+                      col_types = ct)
+date_data
 ```
 
 
@@ -95,22 +95,22 @@ You frequently need to extract parts of a date/time for plotting. The following 
 
 ```{r}
 # get the date and time when this function is run
-now <- now(tzone = "GMT")
+current_time <- now(tzone = "GMT")
 
 # get separate parts
 time_parts <- list(
-  second  = second(now),
-  minute  = minute(now),
-  hour    = hour(now),
-  day     = day(now),  # day of the month (same as mday())
-  wday    = wday(now), # day of the week
-  yday    = yday(now), # day of the year
-  week    = week(now),
-  isoweek = isoweek(now), # ISO 8601 week calendar (Monday start)
-  epiweek = epiweek(now), # CDC epidemiological week (Sunday Start)
-  month   = month(now),
-  year    = year(now),
-  tz      = tz(now)
+  second  = second(current_time),
+  minute  = minute(current_time),
+  hour    = hour(current_time),
+  day     = day(current_time),  # day of the month (same as mday())
+  wday    = wday(current_time), # day of the week
+  yday    = yday(current_time), # day of the year
+  week    = week(current_time),
+  isoweek = isoweek(current_time), # ISO 8601 week calendar (Monday start)
+  epiweek = epiweek(current_time), # CDC epidemiological week (Sunday Start)
+  month   = month(current_time),
+  year    = year(current_time),
+  tz      = tz(current_time)
 )
 
 str(time_parts)
@@ -200,7 +200,6 @@ ymd_hm("2022-01-24 10:35") |> round_date(unit = "hour")
 You may need to work with dates from a different locale than your computer's defaults, such as dates written in French or Russian. Or your computer may have a non-English locale. Set the `locale` argument to the relevant language code.
 
 ```{r}
-#| error: true
 ymd("2022 January 24", locale = "en_GB")
 ymd("2022 Janvier 24", locale = "fr_FR.UTF-8")
 wday("2022-01-03", label = TRUE, locale = "ru_RU.UTF-8")
@@ -233,7 +232,7 @@ Let's work through some examples with downloaded tweets from the [class data](da
 #| message: false
 # read all metrics files in data/tweets/
 tweets <- list.files(
-  path = "data/tweets", 
+  path = "data/tweets",
   pattern = "^tweet_activity_metrics",
   full.names = TRUE
 ) |>
@@ -245,14 +244,14 @@ The `time` column is already in date/time (POSIXct) format, but what if we wante
 
 ```{r}
 #| label: weekday-tweets
-#| fig-width: !expr 12/2
-#| fig-height: !expr 2.5/2
+#| fig-width: 6
+#| fig-height: 1.25
 tweets |>
   mutate(weekday = wday(time, label = TRUE),
          hour = hour(time)) |>
   ggplot(aes(x = hour, fill = weekday)) +
   geom_bar(alpha = 0.5, show.legend = FALSE) +
-  facet_grid(~weekday) +
+  facet_grid(cols = vars(weekday)) +
   scale_fill_manual(values = rainbow(7)) +
   scale_x_continuous(breaks = seq(0, 24, 4))
 ```
@@ -262,12 +261,11 @@ A nice side-effect of using the lubridate function to get days of the week or mo
 
 ```{r}
 #| label: month-tweets
-#| error: true
 tweets |>
   mutate(month = month(time, label = TRUE, abbr = FALSE, locale = "el_GR.UTF-8")) |>
   ggplot(aes(x = month, fill = month)) +
   geom_bar(show.legend = FALSE) +
-  scale_x_discrete(name = NULL, guide = guide_axis(n.dodge=2))
+  scale_x_discrete(name = NULL, guide = guide_axis(n.dodge = 2))
 ```
 
 

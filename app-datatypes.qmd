@@ -11,7 +11,7 @@ library(tidyverse) # loads the tibble package
 Data can be numbers, words, true/false values or combinations of these. The basic `r glossary("data type", "data types")` in R are: `r glossary("numeric")`, `r glossary("character")`, and `r glossary("logical")`, as well as the special classes of `r glossary("factor")` and date/times.
 
 ```{r}
-#| label: excel-format-cells-e
+#| label: fig-excel-format-cells
 #| echo: false
 #| fig-cap: Data types are like the categories when you format cells in Excel.
 include_graphics("images/appx/excel-format-cells.png")
@@ -85,7 +85,7 @@ You might also see logical values abbreviated as `T` and `F`, or `0` and `1`. Th
 A `r glossary("factor")` is a specific type of integer that lets you specify the categories and their order. This is useful in data tables to make plots display with categories in the correct order.
 
 ```{r}
-myfactor <- factor("B", levels = c("A", "B","C"))
+myfactor <- factor("B", levels = c("A", "B", "C"))
 myfactor
 ```
 
@@ -101,11 +101,11 @@ class(myfactor)
 Dates and times are represented by doubles with special classes. Although `typeof()` will tell you they are a double, you can tell that they are dates by checking their `class()`. Datetimes can have one or more of a few classes that start with `POSIX`.
 
 ```{r}
-date <- as.Date("2022-01-24")
+my_date <- as.Date("2022-01-24")
 datetime <- ISOdatetime(2022, 1, 24, 10, 35, 00, "GMT")
-typeof(date)
+typeof(my_date)
 typeof(datetime)
-class(date)
+class(my_date)
 class(datetime)
 ```
 
@@ -177,7 +177,7 @@ You can't mix data types in a vector; all elements of the vector must be the sam
 If we wanted to pick specific values out of a vector by position, we can use square brackets (an `r glossary("extract operator")`, or `[]`) after the vector.
 
 ```{r}
-#| label: vec_select
+#| label: vec-select
 values <- c(10, 20, 30, 40, 50)
 values[2] # selects the second value
 ```
@@ -185,7 +185,7 @@ values[2] # selects the second value
 You can select more than one value from the vector by putting a vector of numbers inside the square brackets. For example, you can select the 18th, 19th, 20th, 21st, 4th, 9th and 15th letter from the built-in vector `LETTERS` (which gives all the uppercase letters in the Latin alphabet).
 
 ```{r}
-#| label: vec_index
+#| label: vec-index
 word <- c(18, 19, 20, 21, 4, 9, 15)
 LETTERS[word]
 ```
@@ -206,7 +206,7 @@ LETTERS[secret]
 You can also create 'named' vectors, where each element has a name. For example:
 
 ```{r}
-#| label: vec_named
+#| label: vec-named
 vec <- c(first = 77.9, second = -13.2, third = 100.1)
 vec
 ```
@@ -214,7 +214,7 @@ vec
 We can then access elements by name using a character vector within the square brackets. We can put them in any order we want, and we can repeat elements:
 
 ```{r}
-#| label: vec_named2
+#| label: vec-named2
 vec[c("third", "second", "second")]
 ```
 
@@ -225,7 +225,7 @@ We can get the vector of names using the `names()` function, and we can set or c
 Another way to access elements is by using a logical vector within the square brackets. This will pull out the elements of the vector for which the corresponding element of the logical vector is `TRUE`. If the logical vector doesn't have the same length as the original, it will repeat. You can find out how long a vector is using the `length()` function.
 
 ```{r}
-#| label: vec_len
+#| label: vec-len
 length(LETTERS)
 LETTERS[c(TRUE, FALSE)]
 ```
@@ -267,7 +267,7 @@ The `rep()` function is useful to create a vector of logical values (`TRUE`/`FAL
 #| label: eiko
 # Get IDs in the pattern Y Y N N ...
 ids <- 1:40
-yynn <- rep(c(TRUE, FALSE), each = 2, 
+yynn <- rep(c(TRUE, FALSE), each = 2,
             length.out = length(ids))
 ids[yynn]
 ```
@@ -277,7 +277,7 @@ ids[yynn]
 
 Recall that vectors can contain data of only one type. What if you want to store a collection of data of different data types? For that purpose you would use a `r glossary("list")`. Define a list using the `list()` function.
 
-```{r}   
+```{r}
 #| label: list-define
 
 data_types <- list(
@@ -389,7 +389,7 @@ The code below uses `r glossary("base R")` to produce the same subsets as the fu
 
 siblings   <- avatar[c(1, 3), ] # rows (by number)
 bends      <- avatar[[2]] # column vector (by number)
-friendly   <- avatar$friendly  # column vector (by name)
+friendly   <- avatar$friendly # column vector (by name)
 bends_name <- avatar[, c("bends", "name")] # subset table (by name)
 toph       <- avatar[[2, 1]] # single cell (row, col)
 ```
@@ -399,7 +399,5 @@ toph       <- avatar[[2, 1]] # single cell (row, col)
 ```{r}
 #| echo: false
 #| results: asis
-glossary_table(as_kable = FALSE) |> 
-  kableExtra::kable(row.names = FALSE, escape = FALSE) |>
-  unclass() |> cat()
+glossary_table()
 ```
