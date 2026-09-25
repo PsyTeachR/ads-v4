@@ -9,3 +9,8 @@ stuff/*\.mov
 /.quarto/
 
 **/*.quarto_ipynb
+
+# knitr/quarto build output outside docs/
+*_files/
+/*.html
+Rplots.pdf
