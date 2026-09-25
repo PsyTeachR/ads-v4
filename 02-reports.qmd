@@ -15,7 +15,7 @@
     * base:: `max()`, `min()`, `nrow()`, `str()`, `summary()`
     * utils:: `View()`
 * tidyverse (you can use all these with `library(tidyverse)`)
-    * readr:: `readr::read_csv()`, `readr::row_spec()`
+    * readr:: `readr::read_csv()`
     * dplyr:: `dplyr::count()`, `dplyr::filter()`
     * ggplot2:: `ggplot2::aes()`, `ggplot2::geom_point()`, `ggplot2::ggplot()`, `ggplot2::labs()`
 * other (you need to load each package to use these)
@@ -36,7 +36,6 @@ For reference, here are the packages we will use in this chapter. If running the
 #| message: false
 #| code-summary: Chapter packages
 library(tidyverse) # various data manipulation functions
-library(quarto)    # for rendering a report from a script
 ```
 
 ## Projects {#sec-projects}
@@ -600,7 +599,7 @@ If you have a lot of customisations, you may prefer to show images from a code b
 #| fig-link: https://psyteachr.github.io
 #| fig-cap: "PsyTeachR is a group of psychologists at the University of Glasgow who create open source teaching materials."
 #| fig-cap-location: top
-knitr::include_graphics("images/logos/psyTeachR_logo.png", )
+knitr::include_graphics("images/logos/psyTeachR_logo.png")
 ```
 
 ::: {.callout-note collapse="true"}
@@ -838,9 +837,9 @@ format:
 ```
 :::
 
-The `df-print: paged` option prints data frames using `rmarkdown::paged_table()` automatically. You can use `df_print: kable` to default to the simple kable style.
+The `df-print: paged` option prints data frames using `rmarkdown::paged_table()` automatically. You can use `df-print: kable` to default to the simple kable style.
 
-The built-in bootswatch themes are: default, cerulean, cosmo, darkly, flatly, journal, lumen, paper, readable, sandstone, simplex, spacelab, united, and yeti. You can [view and download more themes](https://bootswatch.com/4/). 
+The built-in bootswatch themes are: default, cerulean, cosmo, cyborg, darkly, flatly, journal, litera, lumen, lux, materia, minty, morph, pulse, quartz, sandstone, simplex, sketchy, slate, solar, spacelab, superhero, united, vapor, yeti, and zephyr. You can [view and download more themes](https://bootswatch.com/). 
 
 ::: {.callout-tip .activity}
 
@@ -911,14 +910,14 @@ install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
-Once you've done this, update your YAML heading to add a `pdf_document` section and render a PDF document. The options for PDFs are more limited than for HTML documents, so if you just replace `html` with `pdf`, you may need to remove some options if you get an error that looks like "Functions that produce HTML output found in document targeting PDF output."
+Once you've done this, update your YAML heading to add a `pdf` section and render a PDF document. The options for PDFs are more limited than for HTML documents, so if you just replace `html` with `pdf`, you may need to remove some options if you get an error that looks like "Functions that produce HTML output found in document targeting PDF output."
 
 ```  md
 ---
 format:
   pdf:
     df-print: kable
-    toc: TRUE
+    toc: true
 ---
 ```
 :::
