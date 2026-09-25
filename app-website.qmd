@@ -307,7 +307,7 @@ page-layout: full
 
 ### Grid layout
 
-* The triple colons (:::) mark the start of a div block in Quarto’s markdown. Here, the classes inside {} use Bootstrap grid styling, which Quarto supports out of the box. 
+* The triple colons (`:::`) mark the start of a div block in Quarto’s markdown. Here, the classes inside {} use Bootstrap grid styling, which Quarto supports out of the box. 
 * `.grid` starts a grid layout (think of it as rows and columns). 
 * `.gap-4` adds some space between elements. 
 * `.g-col-12` means “take the full width on small screens". 
@@ -353,11 +353,11 @@ page-layout: full
 
 ### Second column and biography
 
-* ::: closes the first column and the next ::: opens the second one.
+* `:::` closes the first column and the next `:::` opens the second one.
 * `.g-col-12 .g-col-md-8` means this section takes up eight columns on medium or larger screens.
 * The `## Biography` heading introduces the text that follows.
 * Everything below is normal Markdown — just edit or replace it with your own biography paragraph.
-* At the very end, you’ll see two more :::, the first closes the second column and the second closes the grid layout.
+* At the very end, you’ll see two more `:::`, the first closes the second column and the second closes the grid layout.
 * This tells Quarto you’ve finished describing the page structure.
 
 ``` markdown
