@@ -24,7 +24,7 @@ library(janitor)   # data table cleaning
 * tidyverse (you can use all these with `library(tidyverse)`)
   * readr:: `read_csv()`
   * tibble:: `tibble()`
-  * dplyr:: `count()`, `select()`, `filter()`, `arrange()`, `desc()`, `mutate()`, `summarise()`, `group_by()`, `ungroup()`, `rename()`, `relocate()`, `slice_max()`, `bind_rows()`, `case_when()`, `na_if()`, `across()`, `row_number()`, `min_rank()`
+  * dplyr:: `count()`, `select()`, `filter()`, `arrange()`, `desc()`, `mutate()`, `summarise()`, `group_by()`, `ungroup()`, `rename()`, `relocate()`, `slice_max()`, `bind_rows()`, `case_when()`, `recode_values()`, `na_if()`, `across()`, `row_number()`, `min_rank()`
   * tidyr:: `pivot_wider()`, `drop_na()`
   * stringr:: `str_detect()`
   * tidyselect:: `starts_with()`, `ends_with()`, `contains()`, `matches()`, `num_range()`, `all_of()`, `any_of()`, `everything()`, `where()`
@@ -61,7 +61,7 @@ library(janitor)   # clean up data tables
 :::
 
 ::: {.callout-warning}
-At this point in ADS it's very likely you will have the most recent version of the <pkg>tidyverse</pkg> packages but just in case, be aware that the function `case_when()` that we will use in this chapter was updated to introduce new arguments and ways of handling `NA`. The code we provide in this chapter will only work if you have v1.1.0 or above of <pkg>dplyr</pkg> installed. To check run `packageVersion("dplyr")` and if it's below 1.1.0, install it again to update.
+At this point in ADS it's very likely you will have the most recent version of the <pkg>tidyverse</pkg> packages but just in case, be aware that the function `case_when()` that we will use in this chapter was updated to introduce new arguments and ways of handling `NA`, and the function `recode_values()` is new in v1.2.0. The code we provide in this chapter will only work if you have v1.2.0 or above of <pkg>dplyr</pkg> installed. To check run `packageVersion("dplyr")` and if it's below 1.2.0, install it again to update.
 :::
 
 ## Wrangling functions
@@ -569,9 +569,105 @@ transport_data <- transport_factor |>
 Be mindful that `.default` uses `=` whilst the others use `~`. Emily has lost quite a lot of her time and sanity to not realising this. 
 :::
 
+::: {.callout-warning}
+## Can't combine data types
+
+All the values that `case_when()` returns (on the right of each `~` and in `.default`) end up in the same column, so they must all be the same data type. If you mix numbers and text, you'll get an error:
+
+```{r}
+#| label: case-when-type-error
+#| error: true
+tibble(x = c(1, 2, 3)) |>
+  mutate(y = case_when(
+    x == 1 ~ 10,
+    .default = "other"
+  ))
+```
+
+To fix it, make all the outputs the same type, for example all numbers (`.default = 0`) or all text (`x == 1 ~ "10"`). `NA` works with any type.
+:::
+
 
 
 Just like `filter()`, `mutate()` is incredibly powerful and the scope of what you can create is far beyond what we can cover in this book. 
+
+#### Recoding values
+
+Datasets often store categories as number codes, such as `1` for "control" and `2` for "treatment". R treats these as numbers, so you'll usually want to turn them into a labelled `r glossary("factor")` with `factor()`:
+
+* `levels`: the original values, in the order you want them displayed
+* `labels`: the new labels, **in the same order as `levels`**
+
+```{r}
+#| label: recode-factor
+study <- tibble(
+  id = 1:6,
+  group = c(1, 2, 2, 1, 3, 3)
+)
+
+study_recoded <- study |>
+  mutate(group_label = factor(
+    group,
+    levels = c(1, 2, 3),
+    labels = c("control", "treatment", "waitlist")
+  ))
+```
+
+Always check that a recode worked. Counting the combinations of old and new values is a quick way to do this: each code should match exactly one label.
+
+```{r}
+count(study_recoded, group, group_label)
+```
+
+::: {.callout-warning}
+## Recoding pitfalls
+
+* R matches `labels` to `levels` by position only, so if you type the labels in a different order, your groups will be silently swapped.
+* Put the recoded values in a new column (like `group_label`) rather than overwriting the original. If you overwrite `group` and then run the code again, R looks for the values 1, 2 and 3, can't find any, and turns the whole column into `NA`.
+
+```{r}
+#| label: recode-twice
+study_overwritten <- study |>
+  mutate(group = factor(group,
+                        levels = c(1, 2, 3),
+                        labels = c("control", "treatment", "waitlist")))
+
+# running the same recode again on the already-recoded column
+study_overwritten |>
+  mutate(group = factor(group,
+                        levels = c(1, 2, 3),
+                        labels = c("control", "treatment", "waitlist")))
+```
+:::
+
+The <pkg>dplyr</pkg> function `recode_values()` does a similar job, but can map old values to any new values, not just factor labels. Write each mapping as `old ~ new`, like in `case_when()`. Any values you don't list become `NA`, unless you set `default` (note: no dot, unlike `.default` in `case_when()`).
+
+```{r}
+#| label: recode-values
+study |>
+  mutate(group_label = recode_values(
+    group,
+    1 ~ "control",
+    2 ~ "treatment",
+    default = "other"
+  ))
+```
+
+Use `factor()` when you want to control the order categories appear in plots and tables, and `recode_values()` when you just need new values. If you only want to change a few values and keep the rest as they are, use `replace_values()` instead.
+
+::: {.callout-tip}
+## Reverse scoring
+
+Questionnaires often include reverse-worded items, where a high score means the opposite of the other items. To reverse score a 1 to 5 item, subtract each response from the maximum score plus one (`6 - response`), so 1 becomes 5, 2 becomes 4, and so on. For a 1 to 7 scale, use `8 - response`.
+
+```{r}
+#| label: reverse-score
+survey <- tibble(id = 1:5, q3 = c(1, 2, 3, 4, 5))
+
+survey |>
+  mutate(q3_rev = 6 - q3)
+```
+:::
 
 ### Summarise {#sec-dplyr-summarise}
 
