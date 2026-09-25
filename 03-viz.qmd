@@ -138,7 +138,7 @@ Load the data by copying the following into a code block in your script, and run
 
 ```{r}
 #| eval: false
-pip <- read_csv("https://raw.githubusercontent.com/PsyTeachR/ads-v3/refs/heads/master/data/pip_gini_welfare_2010.csv")
+pip <- read_csv("https://raw.githubusercontent.com/psyteachr/ads-v4/refs/heads/master/data/pip_gini_welfare_2010.csv")
 ```
 :::
 
@@ -1376,7 +1376,7 @@ library(tidyverse)
 library(patchwork) 
 library(ggthemes)  
 
-personality <- read_csv("https://psyteachr.github.io/ads-v3/data/personality_scores.csv")
+personality <- read_csv("https://psyteachr.github.io/ads-v4/data/personality_scores.csv")
 ```
 ````
 4. Give human-readable labels to the columns you'll be plotting:

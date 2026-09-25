@@ -25,7 +25,7 @@ book:
   #   hypothesis:
   #     theme: clean
   #     openSidebar: false
-  # repo-url: https://github.com/psyteachr/ads-v3/
+  # repo-url: https://github.com/psyteachr/ads-v4/
   # repo-branch: master
   # repo-actions: [edit, issue, source]
   # downloads: [pdf, epub]
@@ -40,7 +40,7 @@ book:
     left: "CC-BY 2026, psyTeachR"
    # right:
   #  - icon: github
-  #    href: https://github.com/psyteachr/ads-v3
+  #    href: https://github.com/psyteachr/ads-v4
   #  - icon: https://zenodo.org/badge/DOI/10.5281/zenodo.6365077.svg
   #    href: https://doi.org/10.5281/zenodo.6365077
   chapters:

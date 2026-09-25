@@ -215,7 +215,7 @@ Now I can make:
 * headers
 * paragraphs
 * lists
-* [links](https://psyteachr.github.io/ads-v3/)
+* [links](https://psyteachr.github.io/ads-v4/)
 
 ```
 
@@ -397,7 +397,7 @@ Create a new level 2 header called "Data Analysis", add a code chunk below it, a
 
 ```{r}
 #| eval: false
-smalldata <- read_csv("https://psyteachr.github.io/ads-v3/data/smalldata.csv")
+smalldata <- read_csv("https://psyteachr.github.io/ads-v4/data/smalldata.csv")
 ```
 
 :::
@@ -412,7 +412,7 @@ smalldata <- read_csv("https://psyteachr.github.io/ads-v3/data/smalldata.csv")
 
 If you get an error message that looks like:
 
-> Error in read_csv("https://psyteachr.github.io/ads-v3/data/smalldata.csv") :  
+> Error in read_csv("https://psyteachr.github.io/ads-v4/data/smalldata.csv") :  
 >  could not find function "read_csv"
 
 This means that you have not loaded tidyverse. Check that `library(tidyverse)` is in the setup chunk and that you have run the setup chunk.
@@ -441,13 +441,13 @@ You can organise files in subdirectories inside this main project directory, suc
 ::: {.callout-tip .activity}
 
 
-In your `r path("ADS-2026")` directory, create a new folder named `r path("data")`, [download a copy of the data file](https://psyteachr.github.io/ads-v3/data/smalldata.csv){download=""}, and save it in this new subdirectory. Or you can run the following code in the console (do not add it to the script or you will unnecessarily download data every time you run it).
+In your `r path("ADS-2026")` directory, create a new folder named `r path("data")`, [download a copy of the data file](https://psyteachr.github.io/ads-v4/data/smalldata.csv){download=""}, and save it in this new subdirectory. Or you can run the following code in the console (do not add it to the script or you will unnecessarily download data every time you run it).
 
 ```{r}
 #| eval: false
 #| code-summary: "Run in the console"
 dir.create(path = "data", showWarnings = FALSE)
-url <- "https://psyteachr.github.io/ads-v3/data/smalldata.csv"
+url <- "https://psyteachr.github.io/ads-v4/data/smalldata.csv"
 download.file(url = url, destfile = "data/smalldata.csv")
 ```
 

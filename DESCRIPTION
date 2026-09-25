@@ -1,6 +1,6 @@
-Package: ads-v3
+Package: ads-v4
 Title: Applied Data Skills
-Version: 3.0
+Version: 4.0
 Authors@R: 
  c(
      person(

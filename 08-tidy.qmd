@@ -66,8 +66,8 @@ write_csv(untidy, "data/untidy.csv")
 1. Open your `ADS-2026` project 
 1. Download the [Data tidying cheat sheet](https://rstudio.github.io/cheatsheets/html/tidyr.html)
 1. Download two data files into the "data" folder:
-    * <a href="https://psyteachr.github.io/ads-v3/data/tidy.csv" download>tidy_data.csv</a>
-    * <a href="https://psyteachr.github.io/ads-v3/data/untidy.csv" download>untidy_data.csv</a>
+    * <a href="https://psyteachr.github.io/ads-v4/data/tidy.csv" download>tidy_data.csv</a>
+    * <a href="https://psyteachr.github.io/ads-v4/data/untidy.csv" download>untidy_data.csv</a>
 1. Create a new quarto file called `08-tidy.qmd`
 1. Update the YAML header 
 1. Replace the setup chunk with the one below
@@ -454,7 +454,7 @@ You can debug a pipe by highlighting from the beginning to just before the pipe 
 
 Let's load a fairly messy dataset to do some realistic data processing.
 
-* <a href="https://psyteachr.github.io/ads-v3/data/WPP2019_POP_F01_1_TOTAL_POPULATION_BOTH_SEXES.xlsx" download>World Population Data</a>
+* <a href="https://psyteachr.github.io/ads-v4/data/WPP2019_POP_F01_1_TOTAL_POPULATION_BOTH_SEXES.xlsx" download>World Population Data</a>
 
 ### Read in data
 
@@ -627,7 +627,7 @@ If you are enrolled on PSYCH1012 Applied Data Skills, do not do these exercises 
 
 3. Create a new quarto document and save it as `ads-week8-pivot.qmd`
 
-4. Download a copy of [wide_exercise-1.csv](https://psyteachr.github.io/ads-v3/data/wide_exercise-1.csv){download} and [wide_exercise-2.csv](https://psyteachr.github.io/ads-v3/data/wide_exercise-2.csv){download} into your data folder.
+4. Download a copy of [wide_exercise-1.csv](https://psyteachr.github.io/ads-v4/data/wide_exercise-1.csv){download} and [wide_exercise-2.csv](https://psyteachr.github.io/ads-v4/data/wide_exercise-2.csv){download} into your data folder.
 
 5. In the set-up code chunk, load the <pkg>tidyverse</pkg> then load the two data files in using `read_csv()` and name the objects `wide1` and `wide2`.
 
