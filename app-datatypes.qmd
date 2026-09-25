@@ -1,5 +1,9 @@
 # Advanced: Data Types {#sec-data-types}
 
+```{r setup-datatypes, message = FALSE}
+library(tidyverse) # loads the tibble package
+```
+
 ## Basic data types 
 
 Data can be numbers, words, true/false values or combinations of these. The basic `r glossary("data type", "data types")` in R are: `r glossary("numeric")`, `r glossary("character")`, and `r glossary("logical")`, as well as the special classes of `r glossary("factor")` and date/times.
@@ -294,8 +298,6 @@ The dollar-sign notation is the same as double-brackets. If the name has spaces 
 `r glossary("Tabular data")` structures allow for a collection of data of different types (characters, integers, logical, etc.) but subject to the constraint that each "column" of the table (element of the list) must have the same number of elements. The base R version of a table is called a `data.frame`, while the 'tidyverse' version is called a `tibble`.  Tibbles are far easier to work with, so we'll be using those. To learn more about differences between these two data structures, see `vignette("tibble")`.
 
 ```{r avatar}
-library(tidyverse) # loads the tibble package
-
 # construct a table by column with tibble
 avatar <- tibble(
   name = c("Katara", "Toph", "Sokka"),
@@ -329,7 +331,7 @@ We can get information about the table using the following functions.
 * `ncol()`: number of columns
 * `nrow()`: number of rows
 * `dim()`: the number of rows and number of columns 
-* `name()`: the column names
+* `names()`: the column names
 * `glimpse()`: the column types
 
 ```{r}
@@ -358,7 +360,7 @@ The code below uses `r glossary("base R")` to produce the same subsets as the fu
 # base R access
 
 siblings   <- avatar[c(1, 3), ] # rows (by number)
-bends      <- avatar[, 2] # column vector (by number)
+bends      <- avatar[[2]] # column vector (by number)
 friendly   <- avatar$friendly  # column vector (by name)
 bends_name <- avatar[, c("bends", "name")] # subset table (by name)
 toph       <- avatar[[2, 1]] # single cell (row, col)
