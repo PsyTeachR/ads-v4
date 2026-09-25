@@ -50,8 +50,11 @@ A few hints to help you on your way:
 ```{r}
 #| eval: false
 
-uv202 <- read_csv("UV202 - National Identity.csv", skip = 4) |>
-  mutate(across(2:10, .fns = as.numeric)) |>
+uv202 <- read_csv("data/UV202 - National Identity.csv", 
+                  skip = 4, # skip the title rows
+                  n_max = 46363, # stop before the footnote rows
+                  na = c("", "NA", "-")) |> # suppressed cells are "-"
+  rename(output_area = ...1) |>
   pivot_longer(2:10, names_to = "identity", values_to = "count") 
 ```
 
@@ -59,7 +62,7 @@ uv202 <- read_csv("UV202 - National Identity.csv", skip = 4) |>
 -   Getting the percentages grouped by the right thing will do your head in. You will need to become familiar and comfortable with `group_by()` and `ungroup()`. Good luck.
 - For Table 2 and 3, we haven't taught you how to do this the "proper" way yet, which is to use a function named `pivot_wider()`. You can look up this function or you could filter the data to create two separate Tables for each identity and then join them together, which we have taught you.
 - Figure 3 requires you to do the same wrangling and summarisation as Table 2, just by constituency not region.
-- Hint: `theme_economist()`
+- Hint: `ggthemes::theme_economist()`
 - Hint: `scale_fill_brewer(palette = "Blues")`
 - Hint: `scales::label_wrap()`
 - Hint: `annotate()`
