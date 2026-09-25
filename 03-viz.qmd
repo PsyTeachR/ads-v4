@@ -25,7 +25,7 @@ library(patchwork) # for multi-part plots
     * stats:: `rnorm()`, `runif()`
 * tidyverse (you can use all these with `library(tidyverse)`)
     * readr:: `readr::read_csv()`
-    * dplyr:: `dplyr::count()` 
+    * dplyr:: `dplyr::count()`, `dplyr::if_else()`, `dplyr::mutate()`
     * ggplot2:: `aes()`, `coord_cartesian()`, `element_blank()`, `facet_wrap()`, `geom_bar()`, `geom_boxplot()`, `geom_col()`, `geom_area()`, `geom_freqpoly()`, `geom_histogram()`, `geom_jitter()`, `geom_point()`, `geom_smooth()`, `geom_violin()`, `ggplot()`, `ggsave()`, `ggtitle()`, `guides()`, `labs()`, `scale_fill_manual()`, `scale_x_continuous()`, `scale_x_discrete()`, `scale_y_continuous()`, `stat_summary()`, `theme()`, `theme_bw()`, `theme_light()`, `theme_minimal()`, `theme_set()`
     * forcats:: `fct_reorder()`
     * lubridate:: `month()`
@@ -283,7 +283,7 @@ ggplot(pip, aes(x = gini, y = welfare_mean))
 ```
 :::
 
-### Multiple geoms
+### Multiple geoms {#sec-multiple-geoms}
 
 Part of the power of <pkg>ggplot2</pkg> is that you can add more than one geom to a plot by adding on extra layers and so it quickly becomes possible to make complex and informative visualisations. Importantly, the layers display in the order you set them up. The code below uses the same geoms to produce a boxplot with the raw data points, but orders them differently.
 
@@ -399,6 +399,31 @@ Play around with different values above and figure out what the `r glossary("def
 ## Setting aesthetics overall versus by category
 
 This method is only for changing the style of *all* the shapes made with that geom. If you want, for example, points to have different colours depending on which region they are from, you set the argument `colour = region` inside the `aes()` function for the mapping. You can customise the colours used with `scale_` functions, which you will learn about below and in @sec-plotstyle.
+:::
+
+::: {.callout-note}
+## `fill` versus `colour`
+
+There are two arguments that control colour, and which one you need depends on the geom. Roughly, `colour` controls lines, outlines, and points, whereas `fill` controls the inside of shapes like bars, boxes, and violins. You can see the difference by mapping `region_code` to each one in a boxplot.
+
+```{r}
+#| label: fig-fill-colour
+#| fig-cap: "Mapping a variable to fill (left) versus colour (right)."
+#| fig-alt: "Two horizontal boxplots of Mean Welfare per Capita (0-90) on the x-axis for each of the 7 regions on the y-axis. In the left plot, titled fill, each box is filled with a different rainbow colour and has black outlines, whiskers, and outlier points. In the right plot, titled colour, the boxes are white, but the outlines, median lines, whiskers, and outlier points are each drawn in a different rainbow colour."
+#| fig-width: 8
+#| fig-height: 3.5
+box_fill <- ggplot(pip, aes(x = welfare_mean, y = region_code,
+                            fill = region_code)) +
+  geom_boxplot(show.legend = FALSE) +
+  ggtitle("fill")
+
+box_colour <- ggplot(pip, aes(x = welfare_mean, y = region_code,
+                              colour = region_code)) +
+  geom_boxplot(show.legend = FALSE) +
+  ggtitle("colour")
+
+box_fill + box_colour
+```
 :::
 
 ### Format axes
@@ -615,6 +640,20 @@ specifying the argument `device`, which can take the following values:
 "eps", "ps", "tex", "pdf", "jpeg", "tiff", "png", "bmp", "svg" or "wmf".
 :::
 
+::: {.callout-warning}
+## Saving problems
+
+`ggsave()` is not a plot layer, so don't add it to your plot code with `+`. Run it as a separate line of code after you've made the plot.
+
+`ggsave()` uses the background colour from your plot's theme. If the theme has no background (e.g., because you removed it with `theme(plot.background = element_blank())` like we did above), a PNG will have a transparent background. You won't notice this on a white page, but it can look odd on slides or a dark website. Set `bg = "white"` to make sure the background is white.
+
+```{r}
+#| label: ggsave-bg
+#| eval: false
+ggsave("violin_plot.png", plot = violin_plot, width = 5, height = 7, bg = "white")
+```
+:::
+
 ## Appropriate plots {#sec-appropriate-plots}
 
 Now that you know how to build up a plot by layers and customise its appearance, you're ready to learn about some more plot types. Different types of data require different types of plots, so this section is organised by data type. 
@@ -685,6 +724,12 @@ ggplot(pip, aes(x = region_code,
 ```
 :::
 
+::: {.callout-important}
+## Check the order of your labels
+
+The `labels` in `scale_x_discrete()` are matched to the `limits` by position: the first label goes with the first category, the second with the second, and so on. R can't check that "S. Asia" is the right label for "SAS", so if you get the order wrong, your plot will be mislabelled without any error or warning. These are the sneakiest mistakes, so always check your labels against the data. A safer option is to use a named vector, like `labels = c("SAS" = "S. Asia", "ECA" = "Europe &\nC. Asia")`, which matches each label to its category by name.
+:::
+
 #### Column plot
 
 If your data already have a column with the number you want to plot, you can use `geom_col()` to plot it. We can use the `count()` function to make a table with a row for each `region_code` and a column called `n` with the number of observations in that category.
@@ -729,6 +774,55 @@ ggplot(count_data, aes(x = fct_reorder(region_code, # variable to reorder
   geom_col() +
   labs(x = "Region")
 ```
+
+#### Two categorical variables
+
+If you want to count the combinations of two `r glossary("categorical")` variables, map the second variable to `fill`. The `pip` data doesn't have a second categorical variable, so let's make one: we'll label countries with a Gini index above 0.4 as having "High" inequality, and the rest as "Low". The `mutate()` function adds a new column to a table; you'll learn much more about it in @sec-wrangle.
+
+```{r}
+#| label: pip-inequality
+# add a column that classifies each country's inequality as High or Low
+pip_ineq <- mutate(pip, inequality = if_else(gini > 0.4, "High", "Low"))
+```
+
+The `position` argument of `geom_bar()` controls how the bars for each `fill` category are arranged. There are three main options:
+
+* `"stack"` (the default) stacks the categories on top of each other, so the height of each bar is still the total number of countries in that region;
+* `"fill"` also stacks the categories, but stretches every bar to the same height, so the y-axis shows proportions instead of counts;
+* `"dodge"` puts the bars for each category next to each other.
+
+```{r}
+#| label: fig-bar-position
+#| fig-cap: "Stacked, percent stacked, and grouped (dodged) bar plots of the same data."
+#| fig-alt: "Three bar plots with Region on the x-axis (EAP, ECA, LAC, MNA, OHI, SAS, SSA) and bars filled by inequality (High in red, Low in blue-green), with a single shared legend on the right. The first, titled position = 'stack', shows count from 0 to about 27: OHI and ECA have the most countries, almost all Low; LAC has 11 countries, all High; SSA has 7 High and 3 Low. The second, titled position = 'fill', shows the proportion from 0 to 1, with every bar the same height: LAC is entirely High, SSA is 70% High, and MNA and SAS are entirely Low. The third, titled position = 'dodge', shows the High and Low counts as separate bars side by side; regions with only one category have a single wide bar."
+#| fig-width: 10
+#| fig-height: 3.5
+bar_stack <- ggplot(pip_ineq, aes(x = region_code, fill = inequality)) +
+  geom_bar(position = "stack") + # the default
+  ggtitle('position = "stack"')
+
+bar_fill <- ggplot(pip_ineq, aes(x = region_code, fill = inequality)) +
+  geom_bar(position = "fill") +
+  labs(y = "proportion") +
+  ggtitle('position = "fill"')
+
+bar_dodge <- ggplot(pip_ineq, aes(x = region_code, fill = inequality)) +
+  geom_bar(position = "dodge") +
+  ggtitle('position = "dodge"')
+
+# combine in 1 row and collect the legends into a single legend
+bar_stack + bar_fill + bar_dodge + plot_layout(nrow = 1, guides = "collect")
+```
+
+Which one should you use? It depends on the story you want the data to tell. The stacked plot keeps the raw numbers, so you can see that OHI and ECA have the most countries in the data, and nearly all of them have low inequality. But it is hard to compare the *mix* of high and low inequality across regions of very different sizes. The percent stacked plot makes that comparison easy: every country in LAC has high inequality, as do 70% of the countries in SSA. However, you lose the information about how many countries are in each region. The dodged plot shows the counts for each group side by side, which makes it easy to compare high and low within a region. Notice that regions with only one category get a single, wider bar; if you'd rather keep all the bars the same width, use `position = position_dodge(preserve = "single")`.
+
+::: {.callout-tip collapse="true"}
+## Special case: categorical variables with missing values
+
+If the `fill` variable has missing values, `geom_bar()` treats `NA` as another category, shown in grey by default. You can change its colour with the `na.value` argument of the `scale_fill_` functions, e.g., `scale_fill_discrete(na.value = "black")`.
+
+If you don't want the missing values in the plot, you need to remove them from the data first with `drop_na()` (see @sec-missing-values). Be careful, though: with `position = "fill"`, the bars will then show the proportions of countries *with data*, which might give a misleading impression if a lot of values are missing.
+:::
 
 
 ### Pie chart
@@ -1080,6 +1174,10 @@ ggplot(pip, aes(x = region_code,
                shape = 18) +
   ggtitle("ViolinBox")
 ```
+
+Two things are worth noticing about this code. First, layer order matters (see @sec-multiple-geoms): the boxplot is added *after* the violin so that it is drawn on top. If you swap the two geoms, the violin will be drawn over the boxplot and partly hide it.
+
+Second, the fill and colour are redundant: region is already shown on the x-axis, so a legend would just repeat the axis labels, which is why we remove it with `guides()`. Showing the same information in two ways (here, position and colour) is a good habit, because the plot is still readable if someone can't distinguish the colours or prints it in greyscale.
 
 
 
