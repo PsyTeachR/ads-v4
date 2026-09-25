@@ -417,6 +417,8 @@ If you get an error message that looks like:
 >  could not find function "read_csv"
 
 This means that you have not loaded tidyverse. Check that `library(tidyverse)` is in the setup chunk and that you have run the setup chunk.
+
+If running the setup chunk gives you the error `there is no package called ‘tidyverse’`, that's a different problem: the package isn't installed on this computer (for example, if you've switched computers or just updated R). Install it by running `install.packages("tidyverse")` in the console, then run the setup chunk again.
 :::
 
 This dataset is a few lines of simulated data for an experiment with 10 participants, 2 groups (experimental and control) and two dependent measures (pre and post). There are multiple ways to view and check a dataset in R. Do each of the following and make a note of what information each approach gives you. If you'd like more information about each of these functions, you can look up the help documentation with `?function`:
@@ -478,7 +480,20 @@ Things to note:
 
 -   You must include the file extension (in this case `.csv`)
 -   The subdirectory folder name (`data`) and the file name are separated by a forward slash `/` (even on Windows!)
--   Precision is important, if you have a typo in the file name it won't be able to find your file; remember that R is case sensitive -- `SmallData.csv` is a completely different file to `smalldata.csv` as far as R is concerned.
+-   Precision is important, if you have a typo in the file name it won't be able to find your file; remember that R is case sensitive -- `SmallData.csv` is a completely different file to `smalldata.csv` as far as R is concerned. (Windows computers ignore the difference in file names, so the wrong capitals might work on your laptop but then fail on a Mac or on Posit Cloud, so always match the capitals exactly.)
+
+::: {.callout-warning collapse="true"}
+## File does not exist
+
+If you get an error like `'data/smalldata.csv' does not exist in current working directory`, check that:
+
+- the file path is inside double quotes
+- the file name is spelled exactly right, including capitals (use tab auto-complete to avoid typos)
+- you've included the file extension (`.csv`)
+- the path starts from your project folder, so a file in the `r path("data")` subdirectory needs `data/` at the start
+- the file really is in your `r path("data")` folder, and not still in your Downloads folder or in a folder inside `r path("data")` (check the Files pane)
+- you have opened the `r path("ADS-2026")` project, so that R is looking for files in the right place
+:::
 
 ::: {.callout-tip .activity}
 
