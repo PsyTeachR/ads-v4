@@ -214,6 +214,17 @@ If there were 10 years in the table, or a different number of years each time yo
 
 If you have control over how the data are recorded, it will make your life easier to record it in a tidy format from the start. However, we don't always have control, so this class will also teach you how to convert untidy tables into tidy tables.
 
+::: {.callout-tip}
+## Recording your own data
+
+If you're setting up a spreadsheet yourself, a few habits will make it much easier to work with in R:
+
+* Use short, consistent column names with no spaces, such as `snake_case` (e.g., `rt_word`, `rt_nonword`). If the part after the underscore always means the same thing (like the condition), you can later split it into its own column.
+* Keep one type of data in each column, so don't mix words and numbers.
+* Leave missing values as blank cells rather than typing `missing` or `999`. If your data already use a code like this, tell `read_csv()` with the `na` argument, e.g., `read_csv("data.csv", na = c("", "NA", "999"))`.
+* Record categories with meaningful labels (e.g., "control") rather than number codes.
+:::
+
 ## Reshaping Data
 
 Data tables can be in `r glossary("wide")` format or `r glossary("long")` format (or a mix of the two). Wide data are where all of the observations about one thing are in the same row, while long data are where each observation is on a separate row. You often need to convert between these formats to do different types of summaries or visualisation. You may have done something similar using pivot tables in Excel.
@@ -227,6 +238,27 @@ knitr::include_graphics("images/tidy/excel_pivot_table3.png")
 ```
 
 Our untidy table is in wide format, where each row is a country, and represents the data from several years. This is a really intuitive way for humans to read a table, but it's not as easy to process with code.
+
+::: {.callout-warning}
+## Adding up across columns
+
+Wide data can catch you out when you want to calculate something across columns for each row. You might expect the code below to give each person's total score, but `sum()` adds up *every* value it is given, so every row gets the grand total of all three columns.
+
+```{r}
+#| label: sum-wide
+scores <- tibble(
+  id = 1:3,
+  q1 = c(1, 2, 3),
+  q2 = c(4, 5, 4),
+  q3 = c(2, 2, 5)
+)
+
+scores |>
+  mutate(total = sum(q1, q2, q3))
+```
+
+With a few columns you could write `q1 + q2 + q3`, but with lots of columns it's much easier to make the data long, with one row per person per question, and then use `summarise()` with `.by = id`. You'll learn how to make data long in the next section. (There are also functions for working row by row, `rowwise()` and `c_across()`, if you want to look them up.)
+:::
 
 ### Wide to long
 
@@ -723,6 +755,33 @@ tidy2a <- wide2 |> pivot_longer(cols = q1_sat:q5_rec,
                                 names_sep = "_", values_to = "response")
 ```
 
+`r hide("Hint")`
+
+When column names contain two pieces of information joined by a separator, like `q1_sat`, you can split them into two new columns as you pivot: give `names_to` two names and set `names_sep` to the separator. Here's an example with a different table, where each column name combines a month and whether items were sold or returned:
+
+```{r}
+#| label: names-sep-demo
+sales <- tibble(
+  shop = c("A", "B"),
+  jan_sold = c(10, 12),
+  feb_sold = c(8, 15),
+  jan_returned = c(1, 0),
+  feb_returned = c(2, 3)
+)
+
+sales_long <- sales |>
+  pivot_longer(
+    cols = jan_sold:feb_returned,
+    names_to = c("month", "type"),
+    names_sep = "_",
+    values_to = "items"
+  )
+
+sales_long
+```
+
+`r unhide()`
+
 
 
 #### Tidy 2b
@@ -754,7 +813,13 @@ tidy2b <- wide2 |> pivot_longer(cols = q1_sat:q5_rec,
 
 `r hide("Hint")`
 
-You can reuse the code from `tidy2a`, you just need to add on an extra line that makes the data slightly wider.
+You can reuse the code from `tidy2a`, you just need to add on an extra line that makes the data slightly wider. For example, to get separate `sold` and `returned` columns for each shop and month in the `sales_long` example from the Tidy 2a hint:
+
+```{r}
+#| label: names-sep-wider-demo
+sales_long |>
+  pivot_wider(names_from = type, values_from = items)
+```
 
 `r unhide()`
 
