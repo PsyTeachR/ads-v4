@@ -83,6 +83,38 @@ You can get the reference for an R package using the functions `citation()` and 
 citation(package = "ggplot2") |> toBibtex()
 ```
 
+#### Citing R, RStudio and packages {#sec-cite-r}
+
+When you write a report that uses R, you should cite R itself, RStudio, and the main packages you used, and give their version numbers. This gives credit to the people who built them (mostly for free!) and makes it clear which versions produced your results.
+
+`citation()` with no arguments gives the citation for R, and `R.version.string` tells you which version you have.
+
+```{r}
+#| results: hide
+citation()
+R.version.string
+```
+
+For packages, use `citation()` with the package name as above, and `packageVersion()` to get the version number.
+
+```{r}
+packageVersion("tidyverse")
+```
+
+You can find your RStudio version under <if>Help > About RStudio</if>, or by running `RStudio.Version()$version` in the console (this only works inside RStudio).
+
+Here's an example of how this might look in the methods section of your report:
+
+> Analysis was conducted using R (Version `r paste(R.version$major, R.version$minor, sep = ".")`; R Core Team, `r citation()$year`), RStudio (Version 2026.01.0; Posit Team, 2026), and the tidyverse package (Version `r packageVersion("tidyverse")`; Wickham et al., 2019).
+
+::: {.callout-tip}
+You can use inline code to add the version numbers, so they always match the versions you rendered your report with:
+
+```{verbatim}
+the tidyverse package (Version `r packageVersion("tidyverse")`; Wickham et al., 2019)
+```
+:::
+
 
 [Google Scholar](https://scholar.google.com/) entries have a BibTeX citation option. This is usually the easiest way to get the relevant values if you can't add a citation through the Zotero browser connector, although you have to add the DOI yourself. You can keep the suggested shortname or change it to something that makes more sense to you.
 
