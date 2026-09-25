@@ -22,7 +22,10 @@ There is a walkthrough video of this chapter available via [Echo360.](https://ec
 
 You should have all of these packages installed already, but if you get the message `Error in library(x) : there is no package called ‘x’`, please refer to @sec-install-package.
 
-```{r setup-data, message=FALSE, verbatim="r setup, include=FALSE"}
+```{r}
+#| label: setup-data
+#| message: false
+#| verbatim: r setup, include=FALSE
 library(tidyverse)     # includes readr & tibble
 library(rio)           # for almost any data import/export
 library(haven)         # for SPSS, Stata,and SAS files
@@ -38,7 +41,9 @@ We'd recommend making a new code chunk for each different activity, and using th
 
 You'll likely want to import you own data to work with, however, Base R also comes with built-in datasets and these can be very useful for learning new functions and packages. Additionally, some packages, like <pkg>tidyr</pkg>, also contain data. The `data()` function lists the datasets available.
 
-```{r built-in-data, eval = FALSE}
+```{r}
+#| label: built-in-data
+#| eval: false
 # list datasets built in to base R
 data()
 
@@ -48,7 +53,8 @@ data(package = "tidyr")
 
 Type the name of a dataset into the `r glossary("console")` to see the data. For example, type `?table1` into the console to see the dataset description for `table1`, which is a dataset included with <pkg>tidyr</pkg>.
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 ?table1
 ```
 
@@ -70,7 +76,8 @@ Now that you've loaded some data, look the upper right hand window of RStudio, u
 
 A familiar way to look at the table is given by `View()` (uppercase 'V'), which opens up a data table in the console pane using a viewer that looks a bit like Excel. This command can be useful in the console, but don't ever put this one in a script because it will create an annoying pop-up window when the user runs it. You can also click on an object in the  `r glossary("panes", "environment pane")` to open it in the same interface. You can close the tab when you're done looking at it; it won't remove the object.
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 View(table1)
 ```
 
@@ -81,7 +88,9 @@ The `print()` method can be run explicitly, but is more commonly called by just 
 
 Let's look at the `table1` table that we loaded above. Depending on how wide your screen is, you might need to click on an arrow at the right of the table to see the last column. 
 
-```{r print, eval = FALSE}
+```{r}
+#| label: print
+#| eval: false
 # call print explicitly
 print(table1)
 
@@ -89,7 +98,9 @@ print(table1)
 table1
 ```
 
-```{r print2, echo = FALSE}
+```{r}
+#| label: print2
+#| echo: false
 # more common method of just calling object name
 table1
 ```
@@ -98,7 +109,8 @@ table1
 
 The function `tibble::glimpse()` gives a sideways version of the table. This is useful if the table is very wide and you can't easily see all of the columns. It also tells you the `r glossary("data type")` of each column in angled brackets after each column name. 
 
-```{r table1-glimpse}
+```{r}
+#| label: table1-glimpse
 glimpse(table1)
 ```
 
@@ -119,7 +131,9 @@ Built-in data are nice for examples, but you're probably more interested in your
 
 Download this [directory of data files](data/data.zip), unzip the folder, and save the `data` directory in the `04-data` project directory.
 
-```{r importing-data-setup, include=FALSE}
+```{r}
+#| label: importing-data-setup
+#| include: false
 demo <- tibble(
   character = LETTERS[1:6],
   factor = factor(rep(c("high", "low", "med"), 2), 
@@ -154,7 +168,8 @@ demo_sav  <- import("data/demo.sav")  # SPSS format
 
 However, it is also useful to know the specific functions that are used to import different file types because it is easier to discover features to deal with complicated cases, such as when you need to skip rows, rename columns, or choose which Excel sheet to use.
 
-```{r, message=FALSE}
+```{r}
+#| message: false
 demo_tsv <- readr::read_tsv("data/demo.tsv")
 demo_csv <- readr::read_csv("data/demo.csv")
 demo_xls <- readxl::read_excel("data/demo.xlsx")
@@ -167,7 +182,8 @@ Look at the help for each function above and read through the Arguments section 
 
 If you keep data in Google Sheets, you can access it directly from R using `r pkg("googlesheets4", "https://googlesheets4.tidyverse.org/")`. The code below imports data from a [public sheet](https://docs.google.com/spreadsheets/d/16dkq0YL0J7fyAwT1pdgj1bNNrheckAU_2-DKuuM6aGI){target="_blank"}. You can set the `ss` argument to the entire `r glossary("URL")` for the target sheet, or just the section after "https://docs.google.com/spreadsheets/d/".
 
-```{r, message = FALSE}
+```{r}
+#| message: false
 gs4_deauth() # skip authorisation for public data
 
 demo_gs4  <- googlesheets4::read_sheet(
@@ -263,7 +279,8 @@ Let's create a small table with the names of three [Avatar](https://en.wikipedia
 
 If you don't know the value for one of the cells, you can enter `r glossary("NA")`, which we have to do for Sokka because he doesn't have any bending ability. If all the values in the column are the same, you can just enter one value and it will be copied for each row.
 
-```{r tibble-define}    
+```{r}    
+#| label: tibble-define
 avatar <- tibble(
   name = c("Katara", "Toph", "Sokka"),
   bends = c("water", "earth", NA),
@@ -276,7 +293,8 @@ avatar
 
 You can also use the `tibble::tribble()` function to create a table by row, rather than by column. You start by listing the column names, each preceded by a tilde (`~`), then you list the values for each column, row by row, separated by commas (don't forget a comma at the end of each row).
 
-```{r tribble-define}
+```{r}
+#| label: tribble-define
 avatar_by_row <- tribble(
   ~name,    ~bends,  ~friendly,
   "Katara", "water", TRUE,
@@ -295,7 +313,9 @@ You may not need to do this very often if you are primarily working with data th
 
 If you have data that you want to save, use `rio::export()`, as follows.
 
-```{r write-data, eval = FALSE}
+```{r}
+#| label: write-data
+#| eval: false
 export(avatar, "data/avatar.csv")
 ```
 
@@ -305,7 +325,8 @@ Writing to Google Sheets is a little trickier (if you never use Google Sheets fe
 
 You can authorise interactively using the following code (and your own email), which will prompt you to authorise "Tidyverse API Packages" the first time you do this. If you don't tick the checkbox authorising it to "See, edit, create, and delete all your Google Sheets spreadsheets", the next steps will fail.
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 # authorise your account 
 # this only needs to be done once per script
 gs4_auth(email = "myemail@gmail.com")
@@ -350,7 +371,9 @@ demo <- read_sheet(ss = sheet_id, sheet = "letters")
 * Clear the object from your environment by restarting R or with the code `remove(family)`.
 * Load the data back in and view it.
 
-```{r, eval = FALSE, webex.hide="Solution"}
+```{r}
+#| eval: false
+#| webex.hide: Solution
 # create the table
 family <- tribble(
   ~first_name, ~last_name, ~age,
@@ -390,13 +413,15 @@ mess <- read_csv("data/mess.csv")
 
 You'll get a warning about parsing issues and the data table is just a single column. View the file `data/mess.csv` by clicking on it in the File pane, and choosing "View File". Here are the first 10 lines. What went wrong?
 
-```{r mess-raw}
+```{r}
+#| label: mess-raw
 readLines("data/mess.csv", n = 10) |> cat(sep = "\n")
 ```
 
 First, the file starts with a note: "This is my messy dataset" and then a blank line. The first line of data should be the column headings, so we want to skip the first two lines. You can do this with the argument `skip` in `read_csv()`.
 
-```{r mess}
+```{r}
+#| label: mess
 mess <- read_csv("data/mess.csv", 
                  skip = 2)
 glimpse(mess)
@@ -427,7 +452,8 @@ We'll learn how to deal with this mess in @sec-tidy and @sec-wrangle, but we can
 | col_skip()      | _, - | don't import this column |
 | col_guess()     | ? | parse using the "best" type based on the input |
 
-```{r tidier}
+```{r}
+#| label: tidier
 # omitted values are guessed
 # ?col_date for format options
 ct <- cols(
@@ -448,7 +474,8 @@ You will get a message about parsing issues when you run this that tells you to 
 problems(tidier) |> select(-file) # hide the full file path
 ```
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 prob <- problems(tidier)
 ```
 
@@ -465,7 +492,9 @@ tidiest <- read_csv("data/mess.csv",
 
 Now `order` is an integer variable where any empty cells contain `NA`. The variable `good` is a logical value, where `0` and `F` are converted to `FALSE`, while `1` and `T` are converted to `TRUE`. The variable `date` is a date type (adding leading zeros to the day). We'll learn in later chapters how to fix other problems, such as the `min_max` column containing two different types of data.
 
-```{r tidiest-table, echo = FALSE}
+```{r}
+#| label: tidiest-table
+#| echo: false
 head(tidiest)
 ```
 
@@ -494,7 +523,8 @@ We're going to use the built-in `starwars` dataset that contains data about Star
 
 `r hide()`
 
-```{r eval = TRUE}
+```{r}
+#| eval: true
 data(starwars)
 export(starwars, "data/starwars.csv")
 starwars <- read_csv("data/starwars.csv")
@@ -510,7 +540,8 @@ starwars <- read_csv("data/starwars.csv")
 
 `r hide()`
 
-```{r eval = TRUE}
+```{r}
+#| eval: true
 spec(starwars)
 corrected_cols <- cols(
   name = col_character(),
@@ -539,7 +570,9 @@ starwars <- read_csv("data/starwars.csv", col_types = corrected_cols)
 
 Produce the following plots and one plot of your own choosing. Write a brief summary of what each plot shows and any conclusions you might reach from the data. 
 
-```{r echo  = FALSE, warning = FALSE}
+```{r}
+#| echo: false
+#| warning: false
 ggplot(starwars, aes(height)) +
   geom_histogram(binwidth = 25, colour = "black", alpha = .3) +
   labs(title = "Height (cm) distribution of Star Wars Characters") +
@@ -547,7 +580,9 @@ ggplot(starwars, aes(height)) +
   scale_x_continuous(breaks = seq(from = 50, to = 300, by = 25))
 ```
 
-```{r echo = FALSE, warning = FALSE}
+```{r}
+#| echo: false
+#| warning: false
 ggplot(starwars, aes(height, mass)) +
   geom_point() +
   labs(title = "Mass (kg) by height (cm) distribution of Star Wars Characters") +
@@ -557,7 +592,8 @@ ggplot(starwars, aes(height, mass)) +
   coord_cartesian(xlim = c(0, 300))
 ```
 
-```{r echo  = FALSE}
+```{r}
+#| echo: false
 ggplot(starwars, aes(x = gender, fill = gender)) +
   geom_bar(show.legend = FALSE, colour = "black") +
   scale_x_discrete(name = "Gender of character", labels = (c("Masculine", "Feminine", "Missing"))) +
@@ -567,7 +603,8 @@ ggplot(starwars, aes(x = gender, fill = gender)) +
 ```
 
 `r hide()`
-```{r eval  = FALSE}
+```{r}
+#| eval: false
 ggplot(starwars, aes(height)) +
   geom_histogram(binwidth = 25, colour = "black", alpha = .3) +
   scale_x_continuous(breaks = seq(from = 50, to = 300, by = 25)) +
@@ -575,7 +612,8 @@ ggplot(starwars, aes(height)) +
   theme_classic()
 ```
 
-```{r eval = FALSE}
+```{r}
+#| eval: false
 ggplot(starwars, aes(height, mass)) +
   geom_point() +
   labs(title = "Mass (kg) by height (cm) distribution of Star Wars Characters") +
@@ -585,7 +623,8 @@ ggplot(starwars, aes(height, mass)) +
   coord_cartesian(xlim = c(0, 300))
 ```
 
-```{r eval  = FALSE}
+```{r}
+#| eval: false
 ggplot(starwars, aes(x = gender, fill = gender)) +
   geom_bar(show.legend = FALSE, colour = "black") +
   scale_x_discrete(name = "Gender of character", labels = (c("Masculine", "Feminine", "Missing"))) +
@@ -604,11 +643,18 @@ ggplot(starwars, aes(x = gender, fill = gender)) +
 
 `r hide()`
 
-```{r, eval = FALSE, verbatim='r, echo = FALSE, out.width = "50%", fig.cap="Adaptation of Star Wars logo created by Weweje; original logo by Suzy Rice, 1976. CC-BY-3.0"'}
+```{r}
+#| eval: false
+#| verbatim: r, echo = FALSE, out.width = "50%", fig.cap="Adaptation of Star Wars logo
+#|   created by Weweje; original logo by Suzy Rice, 1976. CC-BY-3.0"
 knitr::include_graphics("https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Star_wars2.svg/2880px-Star_wars2.svg.png")
 ```
 
-```{r, out.width = "50%", echo = FALSE, fig.cap="Adaptation of Star Wars logo created by Weweje; original logo by Suzy Rice, 1976. CC-BY-3.0"}
+```{r}
+#| echo: false
+#| out-width: 50%
+#| fig-cap: Adaptation of Star Wars logo created by Weweje; original logo by Suzy Rice,
+#|   1976. CC-BY-3.0
 knitr::include_graphics("https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Star_wars2.svg/2880px-Star_wars2.svg.png")
 ```
 
@@ -617,7 +663,9 @@ knitr::include_graphics("https://upload.wikimedia.org/wikipedia/commons/thumb/c/
 
 ## Glossary {#sec-glossary-data}
 
-```{r, echo = FALSE, results='asis'}
+```{r}
+#| echo: false
+#| results: asis
 glossary_table()
 ```
 
@@ -629,7 +677,8 @@ glossary_table()
 
 
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 # clean up temp datasets
 files <- c("data/starwars.csv")
 

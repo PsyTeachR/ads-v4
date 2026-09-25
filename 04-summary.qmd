@@ -70,7 +70,8 @@ The data we'll be working with is on method of delivery for singleton births fro
 
 1. Download <a href="data/12.1_delivery.csv" download>12.1_delivery.csv</a>), save it in your data folder, and then in a new code chunk, load in the data.
 
-```{r, message=TRUE}
+```{r}
+#| message: true
 births <- read_csv("data/12.1_delivery.csv")
 ```
 :::
@@ -155,7 +156,8 @@ Again, you could do this later but by changing this at the start, it means your 
 
 The levels for `Delivery` are numerous and complex, which increases the risk of a typo and is just tedious to type. Here is a quick trick to generate the text you can copy and paste into your code. The function `dput()` gives you the code you can use to recreate an object.
 
-```{r, filename = "Type in the console"}
+```{r}
+#| filename: Type in the console
 delivery_table <- count(births, Delivery, sort = TRUE) # make a table sorted by most frequent delivery
 dput(delivery_table$Delivery) # print the text from the variable Delivery in that order
 ```
@@ -333,7 +335,8 @@ count(births, age_group, induced, sort = TRUE)
 ```
 
 
-```{r, echo = FALSE}
+```{r}
+#| echo: false
 mcq1 <- c(answer = "`count(births, induced, sort = TRUE)`", 
           x = "`count(induced, births, sort = TRUE)`", 
           x = "`count(births, induced)`", 
@@ -347,7 +350,8 @@ mcq1 <- c(answer = "`count(births, induced, sort = TRUE)`",
 
 How would you create the table of counts below? 
 
-```{r, echo = FALSE}
+```{r}
+#| echo: false
 count(births, induced, sort = TRUE)
 ```
 

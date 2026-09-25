@@ -1,6 +1,8 @@
 # Advanced: Data Types {#sec-data-types}
 
-```{r setup-datatypes, message = FALSE}
+```{r}
+#| label: setup-datatypes
+#| message: false
 library(tidyverse) # loads the tibble package
 ```
 
@@ -8,7 +10,10 @@ library(tidyverse) # loads the tibble package
 
 Data can be numbers, words, true/false values or combinations of these. The basic `r glossary("data type", "data types")` in R are: `r glossary("numeric")`, `r glossary("character")`, and `r glossary("logical")`, as well as the special classes of `r glossary("factor")` and date/times.
 
-```{r excel-format-cells-e, echo = FALSE, fig.cap="Data types are like the categories when you format cells in Excel."}
+```{r}
+#| label: excel-format-cells-e
+#| echo: false
+#| fig-cap: Data types are like the categories when you format cells in Excel.
 include_graphics("images/appx/excel-format-cells.png")
 ```
 
@@ -21,7 +26,8 @@ All of the numbers are `r glossary("numeric")` data types. There are two types o
 
 If you ever want to know the data type of something, use the `typeof` function.
 
-```{r numeric-data}
+```{r}
+#| label: numeric-data
 typeof(10)   # double
 typeof(10.0) # double
 typeof(10L)  # integer
@@ -39,14 +45,16 @@ is.numeric("Not a number")
 
 `r glossary("character", "Characters")` (also called "strings") are any text between quotation marks. 
 
-```{r character-data}
+```{r}
+#| label: character-data
 typeof("This is a character string")
 typeof('You can use double or single quotes')
 ```
 
 This can include quotes, but you have to `r glossary("escape")` quotes using a backslash to signal that the quote isn't meant to be the end of the string.
 
-```{r quote}
+```{r}
+#| label: quote
 my_string <- "The instructor said, \"R is cool,\" and the class agreed."
 cat(my_string) # cat() prints the arguments
 ```
@@ -55,14 +63,16 @@ cat(my_string) # cat() prints the arguments
 
 `r glossary("logical", "Logical")` data (also sometimes called "boolean" values) is one of two values: true or false. In R, we always write them in uppercase: `TRUE` and `FALSE`.
 
-```{r logical-data}
+```{r}
+#| label: logical-data
 class(TRUE)
 class(FALSE)
 ```
 
 When you compare two values with an `r glossary("operator")`, such as checking to see if 10 is greater than 5, the resulting value is logical.
 
-```{r logical-operator}
+```{r}
+#| label: logical-operator
 is.logical(10 > 5)
 ```
 
@@ -102,7 +112,8 @@ class(datetime)
 See @sec-dates-times for how to use <pkg>lubridate</pkg> to work with dates and times.
 
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 int <- c(answer = "integer", "double", "character", "logical", "factor")
 dbl <- c("integer", answer = "double", "character", "logical", "factor")
 chr <- c("integer", "double", answer = "character", "logical", "factor")
@@ -136,7 +147,8 @@ Individual data values can be grouped together into containers. The main types o
 
 A `r glossary("vector")` in R is a set of items (or 'elements') in a specific order. All of the elements in a vector must be of the same **data type** (numeric, character, logical). You can create a vector by enclosing the elements in the function `c()`.
 
-```{r vectors}
+```{r}
+#| label: vectors
 ## put information into a vector using c(...)
 c(1, 2, 3, 4)
 c("this", "is", "cool")
@@ -149,7 +161,8 @@ What happens when you mix types? What class is the variable `mixed`?
 mixed <- c(2, "good", 2L, "b", TRUE)
 ```
 
-```{r, webex.hide="Solution"}
+```{r}
+#| webex.hide: Solution
 typeof(mixed)
 ```
 
@@ -163,14 +176,16 @@ You can't mix data types in a vector; all elements of the vector must be the sam
 
 If we wanted to pick specific values out of a vector by position, we can use square brackets (an `r glossary("extract operator")`, or `[]`) after the vector.
 
-```{r vec_select}
+```{r}
+#| label: vec_select
 values <- c(10, 20, 30, 40, 50)
 values[2] # selects the second value
 ```
 
 You can select more than one value from the vector by putting a vector of numbers inside the square brackets. For example, you can select the 18th, 19th, 20th, 21st, 4th, 9th and 15th letter from the built-in vector `LETTERS` (which gives all the uppercase letters in the Latin alphabet).
 
-```{r vec_index}
+```{r}
+#| label: vec_index
 word <- c(18, 19, 20, 21, 4, 9, 15)
 LETTERS[word]
 ```
@@ -182,21 +197,24 @@ Can you decode the secret message?
 secret <- c(14, 5, 22, 5, 18, 7, 15, 14, 14, 1, 7, 9, 22, 5, 25, 15, 21, 21, 16)
 ```
 
-```{r, webex.hide="Solution"}
+```{r}
+#| webex.hide: Solution
 LETTERS[secret]
 ```
 :::
 
 You can also create 'named' vectors, where each element has a name. For example:
 
-```{r vec_named}
+```{r}
+#| label: vec_named
 vec <- c(first = 77.9, second = -13.2, third = 100.1)
 vec
 ```
 
 We can then access elements by name using a character vector within the square brackets. We can put them in any order we want, and we can repeat elements:
 
-```{r vec_named2}
+```{r}
+#| label: vec_named2
 vec[c("third", "second", "second")]
 ```
 
@@ -206,7 +224,8 @@ We can get the vector of names using the `names()` function, and we can set or c
 
 Another way to access elements is by using a logical vector within the square brackets. This will pull out the elements of the vector for which the corresponding element of the logical vector is `TRUE`. If the logical vector doesn't have the same length as the original, it will repeat. You can find out how long a vector is using the `length()` function.
 
-```{r vec_len}
+```{r}
+#| label: vec_len
 length(LETTERS)
 LETTERS[c(TRUE, FALSE)]
 ```
@@ -217,7 +236,8 @@ Here are some useful tricks to save typing when creating vectors.
 
 In the command `x:y` the `:` operator would give you the sequence of number starting at `x`, and going to `y` in increments of 1. 
 
-```{r colon}
+```{r}
+#| label: colon
 1:10
 15.3:20.5
 0:-10
@@ -225,7 +245,8 @@ In the command `x:y` the `:` operator would give you the sequence of number star
 
 What if you want to create a sequence but with something other than integer steps? You can use the `seq()` function. Look at the examples below and work out what the arguments do.
 
-```{r seq}
+```{r}
+#| label: seq
 seq(from = -1, to = 1, by = 0.2)
 seq(0, 100, length.out = 11)
 seq(0, 10, along.with = LETTERS)
@@ -233,7 +254,8 @@ seq(0, 10, along.with = LETTERS)
 
 What if you want to repeat a vector many times? You could either type it out (painful) or use the `rep()` function, which can repeat vectors in different ways.
 
-```{r rep1}
+```{r}
+#| label: rep1
 rep(0, 10)                      # ten zeroes
 rep(c(1L, 3L), times = 7)       # alternating 1 and 3, 7 times
 rep(c("A", "B", "C"), each = 2) # A to C, 2 times each
@@ -241,7 +263,8 @@ rep(c("A", "B", "C"), each = 2) # A to C, 2 times each
 
 The `rep()` function is useful to create a vector of logical values (`TRUE`/`FALSE` or `1`/`0`) to select values from another vector.
 
-```{r eiko}
+```{r}
+#| label: eiko
 # Get IDs in the pattern Y Y N N ...
 ids <- 1:40
 yynn <- rep(c(TRUE, FALSE), each = 2, 
@@ -254,7 +277,8 @@ ids[yynn]
 
 Recall that vectors can contain data of only one type. What if you want to store a collection of data of different data types? For that purpose you would use a `r glossary("list")`. Define a list using the `list()` function.
 
-```{r list-define}   
+```{r}   
+#| label: list-define
 
 data_types <- list(
   double = 10.0,
@@ -297,7 +321,8 @@ The dollar-sign notation is the same as double-brackets. If the name has spaces 
 
 `r glossary("Tabular data")` structures allow for a collection of data of different types (characters, integers, logical, etc.) but subject to the constraint that each "column" of the table (element of the list) must have the same number of elements. The base R version of a table is called a `data.frame`, while the 'tidyverse' version is called a `tibble`.  Tibbles are far easier to work with, so we'll be using those. To learn more about differences between these two data structures, see `vignette("tibble")`.
 
-```{r avatar}
+```{r}
+#| label: avatar
 # construct a table by column with tibble
 avatar <- tibble(
   name = c("Katara", "Toph", "Sokka"),
@@ -314,7 +339,8 @@ avatar <- tribble(
 )
 ```
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 # export the data to a file
 rio::export(avatar, "data/avatar.csv")
 
@@ -346,7 +372,8 @@ glimpse(avatar)
 
 There are various ways of accessing specific columns or rows from a table. You'll be learning more about this in @sec-tidy and @sec-wrangle. 
 
-```{r dataframe-access-tidyverse}
+```{r}
+#| label: dataframe-access-tidyverse
 siblings   <- avatar |> slice(1, 3) # rows (by number)
 bends      <- avatar |> pull(2) # column vector (by number)
 friendly   <- avatar |> pull(friendly) # column vector (by name)
@@ -356,7 +383,8 @@ toph       <- avatar |> pull(name) |> pluck(2) # single cell
 
 The code below uses `r glossary("base R")` to produce the same subsets as the functions above. This format is useful to know about, since you might see them in other people's scripts.
 
-```{r dataframe-access-base}
+```{r}
+#| label: dataframe-access-base
 # base R access
 
 siblings   <- avatar[c(1, 3), ] # rows (by number)
@@ -368,7 +396,9 @@ toph       <- avatar[[2, 1]] # single cell (row, col)
 
 ## Glossary {#sec-glossary-datatypes}
 
-```{r, echo = FALSE, results='asis'}
+```{r}
+#| echo: false
+#| results: asis
 glossary_table(as_kable = FALSE) |> 
   kableExtra::kable(row.names = FALSE, escape = FALSE) |>
   unclass() |> cat()

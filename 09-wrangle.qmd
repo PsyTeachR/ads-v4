@@ -160,7 +160,8 @@ You can select each column individually, separated by commas (e.g., `age, sex`) 
 
 The colon notation can be much faster because you don't need to type out each individual variable name, but make sure that you know what order your columns are in and always check the output to make sure you have selected what you intended.
 
-```{r select-name}
+```{r}
+#| label: select-name
 # select columns individually
 country_year <- transport |> 
   select(geo_area_name, time_period, value)
@@ -172,7 +173,8 @@ country_year <- transport |>
 
 You can rename columns at the same time as selecting them by setting `new_name = old_col`. 
 
-```{r select-newname}
+```{r}
+#| label: select-newname
 country_year <- transport |>
   select(country = geo_area_name, 
          year = time_period, 
@@ -185,7 +187,8 @@ head(country_year, 2)
 
 You can select columns either by telling R which ones you want to keep as in the previous examples, or by specifying which ones you want to exclude by using a minus symbol to un-select columns. You can also use the colon notation to de-select columns, but to do so you need to put parentheses around the span first, e.g., `-(time_coverage:base_period)`, not `-time_coverage:base_period`.
 
-```{r select-unselect}
+```{r}
+#| label: select-unselect
 # de-select individual columns
 transport_clean <- transport |>
   select(-time_coverage, 
@@ -270,7 +273,9 @@ one_val_cols <- one_val[, one_val] |>  # <5>
 
 :::
 
-```{r select-helpers, echo = FALSE}
+```{r}
+#| label: select-helpers
+#| echo: false
 x1 <- transport |> select(starts_with("geo_"))
 x2 <- transport |> select(ends_with("_bound"))
 x3 <- transport |> select(contains("_area_"))
@@ -343,7 +348,9 @@ Remember to use `==` and not `=` to check if two things are equivalent. A single
 :::
 
 
-```{r filter-mcq, echo = FALSE}
+```{r}
+#| label: filter-mcq
+#| echo: false
 class_tbl <- tibble(id = 1:4, 
                grade = c("A", "A", "C", "B"),
                score = c(95, 91, 76, 84)
@@ -366,7 +373,8 @@ a4 <- setNames(a, c("x", "x", "x", "answer")) |> mcq()
 ::: {.callout-tip .activity}
 Which IDs are kept from the table below?
 
-```{r, echo = FALSE}
+```{r}
+#| echo: false
 class_tbl
 ```
 
@@ -470,7 +478,8 @@ count(transport_filtered, sex, age)
 
 You can sort your dataset using `arrange()`. You will find yourself needing to sort data in R much less than you do in Excel, since you don't need to have rows next to each other in order to, for example, calculate group means. But `arrange()` can be useful when preparing data for display in tables. `arrange()` works on character data where it will sort alphabetically, as well as numeric data where the default is ascending order (smallest to largest). Reverse the order using `desc()`.
 
-```{r arrange}
+```{r}
+#| label: arrange
 # arranging the table 
 # first by country in alphabetical order
 # then by year in reverse order
@@ -501,7 +510,8 @@ transport_factor |>
 
 The function `mutate()` allows you to add new columns or change existing ones by overwriting them by using the syntax `new_column = operation`.  You can add more than one column in the same mutate function by separating the columns with a comma. Once you make a new column, you can use it in further column definitions. For example, the following code creates a new column called `urban`, which is true if the string "Urban average" is detected in the `foot_note` column, and fixes the data type of `value` by replacing it with the numeric version.
 
-```{r mutate}
+```{r}
+#| label: mutate
 transport_data <- transport_factor |>
   mutate(
     urban = str_detect(foot_note, "Urban average"),
@@ -629,7 +639,9 @@ Examples:
 ::: {.callout-tip .activity}
 How would you find out the maximum value for each country, separately by sex?
 
-```{r, results='asis', echo = FALSE}
+```{r}
+#| results: asis
+#| echo: false
 c(x      = "<pre>transport_data |>\n  summarise(.by = value, country, max = max(sex))</pre>",
   answer = "<pre>transport_data |>\n  summarise(.by = c(sex, country), max = max(value))</pre>",
   x      = "<pre>transport_data |>\n  summarise(by = c(value, country), max = max(sex))</pre>",

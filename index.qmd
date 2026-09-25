@@ -17,7 +17,9 @@ By the end of this book, you will be able to use R to:
 ::: {.callout-note}
 ## Book version
 
-```{r, echo=FALSE, eval=FALSE}
+```{r}
+#| echo: false
+#| eval: false
 # doesn't work while knitting, so copy and paste
 rstudioapi::versionInfo()$version
 rstudioapi::versionInfo()$release_name
@@ -56,7 +58,8 @@ Data skills do not require you to memorise lots of code. You will be introduced 
 Learning to code involves making a **lot** of mistakes. These mistakes are completely essential to the process, so try not to feel too frustrated. Many of the chapter exercises will give you broken code to fix so you get experience seeing what common errors look like. As you become a more experienced coder, you might not make fewer errors, but you'll recover from them much faster.
 
 
-```{r include=FALSE}
+```{r}
+#| include: false
 # automatically create a bib database for R packages
 # list packages explicitly: .packages() only sees what .Rprofile attached,
 # and this chunk only re-runs when index.qmd changes (freeze: auto)

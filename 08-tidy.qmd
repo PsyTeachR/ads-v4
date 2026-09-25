@@ -104,7 +104,8 @@ A `r glossary("value")` is the data for one variable for one observation. For ex
 ::: {.callout-tip .activity}
 The following table is data that shows the percentage of women in parliament for  each country and year.
 
-```{r, echo = FALSE}
+```{r}
+#| echo: false
 tidy <- read_csv("data/tidy.csv", show_col_types = FALSE)
 
 tidy |>
@@ -136,7 +137,9 @@ First, let's have a look at an example of a messy, or untidy, dataset about the 
 untidy <- read_csv("data/untidy.csv", show_col_types = FALSE)
 ```
 
-```{r tbl-untidy-data, echo = FALSE}
+```{r}
+#| label: tbl-untidy-data
+#| echo: false
 #| tbl-cap: Untidy table
 untidy
 ```
@@ -179,7 +182,9 @@ This is the tidy version:
 tidy <- read_csv("data/tidy.csv", show_col_types = FALSE)
 ```
 
-```{r tbl-tidy-data, echo = FALSE}
+```{r}
+#| label: tbl-tidy-data
+#| echo: false
 #| tbl-cap: Tidy table
 tidy
 ```
@@ -193,7 +198,8 @@ To calculate the average proportion of women in parliaments each year in R, you 
 1.  calculate the proportion of women for each country and year by dividing `women` by `members`
 2.  calculate the average of this value for each year
 
-```{r, message=FALSE}
+```{r}
+#| message: false
 tidy |>
   mutate(prop_women = women / members) |>
   summarise(
@@ -235,7 +241,8 @@ This function has several arguments:
 
 With the pivot functions, it can be easier to show than tell - run the below code and then compare `untidy` with `long` and the pivot code and try to map each argument to what has changed. 
 
-```{r long-data}
+```{r}
+#| label: long-data
 long <- pivot_longer(
   data = untidy,
   cols = `1950`:`2025`,
@@ -245,7 +252,9 @@ long <- pivot_longer(
 ```
 
 
-```{r tbl-long-data, echo = FALSE}
+```{r}
+#| label: tbl-long-data
+#| echo: false
 #| tbl-cap: Long table
 long
 ```
@@ -299,7 +308,8 @@ We can also go from long to wide format using the `pivot_wider()` function. Inst
 -   `names_from`: the column(s) that contain your new column headers
 -   `values_from`: the column that contains the values for the new columns
 
-```{r pivot-wider}
+```{r}
+#| label: pivot-wider
 wide <- pivot_wider(
   data = long,
   id_cols = year, # identifying column(s)
@@ -308,7 +318,9 @@ wide <- pivot_wider(
 )
 ```
 
-```{r tbl-wide-pivot, echo = FALSE}
+```{r}
+#| label: tbl-wide-pivot
+#| echo: false
 #| tbl-cap: Data made wider with pivot_wider()
 wide
 ```
@@ -331,7 +343,9 @@ split_data <- separate(
 )
 ```
 
-```{r tbl-long-separate, echo = FALSE}
+```{r}
+#| label: tbl-long-separate
+#| echo: false
 #| tbl-cap: Separate with `tidyr::separate()`
 split_data
 ```
@@ -744,7 +758,10 @@ You can reuse the code from `tidy2a`, you just need to add on an extra line that
 14. Replicate the following scatterplot showing the relationship between satisfaction and recommendation scores, by whether the patient is a repeat patient.
 
 
-```{r echo = FALSE, message=FALSE, warning=FALSE}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
 ggplot(tidy2b, aes(x = sat, y = rec, colour = repeat_patient)) +
   geom_jitter() +
   geom_smooth(method = "lm") +
@@ -754,7 +771,8 @@ ggplot(tidy2b, aes(x = sat, y = rec, colour = repeat_patient)) +
 
 15. Replicate the following boxplots showing satisfaction and recommends scores for new and repeat patients separately.
 
-```{r echo = FALSE}
+```{r}
+#| echo: false
 ggplot(tidy2a, aes(x = repeat_patient, y = response, fill = repeat_patient)) +
   geom_boxplot(show.legend = FALSE) +
   facet_wrap(~category)+
@@ -764,7 +782,8 @@ ggplot(tidy2a, aes(x = repeat_patient, y = response, fill = repeat_patient)) +
 
 16. Replicate the following histogram showing the distribution of all responses, across questions and categories.
 
-```{r echo = FALSE}
+```{r}
+#| echo: false
 ggplot(tidy2a, aes(x = response)) +
   geom_histogram(binwidth = 1, colour = "black", fill = "grey") +
   labs(x = "Responses across all questions and categories") +

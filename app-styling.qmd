@@ -1,6 +1,7 @@
 # Advanced: Styling Plots {#sec-plotstyle}
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 knitr::opts_chunk$set(
   echo = FALSE,
   warning = FALSE,
@@ -43,7 +44,10 @@ Hover over a colour to see its R name.
   }
 </style>
 
-```{r colour-demo, echo = FALSE, results='asis'}
+```{r}
+#| label: colour-demo
+#| echo: false
+#| results: asis
 
 name <- colours(TRUE)
 rgb <- col2rgb(name) 
@@ -69,7 +73,12 @@ glue::glue("    <li style='background-color: #{colors$hex};'><span>{colors$name}
 
 The `alpha` argument changes transparency (0 = totally transparent, 1 = totally opaque). 
 
-```{r alpha-demo, echo = FALSE, fig.height = 3, fig.width = 10, fig.cap="Varying alpha values."}
+```{r}
+#| label: alpha-demo
+#| echo: false
+#| fig-height: 3
+#| fig-width: 10
+#| fig-cap: Varying alpha values.
 alphas <- crossing(alpha = seq(0, 1, .1), y = 0:1)
 ggplot(alphas, aes(x = alpha, y = y, alpha = I(alpha), 
                    color = as.factor(y))) +
@@ -88,7 +97,12 @@ ggplot(alphas, aes(x = alpha, y = y, alpha = I(alpha),
 
 The `shape` argument changes the shape of points. 
 
-```{r shape-demo, echo = FALSE, fig.height = 2, fig.width = 10, fig.cap="The 25 shape values"}
+```{r}
+#| label: shape-demo
+#| echo: false
+#| fig-height: 2
+#| fig-width: 10
+#| fig-cap: The 25 shape values
 shapes <- tibble(shape = 1:25, y = 0)
 ggplot(shapes, aes(x = shape, y = y, shape = I(shape))) +
   geom_point(size = 8) +
@@ -104,7 +118,12 @@ ggplot(shapes, aes(x = shape, y = y, shape = I(shape))) +
 You can probably guess what the `linetype` argument does.
 
 
-```{r linetype-demo, echo = FALSE, fig.height = 4, fig.width = 10, fig.cap="The 6 linetype values at different linewidths."}
+```{r}
+#| label: linetype-demo
+#| echo: false
+#| fig-height: 4
+#| fig-width: 10
+#| fig-cap: The 6 linetype values at different linewidths.
 lines <- crossing(linetype = 1:6, linewidth = c(0.25, 0.5, 1, 2)) |> 
   mutate(x = linetype)
 ggplot(lines) +
@@ -121,7 +140,8 @@ ggplot(lines) +
 
 ## Palettes
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 palette_demo <- function(levels, seed = 8675309) {
   set.seed(seed)
   
@@ -161,7 +181,10 @@ viridis_d_plot <- function(g, option = "viridis") {
 
 Discrete palettes change depending on the number of categories. 
 
-```{r, fig.width = 8, fig.height = 10, fig.cap="Default discrete palette with different numbers of levels."}
+```{r}
+#| fig-width: 8
+#| fig-height: 10
+#| fig-cap: Default discrete palette with different numbers of levels.
 plots <- lapply(1:8, palette_demo)
 wrap_plots(plots, ncol = 2)
 ```
@@ -176,7 +199,10 @@ Viridis palettes are very good for colourblind-safe and greyscale-safe plots. Th
 Set `r glossary("discrete")` viridis colours with `scale_colour_viridis_d()` or `scale_fill_viridis_d()` and set the `option` argument to one of the options below. Set `direction = -1` to reverse the order of colours.
 
 
-```{r, fig.width = 8, fig.height = 10, fig.cap="Discrete viridis palettes."}
+```{r}
+#| fig-width: 8
+#| fig-height: 10
+#| fig-cap: Discrete viridis palettes.
 options <- list("magma", "inferno", "plasma", "viridis", "cividis")
 
 g <- palette_demo(5)
@@ -199,7 +225,11 @@ If the end colour is too light for your plot or the start colour too dark, you c
 
 Set `r glossary("continuous")` viridis colours with `scale_colour_viridis_c()` or `scale_fill_viridis_c()` and set the `option` argument to one of the options below. Set `direction = -1` to reverse the order of colours.
 
-```{r, echo = FALSE, fig.width = 8, fig.height = 8, fig.cap="Continuous viridis palettes."}
+```{r}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 8
+#| fig-cap: Continuous viridis palettes.
 options <- list("magma", "inferno", "plasma", "viridis", "cividis")
 
 set.seed(8675309)
@@ -235,7 +265,11 @@ Brewer palettes give you a lot of control over plot colour and fill. You set the
 
 These palettes are good for `r glossary("categorical")` data with up to 8 categories (some palettes can handle up to 12). The "Paired" palette is useful if your categories are arranged in pairs.
 
-```{r, echo = FALSE, fig.width = 8, fig.height = 8, fig.cap="Qualitative brewer palettes."}
+```{r}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 8
+#| fig-cap: Qualitative brewer palettes.
 palettes <- list("Accent", "Dark2", "Paired", "Pastel1", "Pastel2", "Set1", "Set2", "Set3")
 
 g <- palette_demo(12)
@@ -247,7 +281,12 @@ wrap_plots(plots, ncol = 2)
 
 These palettes are good for up to 9 `r glossary("ordinal")` categories with a lot of categories.
 
-```{r, warning=FALSE, echo = FALSE, fig.width = 8, fig.height = 18, fig.cap="Sequential brewer palettes."}
+```{r}
+#| warning: false
+#| echo: false
+#| fig-width: 8
+#| fig-height: 18
+#| fig-cap: Sequential brewer palettes.
 palettes <- c("Reds", "RdPu",
               "Oranges", "OrRd", 
               "YlOrRd", "YlOrBr", "YlGn", "YlGnBu",
@@ -265,7 +304,10 @@ wrap_plots(plots, ncol = 2)
 
 These palettes are good for `r glossary("ordinal")` categories with up to 11 levels where the centre level is a neutral or baseline category and the levels above and below it differ in an important way, such as agree versus disagree options.
 
-```{r, fig.width = 8, fig.height = 10, fig.cap="Diverging brewer palettes."}
+```{r}
+#| fig-width: 8
+#| fig-height: 10
+#| fig-cap: Diverging brewer palettes.
 palettes <- c("BrBG", "PiYG", "PRGn", "PuOr", "RdBu", "RdGy", "RdYlBu", "RdYlGn", "Spectral")
 
 g <- palette_demo(11)
@@ -277,7 +319,10 @@ wrap_plots(plots, ncol = 2)
 
 <pkg>ggplot2</pkg> has 8 built-in themes that you can add to a plot like `plot + theme_bw()` or set as the default theme at the top of your script like `theme_set(theme_bw())`.
 
-```{r, fig.width = 8, fig.height = 8, fig.cap="{ggplot2} themes."}
+```{r}
+#| fig-width: 8
+#| fig-height: 8
+#| fig-cap: '{ggplot2} themes.'
 g <- palette_demo(2) + facet_wrap(~condition)
 
 themes <- c("theme_bw", "theme_classic", "theme_dark", "theme_gray", "theme_light", "theme_linedraw", "theme_minimal", "theme_void")
@@ -292,7 +337,10 @@ wrap_plots(plots, ncol = 2)
 
 You can get more themes from add-on packages, like `r pkg("ggthemes", "https://yutannihilation.github.io/allYourFigureAreBelongToUs/ggthemes/")`. Most of the themes also have custom `scale_` functions like `scale_colour_economist()`. Their website has extensive examples and instructions for alternate or dark versions of these themes.
 
-```{r, fig.width = 8, fig.height = 18, fig.cap="{ggthemes} themes."}
+```{r}
+#| fig-width: 8
+#| fig-height: 18
+#| fig-cap: '{ggthemes} themes.'
 g <- palette_demo(2) + facet_wrap(~condition)
 
 themes <- c("theme_wsj", "theme_tufte", "theme_stata", "theme_gdocs", "theme_fivethirtyeight", "theme_economist", "theme_igray", "theme_hc", "theme_few", "theme_map", "theme_excel", "theme_calc", "theme_economist_white", "theme_excel_new", "theme_pander", "theme_solarized", "theme_solarized_2") |> sort() |> set_names()
@@ -324,13 +372,19 @@ wrap_plots(plots, ncol = 2)
 
 You can customise the fonts used in themes. All computers should be able to recognise the families "sans", "serif", and "mono", and some computers will be able to access other installed fonts by name.
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 if (.Platform$OS.type == "windows") {
   windowsFonts("Comic Sans MS" = windowsFont("Comic Sans MS"))
 }
 ```
 
-```{r theme-font-demo, echo = TRUE, fig.width = 10, fig.height = 2.5, fig.cap="Different fonts."}
+```{r}
+#| label: theme-font-demo
+#| echo: true
+#| fig-width: 10
+#| fig-height: 2.5
+#| fig-cap: Different fonts.
 sans <- g + theme_bw(base_family = "sans") + 
   ggtitle("Sans")
 serif <- g + theme_bw(base_family = "serif") + 
@@ -347,7 +401,8 @@ sans + serif + mono + font + plot_layout(nrow = 1)
 ::: {.callout-warning}
 If you are working on a Windows machine and get the error "font family not found in Windows font database", you may need to explicitly map the fonts. In your setup code chunk, add the following code, which should fix the error. You may need to do this for any fonts that you specify.
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 windowsFonts("Comic Sans MS" = windowsFont("Comic Sans MS"))
 ```
 :::
@@ -357,7 +412,8 @@ The <pkg>showtext</pkg> package is a flexible way to add fonts.
 
 If you have a .ttf file from a font site, like [Font Squirrel](https://www.fontsquirrel.com){target="_blank"}, you can load the file directly using `font_add()`. Set `regular` as the path to the file for the regular version of the font, and optionally add other versions. Set the `family` to the name you want to use for the font. You will need to include any local font files if you are sharing your script with others.
 
-```{r, echo = TRUE}
+```{r}
+#| echo: true
 library(showtext)
 
 # font from https://www.fontsquirrel.com/fonts/SF-Cartoonist-Hand
@@ -373,7 +429,8 @@ font_add(
 
 To download fonts directly from [Google fonts](https://fonts.google.com/){target="_blank"}, use the function `font_add_google()`, set the `name` to the exact name from the site, and the `family` to the name you want to use for the font.
 
-```{r, echo = TRUE}
+```{r}
+#| echo: true
 # download fonts from Google
 font_add_google(name = "Courgette", family = "courgette")
 font_add_google(name = "Poiret One", family = "poiret")
@@ -381,13 +438,19 @@ font_add_google(name = "Poiret One", family = "poiret")
 
 After you've added fonts from local files or Google, you need to make them available to R using `showtext_auto()`. You will have to do these steps in each script where you want to use the custom fonts.
 
-```{r, echo = TRUE}
+```{r}
+#| echo: true
 showtext_auto() # load the fonts
 ```
 
 To change the fonts used overall in a plot, use the `theme()` function and set `text` to `element_text(family = "new_font_family")`.
 
-```{r, echo = TRUE, font-demo, fig.width = 8, fig.height = 2.5, fig.cap="Custom Fonts."}
+```{r}
+#| echo: true
+#| label: font-demo
+#| fig-width: 8
+#| fig-height: 2.5
+#| fig-cap: Custom Fonts.
 a <- g + theme(text = element_text(family = "courgette")) +
   ggtitle("Courgette")
 b <- g + theme(text = element_text(family = "cartoonist")) +
@@ -400,7 +463,12 @@ a + b + c
 
 To set the fonts for individual elements in the plot, you need to find the specific argument for that element. You can use the argument `face` to choose "bold", "italic",  or "bolditalic" versions, if they are available.
 
-```{r, echo = TRUE, demo-multi-text, fig.width = 6, fig.height = 2.5, fig.cap="Multiple custom fonts on the same plot."}
+```{r}
+#| echo: true
+#| label: demo-multi-text
+#| fig-width: 6
+#| fig-height: 2.5
+#| fig-cap: Multiple custom fonts on the same plot.
 g + ggtitle("Cartoonist Hand") +
   theme(
     title = element_text(family = "cartoonist", face = "bold"),

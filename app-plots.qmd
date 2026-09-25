@@ -76,7 +76,8 @@ theme_set(theme_light())
 
 The code below creates two plots using the default (light) theme and palettes. First, load the data and set `issue_category` to a factor so you can control the order of the categories.
 
-```{r, message=FALSE}
+```{r}
+#| message: false
 # update column specification
 ct <- cols(issue_category = col_factor(
         levels = c("tech", "returns", "sales", "other")
@@ -89,7 +90,8 @@ survey_data <- read_csv(file = "data/survey_data.csv",
 
 Next, create a bar plot of number of calls by issue category.
 
-```{r, message=FALSE}
+```{r}
+#| message: false
 # create bar plot
 bar <- ggplot(data = survey_data, 
               mapping = aes(x = issue_category,
@@ -102,7 +104,8 @@ bar <- ggplot(data = survey_data,
 
 And create a scatterplot of wait time by call time, distinguished by issue category.
 
-```{r, message=FALSE}
+```{r}
+#| message: false
 #create scatterplot
 point <- ggplot(data = survey_data, 
                 mapping = aes(x = wait_time, 
@@ -118,7 +121,8 @@ point <- ggplot(data = survey_data,
 
 Finally, combine the two plots using the `+` from `r pkg("patchwork")` to see the default styles for these plots.
 
-```{r, fig.cap="Default plot styles."}
+```{r}
+#| fig-cap: Default plot styles.
 bar + point
 ```
 
@@ -140,7 +144,9 @@ Add a text annotation by setting the `geom` argument to "text" or "label" and ad
 * The argument `hjust` is the horizontal justification of text, and `vjust` is the vertical justification. The default values are 0.5, where the text is centred on the x and y coordinates. 0 will justify to the left and bottom, while 1 justifies to the right and top. 
 * You can  change the `angle` of text, but not labels.
 
-```{r annotate-text, fig.cap = "An example of annotation text and label."}
+```{r}
+#| label: annotate-text
+#| fig-cap: An example of annotation text and label.
 bar +
   # add left-justified text to the second bar
   annotate(geom = "text",
@@ -162,7 +168,8 @@ bar +
 
 See if you can work out how to make the figure below, starting with the following:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 tibble(x = c(0, 0, 1, 1),
        y = c(0, 1, 0, 1)) |>
   ggplot(aes(x, y)) +
@@ -171,7 +178,8 @@ tibble(x = c(0, 0, 1, 1),
 
 Hint: you will need to add 1 label annotation and 8 separate text annotations.
 
-```{r, echo = FALSE}
+```{r}
+#| echo: false
 tibble(x = c(0, 0, 1, 1),
        y = c(0, 1, 0, 1)) |>
   ggplot(aes(x, y)) +
@@ -200,7 +208,9 @@ tibble(x = c(0, 0, 1, 1),
 ```
 
 
-```{r, eval = FALSE, webex.hide = TRUE}
+```{r}
+#| eval: false
+#| webex.hide: true
 tibble(x = c(0, 0, 1, 1),
        y = c(0, 1, 0, 1)) |>
   ggplot(aes(x, y)) +
@@ -233,7 +243,9 @@ tibble(x = c(0, 0, 1, 1),
 
 You can add other geoms to highlight parts of a plot. The example below adds a rectangle around a group of points, a text label, a straight arrow from the label to the rectangle, and a curved arrow from the label to an individual point.
 
-```{r annotation-other, fig.cap="Example of annotatins with the rect, text, segment, and curve geoms."}
+```{r}
+#| label: annotation-other
+#| fig-cap: Example of annotatins with the rect, text, segment, and curve geoms.
 point +
   # add a rectangle surrounding long call times
   annotate(geom = "rect",
@@ -266,7 +278,10 @@ See the `r pkg("ggforce", "https://ggforce.data-imaginist.com/")` package for mo
 
 The `r pkg("plotly")` package can be used to make interactive graphs. Assign your ggplot to a variable and then use the function `ggplotly()` on the plot object. Note that interactive plots only work in HTML files, not PDFs or Word files.
 
-```{r plotly, message = FALSE, fig.cap="Interactive graph using plotly"}
+```{r}
+#| label: plotly
+#| message: false
+#| fig-cap: Interactive graph using plotly
 ggplotly(point)
 ```
 
@@ -281,7 +296,8 @@ In @sec-viz, we mentioned that pie charts are such a poor way to visualise propo
 ::: {.callout-warning}
 `r pkg("waffle")` has been archived on CRAN, so install it from [hrbrmstr on GitHub](https://github.com/hrbrmstr/waffle/) using the `install_github()` function below, rather than with `install.packages()`.
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 devtools::install_github("hrbrmstr/waffle")
 ```
 
@@ -289,7 +305,8 @@ devtools::install_github("hrbrmstr/waffle")
 
 By default, `geom_waffle()` represents each observation with a tile and splits these across 10 rows. You can play about with the `n_rows` argument to determine what works best for your data.
 
-```{r, fig.cap = "Waffle plot."}
+```{r}
+#| fig-cap: Waffle plot.
 survey_data |> 
   count(issue_category) |>
   ggplot(aes(fill = issue_category, values = n)) +
@@ -308,7 +325,8 @@ survey_data |>
 
 The waffle plot can also be used to display the counts as proportions To achieve these, set `n_rows = 10` and `make_proportional = TRUE`. Now, rather than each tile representing one observation, each tile represents 1% of the data. 
 
-```{r, fig.cap = "Proportional waffle plot."}
+```{r}
+#| fig-cap: Proportional waffle plot.
 survey_data |> 
   count(issue_category) |>
   ggplot(aes(fill = issue_category, values = n)) +
@@ -329,7 +347,8 @@ survey_data |>
 
 Treemap plots are another way to visualise proportions. Like the waffle plots, you need to count the data by category first. You can use any [brewer palette](https://www.datanovia.com/en/blog/the-a-z-of-rcolorbrewer-palette/) for the fill. 
 
-```{r, fig.cap = "Treemap plot."}
+```{r}
+#| fig-cap: Treemap plot.
 survey_data |> 
   count(issue_category) |>
   treemap(
@@ -343,7 +362,8 @@ survey_data |>
 
 You can also represent multiple categories with treemaps
 
-```{r, fig.cap = "Treemap with two variables"}
+```{r}
+#| fig-cap: Treemap with two variables
 
 survey_data |> 
   count(issue_category, employee_id) |>
@@ -476,7 +496,8 @@ words <- alexa |>
   count(word, rating, sort = TRUE) 
 ```
 
-```{r echo = FALSE}
+```{r}
+#| echo: false
 head(words)
 ```
 
@@ -701,7 +722,8 @@ To convert this to an animated plot that shows the data from multiple years:
 * Use the `{}` syntax to include the `frame_time` in the title. 
 * Use `anim_save()` to save the animation to a GIF file and set this code chunk to `#| eval: false` because creating an animation takes a long time and you don't want to have to run it every time you render your report.
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 anim <- worldpop |>
   ggplot(aes(x = region, y = pop, fill = region)) +
   geom_col(show.legend = FALSE) +
@@ -723,7 +745,9 @@ anim_save(filename = "images/gganim-demo.gif",
 
 You can show your animated gif in an html report (animations don't work in Word or a PDF) using `include_graphics()`, or include the GIF in a dynamic document like PowerPoint.
 
-```{r anim-demo, fig.cap="Animated gif."}
+```{r}
+#| label: anim-demo
+#| fig-cap: Animated gif.
 knitr::include_graphics("images/gganim-demo.gif")
 ```
 
@@ -731,7 +755,9 @@ knitr::include_graphics("images/gganim-demo.gif")
 ::: {.callout-warning}
 There are actually not many plots that are really improved by animating them. The plot below gives the same information at a single glance.
 
-```{r anim-alternative, echo = FALSE}
+```{r}
+#| label: anim-alternative
+#| echo: false
 worldpop |>
   ggplot(aes(x = year, y = pop, color = region)) +
   geom_line(linewidth = 2) +
