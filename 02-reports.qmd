@@ -12,13 +12,15 @@
 ## Functions used {#functions-reports -}
 
 * built-in (you can always use these without loading any packages)
-    * base:: `max()`, `min()`, `nrow()`, `str()`, `summary()`
-    * utils:: `View()`
+    * base:: `as.Date()`, `dir.create()`, `mean()`, `nrow()`, `str()`, `summary()`, `Sys.Date()`
+    * utils:: `download.file()`, `head()`, `View()`
 * tidyverse (you can use all these with `library(tidyverse)`)
     * readr:: `readr::read_csv()`
-    * dplyr:: `dplyr::count()`, `dplyr::filter()`
+    * dplyr:: `dplyr::count()`
     * ggplot2:: `ggplot2::aes()`, `ggplot2::geom_point()`, `ggplot2::ggplot()`, `ggplot2::labs()`
+    * tibble:: `tibble::tribble()`
 * other (you need to load each package to use these)
+    * knitr:: `knitr::include_graphics()`
     * tinytex:: `tinytex::install_tinytex()`  
 
 ::: {.callout-tip .activity}
@@ -440,14 +442,14 @@ You can organise files in subdirectories inside this main project directory, suc
 ::: {.callout-tip .activity}
 
 
-In your `r path("ADS-2026")` directory, create a new folder named `r path("data")`, [download a copy of the data file](https://psyteachr.github.io/ads-v4/data/smalldata.csv){download=""}, and save it in this new subdirectory. Or you can run the following code in the console (do not add it to the script or you will unnecessarily download data every time you run it).
+In your `r path("ADS-2026")` directory, create a new folder named `r path("data")`, [download a copy of the data file](data/smalldata.csv){download=""}, and save it in this new subdirectory. Or you can run the following code in the console (do not add it to the script or you will unnecessarily download data every time you run it).
 
 ```{r}
 #| eval: false
 #| code-summary: "Run in the console"
 dir.create(path = "data", showWarnings = FALSE)
-url <- "https://psyteachr.github.io/ads-v4/data/smalldata.csv"
-download.file(url = url, destfile = "data/smalldata.csv")
+data_url <- "https://psyteachr.github.io/ads-v4/data/smalldata.csv"
+download.file(url = data_url, destfile = "data/smalldata.csv")
 ```
 
 :::
@@ -494,7 +496,7 @@ For this report we're just going to present some simple stats for two groups: "c
 Create a new code chunk, then copy, paste and run the following code and then view `group_counts` by clicking on the object in the environment pane.
 
 ```{r}
-#| label: smalldata_counts
+#| label: smalldata-counts
 # count how many are in each group
 group_counts <- count(smalldata, group)
 ```
@@ -503,7 +505,7 @@ group_counts <- count(smalldata, group)
 Because each row of the dataset is a participant, this code gives us a nice and easy way of seeing how many participants were in each group; it just counts the number of rows in each group.
 
 ```{r}
-#| label: group_counts_show
+#| label: group-counts-show
 #| echo: false
 group_counts
 ```
@@ -542,6 +544,8 @@ The total number of participants in the **experimental** condition was `r group_
 In the above code we've used code `r glossary("comment", "comments")` and it's important to highlight how useful these are. You can add comments inside R chunks with the hash symbol (`#`). R will ignore characters from the hash to the end of the line.
 
 ```{r}
+#| label: code-comments
+#| eval: false
 # important numbers
 
 n <- nrow(smalldata) # the total number of participants (number of rows)
@@ -567,13 +571,15 @@ As the saying goes, a picture paints a thousand words, and sometimes you will wa
 ```{r}
 #| label: smalldata-fig
 #| fig-alt: "A plot with pre-test score on the x-axis and post-test score on the y-axis, both running about 70 to 130. The control group is represented by red ddots, the experiemntal group by blue. There are 5 dots of each, with what looks like a positive relationship."
-ggplot(data = smalldata, 
-       mapping = aes(x = pre, 
-                     y = post, 
-                     color = group)) +
+prepost_plot <- ggplot(data = smalldata,
+                       mapping = aes(x = pre,
+                                     y = post,
+                                     colour = group)) +
   geom_point() +
   labs(x = "Pre-test Score",
        y = "Post-test Score")
+
+prepost_plot
 ```
 
 :::
@@ -608,9 +614,11 @@ knitr::include_graphics("images/logos/psyTeachR_logo.png")
 Most images on Wikipedia are public domain or have an open license. You can search for images by license on Google Images by clicking on the <if>Tools</if> button and choosing "Creative Commons licenses" from the "Usage Rights" menu.
 
 ```{r}
+#| label: fig-google-images
 #| echo: false
+#| fig-cap: "Filtering Google Images by usage rights."
 #| fig-alt: "Screenshot of Google Images interface with Usage Rights selections open."
-knitr::include_graphics("images/reports/google-images.png")
+include_graphics("images/reports/google-images.png")
 ```
 :::
 
@@ -758,7 +766,7 @@ Note that `fig-width` and `fig-height` control the original size and aspect rati
 #| out-width: '100%'
 #| fig-cap: A plot with the default values
 #| fig-alt: "A plot with pre-test score on the x-axis and post-test score on the y-axis, both running about 70 to 130. The control group is represented by red ddots, the experiemntal group by blue. There are 5 dots of each, with what looks like a positive relationship."
-ggplot2::last_plot()
+prepost_plot
 ```
 
 ```{r}
@@ -770,7 +778,7 @@ ggplot2::last_plot()
 #| fig-cap: The same plot with half the default width and height
 #| fig-alt: The same plot as above, but the text and points are larger in proportion to the full plot size
 
-ggplot2::last_plot()
+prepost_plot
 ```
 
 ```{r}
@@ -781,7 +789,7 @@ ggplot2::last_plot()
 #| out-width: '50%'
 #| fig-cap: The same plot as above at half the output width
 #| fig-alt: The same plot as above, with the same internal protoprtions as the original plot, but displayed smaller at half the page width
-ggplot2::last_plot()
+prepost_plot
 ```
 
 :::
@@ -810,7 +818,7 @@ Additionally, you can also override the default image display size or dimensions
 ggplot(data = smalldata, 
        mapping = aes(x = pre, 
                      y = post, 
-                     color = group)) +
+                     colour = group)) +
   geom_point() +
   labs(x = "Pre-test Score",
        y = "Post-test Score")

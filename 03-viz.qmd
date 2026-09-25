@@ -21,12 +21,16 @@ library(patchwork) # for multi-part plots
 ## Functions used {#sec-functions-viz -}
 
 * built-in (you can always use these without loading any packages)
-    * base:: `as.numeric()`, `c()`, `factor()`, `mean()`, `seq()`
+    * base:: `as.numeric()`, `attr()`, `c()`, `mean()`, `sample()`, `seq()`, `set.seed()`
     * grDevices:: `rgb()`
+    * stats:: `rnorm()`, `runif()`
 * tidyverse (you can use all these with `library(tidyverse)`)
     * readr:: `readr::read_csv()`
     * dplyr:: `dplyr::count()` 
-    * ggplot2:: `aes()`, `coord_cartesian()`, `element_blank()`, `facet_wrap()`, `geom_bar()`, `geom_boxplot()`, `geom_col()`, `geom_histogram()`, `geom_jitter()`, `geom_point()`, `geom_smooth()`, `ggplot()`, `ggsave()`, `ggtitle()`, `guides()`, `scale_fill_manual()`, `scale_x_continuous()`, `scale_x_discrete()`, `scale_y_continuous()`, `spec()`, `theme()`, `theme_bw()`, `theme_minimal()`, `theme_set()`
+    * ggplot2:: `aes()`, `coord_cartesian()`, `element_blank()`, `facet_wrap()`, `geom_bar()`, `geom_boxplot()`, `geom_col()`, `geom_area()`, `geom_freqpoly()`, `geom_histogram()`, `geom_jitter()`, `geom_point()`, `geom_smooth()`, `geom_violin()`, `ggplot()`, `ggsave()`, `ggtitle()`, `guides()`, `labs()`, `scale_fill_manual()`, `scale_x_continuous()`, `scale_x_discrete()`, `scale_y_continuous()`, `stat_summary()`, `theme()`, `theme_bw()`, `theme_light()`, `theme_minimal()`, `theme_set()`
+    * forcats:: `fct_reorder()`
+    * lubridate:: `month()`
+    * tibble:: `tibble()`
 * other (you need to load each package to use these)
     * patchwork:: `patchwork::plot_layout()` 
 
@@ -77,28 +81,28 @@ There are multiple approaches to data visualisation in R; in this course we will
 pip <- read_csv(file = "data/pip_gini_welfare_2010.csv",
                         show_col_types = FALSE)
 
-x_breaks <- seq(from = 0, to = 1, by = .1)
+x_breaks <- seq(from = 0, to = 1, by = 0.1)
 y_breaks <- c(1, 2, 5, 10, 20, 50, 100)
 y_breaks_minor <- c(1:5, seq(10, 50, 10), 50, 100)
 
 a <- ggplot() + labs(subtitle = "Layer 1")
-b <- ggplot(pip, aes(x = gini, y = welfare_mean)) + 
+b <- ggplot(pip, aes(x = gini, y = welfare_mean)) +
   labs(subtitle = "Layer 2")
-c_plot <- b + geom_point(alpha = 0.2, color = "dodgerblue") +
+c_plot <- b + geom_point(alpha = 0.2, colour = "dodgerblue") +
   labs(subtitle = "Layer 3")
-d <- c_plot + geom_smooth(method = "lm", color = rgb(0, .5, .8)) + 
+d <- c_plot + geom_smooth(method = "lm", colour = rgb(0, 0.5, 0.8)) +
   labs(subtitle = "Layer 4")
 e <- d + scale_x_continuous(name = "Gini Index", breaks = x_breaks) +
-  scale_y_log10(name = "Mean Welfare (log10)") + 
+  scale_y_log10(name = "Mean Welfare (log10)") +
   labs(subtitle = "Layer 5")
 f <- e + theme_light(base_size = 11) +
-  scale_y_log10(name = "Mean Welfare (log10)", 
-                breaks = y_breaks, 
-                minor_breaks = y_breaks_minor) + 
+  scale_y_log10(name = "Mean Welfare (log10)",
+                breaks = y_breaks,
+                minor_breaks = y_breaks_minor) +
   coord_cartesian(ylim = c(1, 100)) +
   theme(plot.background = element_blank()) +
   labs(subtitle = "Layer 6") +
-  theme(plot.subtitle =  element_text(color = "black"))
+  theme(plot.subtitle = element_text(colour = "black"))
 
 a + b + c_plot + d + e + f + plot_layout(nrow = 3)
 ```
@@ -112,14 +116,14 @@ Importantly, each layer is independent and independently customisable. For examp
 #| fig-alt: "A regression line with Gini Index on the x-axis and Mean Welfare (log10) on the y-axis, showing a negative relationship from 2.5 gini/30 welfare to 6.5 gini/5 welfare."
 #| echo: false
 
-ggplot(pip, aes(x = gini, y = welfare_mean)) + 
-  #geom_point(alpha = 0.15, color = "dodgerblue") +
-  geom_smooth(method = "lm", formula = y~x, color = rgb(0, .5, .8)) +
+ggplot(pip, aes(x = gini, y = welfare_mean)) +
+  #geom_point(alpha = 0.15, colour = "dodgerblue") +
+  geom_smooth(method = "lm", formula = y ~ x, colour = rgb(0, 0.5, 0.8)) +
   scale_x_continuous(name = "Gini Index", breaks = x_breaks) +
-  scale_y_log10(name = "Mean Welfare (log10)", 
-                breaks = y_breaks, 
-                minor_breaks = y_breaks_minor) + 
-  coord_cartesian(xlim = c(.2, .7), ylim = c(1, 100)) +
+  scale_y_log10(name = "Mean Welfare (log10)",
+                breaks = y_breaks,
+                minor_breaks = y_breaks_minor) +
+  coord_cartesian(xlim = c(0.2, 0.7), ylim = c(1, 100)) +
   theme_light(base_size = 11) +
   theme(plot.background = element_blank())
 ```
@@ -135,7 +139,7 @@ Load the data by copying the following into a code block in your script, and run
 
 ```{r}
 #| eval: false
-pip <- read_csv("https://raw.githubusercontent.com/psyteachr/ads-v4/refs/heads/master/data/pip_gini_welfare_2010.csv")
+pip <- read_csv("https://psyteachr.github.io/ads-v4/data/pip_gini_welfare_2010.csv")
 ```
 :::
 
@@ -182,7 +186,8 @@ Every plot starts with the `ggplot()` function and a data table. If your data ar
 In a new code chunk, create a blank plot.
 
 ```{r}
-#| label: img-build-plot
+#| label: fig-build-plot
+#| fig-cap: "A blank plot."
 #| fig-alt: "A blank plot"
 ggplot(data = pip)
 ```
@@ -198,11 +203,12 @@ The next `r glossary("argument")` to `ggplot()` is the `mapping`. This tells the
 Set the arguments `x` and `y` to the names of the columns you want to be plotted on those axes. Here, we want to plot `gini` (the measure of inequality) on the x-axis and `welfare_mean` (average welfore per capita) on the y-axis.
 
 ```{r}
-#| label: img-build-plot-mapping
+#| label: fig-build-plot-mapping
+#| fig-cap: "A plot with the mapping set."
 #| fig-alt: "An empty plot with `gini` on the x-axis and `welfare_mean` on the y-axis"
 # set up the plot with mapping
 ggplot(
-  data = pip, 
+  data = pip,
   mapping = aes(x = gini, y = welfare_mean)
 )
 ```
@@ -212,7 +218,7 @@ In the example above, we wrote out the names of the `r glossary("argument", "arg
 
 ```{r}
 #| eval: false
-ggplot(pip,  aes(x = gini, y = welfare_mean))
+ggplot(pip, aes(x = gini, y = welfare_mean))
 ```
 
 #### Label Attributes {#sec-ggplot-labels}
@@ -255,9 +261,10 @@ Now we can add our plot elements in layers. These are referred to as `r glossary
 Add a scatterplot to your plot using `geom_point()`. Notice how the axis labels have updated themselves from the label attributes we set above!
 
 ```{r}
-#| label: img-build-plot-labels
+#| label: fig-build-plot-labels
+#| fig-cap: "Adding a scatterplot layer."
 #| fig-alt: "A plot with axis labels and points"
-ggplot(pip,  aes(x = gini, y = welfare_mean)) +
+ggplot(pip, aes(x = gini, y = welfare_mean)) +
   geom_point() # scatterplot
 ```
 :::
@@ -268,9 +275,11 @@ ggplot(pip,  aes(x = gini, y = welfare_mean)) +
 Somewhat annoyingly, the plus has to be on the end of the previous line, not at the start of the next line. If you do make this mistake, it will run the first line of code to produce the base layer but then you will get the following error message rather than adding on `geom_point()`.
 
 ```{r}
+#| label: fig-plus-error
 #| error: true
+#| fig-cap: "A misplaced + draws the base layer, then gives an error."
 #| fig-alt: "A plot with axis labels, but no scatterplot"
-ggplot(pip,  aes(x = gini, y = welfare_mean))
+ggplot(pip, aes(x = gini, y = welfare_mean))
 + geom_point() # scatterplot
 ```
 :::
@@ -280,41 +289,23 @@ ggplot(pip,  aes(x = gini, y = welfare_mean))
 Part of the power of <pkg>ggplot2</pkg> is that you can add more than one geom to a plot by adding on extra layers and so it quickly becomes possible to make complex and informative visualisations. Importantly, the layers display in the order you set them up. The code below uses the same geoms to produce a boxplot with the raw data points, but orders them differently.
 
 ```{r}
-#| label: code-fig-build-plot-geom2
-#| eval: false
-
-# points on top of boxplot
-ggplot(pip, aes(x = welfare_mean, y = region_name)) +
-  geom_boxplot(width = .2) +
-  geom_jitter(height = .2)
-
-# points underneath boxplot 
-ggplot(pip, aes(x = welfare_mean, y = region_name)) +
-  geom_jitter(height = .2) +
-  geom_boxplot(width = .2)
-
-```
-
-
-```{r}
 #| label: fig-build-plot-geom2
 #| fig-cap: "Points on top vs points underneath"
-#| fig-alt: "Two nearly identical plots with boxplots plus raw data points. In the left plot, the points are on top of the boxplot, and in the right plot they are underneath."
+#| fig-alt:
+#|   - "A boxplot of mean welfare for each region with the raw data points drawn on top of the boxplot."
+#|   - "The same boxplot of mean welfare for each region, but with the raw data points drawn underneath the boxplot."
+#| layout-ncol: 2
 #| message: false
-#| echo: false 
 
 # points on top of boxplot
-points_top <- ggplot(pip, aes(x = welfare_mean, y = region_name)) +
-  geom_boxplot(width = .2) +
-  geom_jitter(height = .2)
+ggplot(pip, aes(x = welfare_mean, y = region_name)) +
+  geom_boxplot(width = 0.2) +
+  geom_jitter(height = 0.2)
 
-# points underneath the boxplot
-points_bottom <- ggplot(pip, aes(x = welfare_mean, y = region_name)) +
-  geom_jitter(height = .2) +
-  geom_boxplot(width = .2)
-
-# add plots together in 1 row
-points_top + points_bottom + plot_layout(nrow = 1)
+# points underneath boxplot
+ggplot(pip, aes(x = welfare_mean, y = region_name)) +
+  geom_jitter(height = 0.2) +
+  geom_boxplot(width = 0.2)
 ```
 
 
@@ -327,13 +318,13 @@ Just like you can save numbers and data tables to objects, you can also save the
 
 # points on top of boxplot
 points_top <- ggplot(pip, aes(x = welfare_mean, y = region_name)) +
-  geom_boxplot(width = .2) +
-  geom_jitter(height = .2)
+  geom_boxplot(width = 0.2) +
+  geom_jitter(height = 0.2)
 
-# points underneath boxplot 
+# points underneath boxplot
 points_bottom <- ggplot(pip, aes(x = welfare_mean, y = region_name)) +
-  geom_jitter(height = .2) +
-  geom_boxplot(width = .2)
+  geom_jitter(height = 0.2) +
+  geom_boxplot(width = 0.2)
 ```
 
 To view the plots, call the objects by name. This will output each plot separately.
@@ -387,16 +378,16 @@ For our scatterplot, We should definitely put the line in front of the points, b
 #| label: fig-build-plot-style
 #| fig-cap: Changing geom styles.
 #| fig-alt: "The same scatter-line plot as above, but the points are transparent blue diamonds instead of solid black circles, and the regression line is dotted and blue instead of solid and blue."
-ggplot(pip,  aes(x = gini, y = welfare_mean)) +
-  geom_point(colour = "dodgerblue", 
+ggplot(pip, aes(x = gini, y = welfare_mean)) +
+  geom_point(colour = "dodgerblue",
              alpha = 0.2, # 20% transparency
              shape = 18,  # solid diamond
-             size = 2) + 
+             size = 2) +
   # setting method & formula avoids an annoying message
-  geom_smooth(method = lm,   # method of linear model (lm)
-              formula = y~x, # formula used to draw line
-              colour = rgb(0, .5, .8),
-              linetype = 3) 
+  geom_smooth(method = "lm",   # method of linear model (lm)
+              formula = y ~ x, # formula used to draw line
+              colour = rgb(0, 0.5, 0.8),
+              linetype = 3)
 ```
 
 ::: {.callout-tip .activity}
@@ -419,21 +410,21 @@ Now we need to make the axes look neater. There are several functions you can us
 #| label: fig-build-plot-axes
 #| fig-cap: "Formatting plot axes with scale_ functions."
 #| fig-alt: "The same scatter-line plot as above, but the points are transparent blue circles, and the regression line is a solid blue."
-ggplot(pip,  aes(x = gini, y = welfare_mean)) +
-  geom_point(colour = "dodgerblue", 
-             alpha = 0.2) + 
-  geom_smooth(method = lm, 
-              formula = y~x, 
-              colour = rgb(0, .5, .8)) +
+ggplot(pip, aes(x = gini, y = welfare_mean)) +
+  geom_point(colour = "dodgerblue",
+             alpha = 0.2) +
+  geom_smooth(method = "lm",
+              formula = y ~ x,
+              colour = rgb(0, 0.5, 0.8)) +
   # customise axis labels and breaks
-  scale_x_continuous(breaks = seq(from = 0, to = 1, by = .1))
+  scale_x_continuous(breaks = seq(from = 0, to = 1, by = 0.1))
 ```
 
 The `name` argument changes the axis label. The `breaks` argument sets the major units and needs a `r glossary("vector")` of possible values, which can extend beyond the range of the data (e.g., `gini` values in this set are only between 0.2 and 0.7, but we can specify breaks 0-1 to make the maths easier or anticipate updates to the data). The `seq()` function creates a sequence of numbers `from` one `to` another `by` specified steps.
 
 ```{r}
 #| code-summary: "Example of seq()"
-seq(from = 0, to = 1, by = .1)
+seq(from = 0, to = 1, by = 0.1)
 ```
 
 
@@ -444,18 +435,19 @@ Set the y-axis name to "Mean Welfare per Capita" and the breaks to every 20 with
 :::
 
 ```{r}
-#| label: img-scale-y-continuous
+#| label: fig-scale-y-continuous
+#| fig-cap: "Customising the y-axis breaks."
 #| webex.hide: true
 #| fig-alt: "The plot above with the x-axis labelled 'Gini Index' and breaks at 0.3, 0.4, 0.5, and 0.6, and the y-axis labelled 'Mean Welfare per Capita' and breaks at 0, 20, 40, 60, and 80."
-ggplot(pip,  aes(x = gini, y = welfare_mean)) +
-  geom_point(colour = "dodgerblue", 
-             alpha = 0.2) + 
-  geom_smooth(method = lm, 
-              formula = y~x, 
-              colour = rgb(0, .5, .8)) +
+ggplot(pip, aes(x = gini, y = welfare_mean)) +
+  geom_point(colour = "dodgerblue",
+             alpha = 0.2) +
+  geom_smooth(method = "lm",
+              formula = y ~ x,
+              colour = rgb(0, 0.5, 0.8)) +
   # customise axis labels and breaks
-  scale_x_continuous(breaks = seq(from = 0, to = 1, by = .1)) +
-  scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),    
+  scale_x_continuous(breaks = seq(from = 0, to = 1, by = 0.1)) +
+  scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),
                      minor_breaks = seq(from = 0, to = 100, by = 5))
 ```
 
@@ -467,14 +459,14 @@ If you want to change the minimum and maximum values on an axis, use the `coord_
 #| label: fig-build-plot-limits
 #| fig-cap: Changing the axis limits.
 #| fig-alt: "The plot above with the x-axis from 0 to 100."
-ggplot(pip,  aes(x = gini, y = welfare_mean)) +
-  geom_point(colour = "dodgerblue", 
-             alpha = 0.2) + 
-  geom_smooth(method = lm, 
-              formula = y~x, 
-              colour = rgb(0, .5, .8)) +
-  scale_x_continuous(breaks = seq(from = 0, to = 1, by = .1)) +
-  scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),    
+ggplot(pip, aes(x = gini, y = welfare_mean)) +
+  geom_point(colour = "dodgerblue",
+             alpha = 0.2) +
+  geom_smooth(method = "lm",
+              formula = y ~ x,
+              colour = rgb(0, 0.5, 0.8)) +
+  scale_x_continuous(breaks = seq(from = 0, to = 1, by = 0.1)) +
+  scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),
                      minor_breaks = seq(from = 0, to = 100, by = 5)) +
   # set axis limits
   coord_cartesian(ylim = c(0, 100))
@@ -504,14 +496,14 @@ It's also worth highlighting that this code is starting to look quite complicate
 #| label: fig-build-plot-theme
 #| fig-cap: "Changing the theme to another style."
 #| fig-alt: "The plot above with a style that makes the border around the plot lighter"
-ggplot(pip,  aes(x = gini, y = welfare_mean)) +
-  geom_point(colour = "dodgerblue", 
-             alpha = 0.2) + 
-  geom_smooth(method = lm, 
-              formula = y~x, 
-              colour = rgb(0, .5, .8)) +
-  scale_x_continuous(breaks = seq(from = 0, to = 1, by = .1)) +
-  scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),    
+ggplot(pip, aes(x = gini, y = welfare_mean)) +
+  geom_point(colour = "dodgerblue",
+             alpha = 0.2) +
+  geom_smooth(method = "lm",
+              formula = y ~ x,
+              colour = rgb(0, 0.5, 0.8)) +
+  scale_x_continuous(breaks = seq(from = 0, to = 1, by = 0.1)) +
+  scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),
                      minor_breaks = seq(from = 0, to = 100, by = 5)) +
   coord_cartesian(ylim = c(1, 100)) +
   # change the theme
@@ -527,14 +519,14 @@ If you're still not quite happy with a theme, you can customise it even further 
 #| label: fig-build-plot-custom-theme
 #| fig-cap: "Customising the theme to remove the x-axis line and background outline."
 #| fig-alt: "The plot above with no plot border"
-ggplot(pip,  aes(x = gini, y = welfare_mean)) +
-  geom_point(colour = "dodgerblue", 
-             alpha = 0.2) + 
-  geom_smooth(method = lm, 
-              formula = y~x, 
-              colour = rgb(0, .5, .8)) +
-  scale_x_continuous(breaks = seq(from = 0, to = 1, by = .1)) +
-  scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),    
+ggplot(pip, aes(x = gini, y = welfare_mean)) +
+  geom_point(colour = "dodgerblue",
+             alpha = 0.2) +
+  geom_smooth(method = "lm",
+              formula = y ~ x,
+              colour = rgb(0, 0.5, 0.8)) +
+  scale_x_continuous(breaks = seq(from = 0, to = 1, by = 0.1)) +
+  scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),
                      minor_breaks = seq(from = 0, to = 100, by = 5)) +
   coord_cartesian(ylim = c(1, 100)) +
   theme_light(base_size = 11) +
@@ -550,14 +542,14 @@ You can add a caption directly to the image using the `labs()` function, which a
 #| label: fig-caption
 #| fig-cap: "Adding a title, subtitle, and caption."
 #| fig-alt: "The plot above with the title and subtitle written above the plot: 'The relationship between Gini index and mean welfare per captita' and 'Data from 2010', and the caption written below: 'Figure 1. Inequality and welfare have a negative relationship.'"
-ggplot(pip,  aes(x = gini, y = welfare_mean)) +
-  geom_point(colour = "dodgerblue", 
-             alpha = 0.2) + 
-  geom_smooth(method = lm, 
-              formula = y~x, 
-              colour = rgb(0, .5, .8)) +
-  scale_x_continuous(breaks = seq(from = 0, to = 1, by = .1)) +
-  scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),    
+ggplot(pip, aes(x = gini, y = welfare_mean)) +
+  geom_point(colour = "dodgerblue",
+             alpha = 0.2) +
+  geom_smooth(method = "lm",
+              formula = y ~ x,
+              colour = rgb(0, 0.5, 0.8)) +
+  scale_x_continuous(breaks = seq(from = 0, to = 1, by = 0.1)) +
+  scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),
                      minor_breaks = seq(from = 0, to = 100, by = 5)) +
   coord_cartesian(ylim = c(1, 100)) +
   theme_light(base_size = 11) +
@@ -597,15 +589,15 @@ You can set the `width` and `height` of your plot. The default units are inches,
 #| label: ggsave-example
 #| eval: false
 
-box <- ggplot(pip, aes(x = region_name, y = gini)) +
+box_plot <- ggplot(pip, aes(x = region_name, y = gini)) +
   geom_boxplot()
 
-violin <- ggplot(pip, aes(x = region_name, y = gini)) +
+violin_plot <- ggplot(pip, aes(x = region_name, y = gini)) +
   geom_violin()
 
-ggsave("violin_plot.png", plot = violin, width = 5, height = 7)
+ggsave("violin_plot.png", plot = violin_plot, width = 5, height = 7)
 
-ggsave("box_plot.jpg", plot = box, width = 7, height = 7)
+ggsave("box_plot.jpg", plot = box_plot, width = 7, height = 7)
 
 ```
 
@@ -656,32 +648,32 @@ You probably want to customise some things, like the colours, order of the colum
 #| webex.hide: "Code"
 #| fig-alt: "The same plot above, but with the x-axis categoriesin a different order with longer labels, and the bars each a different rainbow colour. The x-axis labels are: Europe & C. Asia, S. Asia, E.Asia & Pacific, M.East & N.Africa, Subsaharan Africa, L.America & Carribean, and Other H.I."
 
-ggplot(pip, aes(x = region_code, 
+ggplot(pip, aes(x = region_code,
                 fill = region_code)) +
   geom_bar() +
   scale_x_discrete(
     # change order
     limits = c("ECA", "SAS", "EAP", "MNA", "SSA", "LAC", "OHI"),
     # change labels (\n creates a line break)
-    labels = c("Europe &\nC. Asia", 
-               "S. Asia", 
+    labels = c("Europe &\nC. Asia",
+               "S. Asia",
                "E.Asia &\nPacific",
-               "M.East &\nN.Africa", 
-               "Subsaharan\nAfrica", 
-               "L.America &\nCarribean", 
-               "Other H.I.") 
+               "M.East &\nN.Africa",
+               "Subsaharan\nAfrica",
+               "L.America &\nCarribean",
+               "Other H.I.")
   ) +
   scale_fill_manual(
     # change colours
-    values = c("ECA" = "firebrick", 
-               "SAS" = "darkorange", 
-               "EAP" = "goldenrod", 
-               "MNA" = "darkgreen", 
-               "SSA" = "dodgerblue3", 
-               "LAC" = "darkorchid", 
+    values = c("ECA" = "firebrick",
+               "SAS" = "darkorange",
+               "EAP" = "goldenrod",
+               "MNA" = "darkgreen",
+               "SSA" = "dodgerblue3",
+               "LAC" = "darkorchid",
                "OHI" = "hotpink"),
     # remove the legend
-    guide = "none" 
+    guide = "none"
   ) +
   scale_y_continuous(
     name = "", # remove axis title
@@ -689,7 +681,7 @@ ggplot(pip, aes(x = region_code,
     expand = expansion(add = 0)
   ) +
   # minimum = 0, maximum = 30
-  coord_cartesian(ylim = c(0, 30)) + 
+  coord_cartesian(ylim = c(0, 30)) +
   ggtitle("Number of countries per region") # add a title
 ```
 :::
@@ -699,12 +691,16 @@ ggplot(pip, aes(x = region_code,
 If your data already have a column with the number you want to plot, you can use `geom_col()` to plot it. We can use the `count()` function to make a table with a row for each `region_code` and a column called `n` with the number of observations in that category.
 
 ```{r}
-count_data <- count(x = pip, 
+count_data <- count(x = pip,
                     region_code,
                     sort = TRUE)
 ```
 
-`r count_data`
+```{r}
+#| label: count-data-show
+#| echo: false
+count_data
+```
 
 ::: {.callout-tip .activity}
 
@@ -725,6 +721,9 @@ ggplot(count_data, aes(x = region_code, y = n)) +
 If you wish to organise the bars according to the values, there are several options. You could reorder the underlying data but you can also just make the change for this specific plot using `fct_reorder()`. Because we have techincally created a new variable, the labelling doesn't carry over so we can use `labs()` to edit it.
 
 ```{r}
+#| label: fig-col-reorder
+#| fig-cap: "A column plot with the bars ordered by count."
+#| fig-alt: "A column plot with Region on the x-axis and n on the y-axis, ranging from 0 to 30. The bars are ordered from shortest to tallest: SAS, MNA, EAP, SSA, LAC, ECA, OHI."
 ggplot(count_data, aes(x = fct_reorder(region_code, # variable to reorder
                                        n), # what to order it by
                        y = n)) +
@@ -830,10 +829,10 @@ Finally, the default style of grey bars is ugly, so you can change that by setti
 #| fig-cap: "Histogram with custom styles."
 #| fig-alt: "The same plot as above, but the bars are white with black borders, instead of grey with grey borders."
 ggplot(pip, aes(x = welfare_mean)) +
-  geom_histogram(binwidth = 5, 
-                 boundary = 0, 
-                 fill = "white", 
-                 color = "black") +
+  geom_histogram(binwidth = 5,
+                 boundary = 0,
+                 fill = "white",
+                 colour = "black") +
   scale_x_continuous(name = "Mean Welfare per Capita",
                      breaks = seq(0, 100, 10))
 ```
@@ -855,13 +854,13 @@ pop_data <- readxl::read_excel("data/WPP2019_POP_F01_1_TOTAL_POPULATION_BOTH_SEX
   select(country = 3, population = `2020`) |>
   mutate(population = round(as.numeric(population) * 1000)) |>
   filter(population < 1e6)
-  
+
 # make plots
 ggplot(pop_data, aes(x = population)) +
   scale_x_continuous(breaks = seq(0, 1e6, 1e5),
                      labels = c(paste0(0:9*100, "K"), "1M")) +
-  scale_y_continuous(name = "Number of countries") + 
-  geom_histogram(binwidth = 1e5, boundary = 0, fill = "white", color = "black")
+  scale_y_continuous(name = "Number of countries") +
+  geom_histogram(binwidth = 1e5, boundary = 0, fill = "white", colour = "black")
 ```
 
 
@@ -904,9 +903,9 @@ Setting the `fill` aesthetic **in the mapping** will produce different coloured 
 #| fig-cap: "Histogram with categories represented by fill."
 #| fig-alt: "A stacked histogram with welfare_mean on the x-axis ranging from 0-90 and count on the y-axis ranging from 0-15. Each region_code is represented by a different colour. OHI is pink and has most of the welfare scores above 30, while the other countries are rainbow coloours red to purple and mostly have welfare scores 0-30."
 ggplot(pip, aes(x = welfare_mean, fill = region_code)) +
-  geom_histogram(boundary = 0, 
+  geom_histogram(boundary = 0,
                  binwidth = 5,
-                 color = "black")
+                 colour = "black")
 ```
 
 
@@ -918,9 +917,9 @@ When you set an aspect to represent the data, you do this inside the `aes()` fun
 ```{r}
 #| error: true
 ggplot(pip, aes(x = welfare_mean)) +
-  geom_histogram(boundary = 0, 
-                 binwidth = 5, 
-                 color = "black",
+  geom_histogram(boundary = 0,
+                 binwidth = 5,
+                 colour = "black",
                  fill = region_code)
 ```
 
@@ -937,10 +936,10 @@ The function `geom_area()` gives a similar effect when `stat = "bin"`.
 #| fig-alt: "A stacked area plot like the previous stacked histogram, but the value for each bin is connected by lines and the area underneath coloured in."
 # area plot
 ggplot(pip, mapping = aes(x = welfare_mean, fill = region_code)) +
-  geom_area(stat = "bin", 
-            boundary = 0, 
-            binwidth = 5, 
-            color = "black")
+  geom_area(stat = "bin",
+            boundary = 0,
+            binwidth = 5,
+            colour = "black")
 ```
 
 :::
@@ -955,11 +954,11 @@ By default, the categories are positioned stacked on top of each other. If you w
 #| fig-alt: "A histogram with welfare_mean on the x-axis ranging from 0-90 and count on the y-axis ranging from 0-7. Instead of stacking bars, each bar is very thin and placed next to the others (it is hard to read). Each region_code is represented by a different colour. OHI is pink and has most of the welfare scores above 30, while the other countries are rainbow coloours red to purple and mostly have welfare scores 0-30."
 
 # dodged histogram
-ggplot(pip, aes(x = welfare_mean, 
+ggplot(pip, aes(x = welfare_mean,
                fill = region_code,
-               colour = region_code))+
-  geom_histogram(boundary = 0, 
-                 binwidth = 5, 
+               colour = region_code)) +
+  geom_histogram(boundary = 0,
+                 binwidth = 5,
                  position = "dodge") +
   scale_x_continuous(name = "Mean Welfare per Capita",
                      breaks = seq(0, 100, 10))
@@ -978,7 +977,7 @@ Alternatively, you can use `geom_freqpoly()` to plot a line connecting the top o
 # frequency plot
 ggplot(pip, aes(x = welfare_mean,
                 colour = region_code)) +
-  geom_freqpoly(binwidth = 5, 
+  geom_freqpoly(binwidth = 5,
                 boundary = 0,
                 linewidth = 1) +
   scale_x_continuous(name = "Mean Welfare per Capita",
@@ -1000,17 +999,17 @@ Another way to compare groups of continuous variables is the violin plot. This i
 #| fig-cap: "The default violin plot gives each shape the same area. Set scale='count' to make the size proportional to the number of observations, or scale='width' to give all violins the same maximum width."
 #| fig-alt: "Three versions of violin plots. The top panel shows scale = 'area' (default). The middle panel shows scale = 'count'. The bottom panel shows scale = 'width'."
 
-violin_area <- 
+violin_area <-
   ggplot(pip, aes(x = region_code, y = welfare_mean)) +
   geom_violin(scale = "area") +
   ggtitle('scale = "area" (default)')
 
-violin_count <- 
+violin_count <-
   ggplot(pip, aes(x = region_code, y = welfare_mean)) +
   geom_violin(scale = "count") +
   ggtitle('scale = "count"')
 
-violin_width <- 
+violin_width <-
   ggplot(pip, aes(x = region_code, y = welfare_mean)) +
   geom_violin(scale = "width") +
   ggtitle('scale = "width"')
@@ -1035,7 +1034,7 @@ boxplot_default <- ggplot(pip, aes(x = region_code, y = welfare_mean)) +
   ggtitle("Default vertical boxplot")
 
 custom <- ggplot(pip, aes(x = welfare_mean, y = region_code)) +
- geom_boxplot(fill = "grey80", 
+ geom_boxplot(fill = "grey80",
               outlier.colour = "red",
               outlier.shape = 8,
               coef = 1,   # length of whiskers relative to box
@@ -1057,7 +1056,7 @@ Violin plots are frequently layered with other geoms that represent the mean or 
 #| fig-alt: "A plot labelled 'ViolinBox' with 'Mean welfare per Capita' on the y-axis (0-90) and 'Region' (7 categories) on the x-axis. Each region is represented by a rainbow coloured violin with a boxplot inside it."
 # add fill and colour to the mapping
 
-ggplot(pip,  aes(x = region_code, 
+ggplot(pip, aes(x = region_code,
                  y = welfare_mean,
                  fill = region_code,
                  colour = region_code)) +
@@ -1065,21 +1064,21 @@ ggplot(pip,  aes(x = region_code,
   scale_y_continuous(name = "Mean Welfare per Capita",
                      breaks = seq(0, 100, 10)) +
   coord_cartesian(ylim = c(0, 100)) +
-  guides(fill = "none", colour = "none") + 
+  guides(fill = "none", colour = "none") +
   # add a violin plot
   geom_violin(alpha = 0.4,
-              scale = "width") + 
+              scale = "width") +
   # add a boxplot
-  geom_boxplot(width = 0.25, 
-               fill = "white", 
-               alpha = 0.75, 
+  geom_boxplot(width = 0.25,
+               fill = "white",
+               alpha = 0.75,
                median.linewidth = 0, # removes the median line
-               outlier.alpha = 0) + 
+               outlier.alpha = 0) +
   # add a point that represents the mean
-  stat_summary(fun = mean, 
-               geom = "point", 
+  stat_summary(fun = mean,
+               geom = "point",
                size = 2,
-               shape = 18) + 
+               shape = 18) +
   ggtitle("ViolinBox")
 ```
 
@@ -1096,19 +1095,15 @@ Test your understanding
 #| fig-height: 2.5
 #| fig-width: 8
 #| fig-alt: "Two plots. Both have gini (.3 to .6) on the y-axis and the 7 region_codes on the x-axis, with each region plotted in a different colour. Plot A shows curved shapes that represent the density of data at that point on the y-axis. Plot B has rectangular shapes that enclose the 25th to 75th percentile of data, adding lines at the median and whiskers representing the range."
-box <- c(x = "geom_box()",
-         answer = "geom_boxplot()",
-         x = "geom_violin()",
-         x = "geom_violinplot()")
+box_opts <- c(x = "geom_box()",
+              answer = "geom_boxplot()",
+              x = "geom_violin()",
+              x = "geom_violinplot()")
 
-violin <- c(x = "geom_box()",
-         x = "geom_boxplot()",
-         answer = "geom_violin()",
-         x = "geom_violinplot()")
-
-median_opts <- c(x = "mean",
-                 answer = "median",
-                 x = "mode")
+violin_opts <- c(x = "geom_box()",
+                 x = "geom_boxplot()",
+                 answer = "geom_violin()",
+                 x = "geom_violinplot()")
 
 aes_opts <- sample(c(
   answer = "aes(x = region_code, y = gini, fill = region_code)",
@@ -1119,15 +1114,15 @@ aes_opts <- sample(c(
 
 g <- ggplot(pip, aes(x = region_code, y = gini, fill = region_code)) +
   guides(fill = "none")
-  
-v <- g + geom_violin(quantiles = 0.5, quantile.linetype = 1, scale="width")
+
+v <- g + geom_violin(quantiles = 0.5, quantile.linetype = 1, scale = "width")
 b <- g + geom_boxplot()
 
 v + b + plot_annotation(tag_levels = "A")
 ```
 
-* How would you create plot A? `r mcq(violin)`
-* How would you create plot B? `r mcq(box)`
+* How would you create plot A? `r mcq(violin_opts)`
+* How would you create plot B? `r mcq(box_opts)`
 * What does the mapping look like for both plots? `r longmcq(aes_opts)`
 :::
 
@@ -1144,7 +1139,7 @@ The function to create a scatterplot is called `geom_point()`.
 #| label: fig-demo-point
 #| fig-cap: "Scatterplot with geom_point()."
 #| fig-alt: "A scatterplot with gini (0.2-0.7) on the x-axis and welfare_mean (0-90) on the y-axis. The dots are solid black."
-ggplot(pip,  aes(x = gini, y = welfare_mean)) +
+ggplot(pip, aes(x = gini, y = welfare_mean)) +
   geom_point()
 ```
 
@@ -1163,25 +1158,25 @@ A linear model draws the simplest possible line, which is straight from one side
 #| fig-width: 8
 #| fig-height: 8
 
-loess_plot <- 
-  ggplot(pip,  aes(x = gini, y = welfare_mean)) +
+loess_plot <-
+  ggplot(pip, aes(x = gini, y = welfare_mean)) +
   geom_point(alpha = 0.2) +
-  geom_smooth(method = loess, formula = y~x) +
+  geom_smooth(method = "loess", formula = y ~ x) +
   ggtitle("Default: method = loess, formula = y~x")
 
-lm_plot <- 
-  ggplot(pip,  aes(x = gini, y = welfare_mean)) +
+lm_plot <-
+  ggplot(pip, aes(x = gini, y = welfare_mean)) +
   geom_point(alpha = 0.2) +
-  geom_smooth(method = lm, formula = y~x) +
+  geom_smooth(method = "lm", formula = y ~ x) +
   ggtitle("Linear: method = lm, formula = y~x")
 
-lm2_plot <- 
-  ggplot(pip,  aes(x = gini, y = welfare_mean)) +
+lm2_plot <-
+  ggplot(pip, aes(x = gini, y = welfare_mean)) +
   geom_point(alpha = 0.2) +
-  geom_smooth(method = lm, formula = y~x + I(x^2)) +
+  geom_smooth(method = "lm", formula = y ~ x + I(x^2)) +
   ggtitle("Quadratic: method = lm, formula = y~x + I(x^2)")
 
-loess_plot / lm_plot / lm2_plot 
+loess_plot / lm_plot / lm2_plot
 ```
 
 ::: {.callout-warning}
@@ -1273,7 +1268,7 @@ In this section, we'll explore a few options for dealing with this.
 #| label: fig-over-plot
 #| fig-cap: "Overlapping data makes plots hard to understand."
 #| fig-alt: "A point plot with score (0-100) on the xi-axis and rating (1-5) on the y-axis. Since there are only 5 scores, all of the points are bunched up on the same 5 lines and span nearly the whole x-axis range. This is difficult to read."
-ggplot(simdat, aes(x = score, y = rating)) + 
+ggplot(simdat, aes(x = score, y = rating)) +
   geom_point()
 ```
 
@@ -1289,7 +1284,7 @@ Change the values in this code (range between 0 and 1) to understand what jitter
 ```{r}
 #| eval: false
 
-ggplot(simdat, aes(x = score, y = rating)) + 
+ggplot(simdat, aes(x = score, y = rating)) +
   geom_jitter(height = 0.2, width = 0, alpha = 0.1)
 ```
 
@@ -1306,12 +1301,12 @@ Alternatively, you can use `facet_wrap()` to create a separate plot for each rat
 #| fig-cap: "A histogram with facets."
 #| fig-alt: "Five plots, one for each rating level, showing a histogram of the score distribution. The x-axis shows score ranging from 0 to 100 and the y-axis shows count ranging from 0 to 300. All plots show a normal distribution centered around 45, 50, 55, 50, and 45 for the ratings 1-5."
 ggplot(simdat, aes(x = score)) +
-  geom_histogram(binwidth = 5, 
-                 boundary = 0, 
-                 fill = "dodgerblue", 
-                 color = "black") +
-  facet_wrap(~rating, 
-             ncol = 1, # try changing this to 2 
+  geom_histogram(binwidth = 5,
+                 boundary = 0,
+                 fill = "dodgerblue",
+                 colour = "black") +
+  facet_wrap(~rating,
+             ncol = 1, # try changing this to 2
              labeller = label_both) +
   scale_x_continuous(name = "Score",
                      breaks = seq(0, 100, 10))
