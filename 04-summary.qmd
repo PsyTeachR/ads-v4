@@ -7,10 +7,6 @@
 # packages needed for this chapter
 library(tidyverse)     # loads readr for importing data
                        #   and tibble for creating tables
-library(readxl)        # importing excel files
-library(jsonlite)      # importing JSON files
-library(rio)           # importing and exporting many types of files
-library(skimr)         # summarising datasets
 library(janitor)       # clean up data
 ```
 
@@ -36,7 +32,7 @@ library(janitor)       # clean up data
     * utils:: `head()`
 * tidyverse (you can use all these with `library(tidyverse)`)
     * readr:: `cols()`, `col_factor()`, `col_skip()`, `read_csv()`, `spec()`
-    * dplyr:: `arrange()`, `count()`, `desc()`, `filter()`, `glimpse()`, `group_by()`, `median()`, `mutate()`, `n()`, `summarise()`, `ungroup()`
+    * dplyr:: `arrange()`, `count()`, `desc()`, `filter()`, `glimpse()`, `group_by()`, `mutate()`, `n()`, `summarise()`, `ungroup()`
 * other (you need to load each package to use these)
     * janitor:: `clean_names()`
 
@@ -59,10 +55,6 @@ library(janitor)       # clean up data
 # packages needed for this chapter
 library(tidyverse)     # loads readr for importing data
                        #   and tibble for creating tables
-library(readxl)        # importing excel files
-library(jsonlite)      # importing JSON files
-library(rio)           # importing and exporting many types of files
-library(skimr)         # summarising datasets
 library(janitor)       # clean up data
 ```
 ````
@@ -362,7 +354,7 @@ count(births, induced, sort = TRUE)
 `r mcq1`
 :::
 
-However, the numbers above are not the number of births, but rather the number of rows in the data set. The column `live_births` contains the number per each category, so we will need to add those numbers together to see the total number of births. 
+However, the numbers above are not the number of births, but rather the number of rows in the data set. The column `livebirths` contains the number per each category, so we will need to add those numbers together to see the total number of births. 
 
 
 ## Summarise {#sec-summary-summarise}
@@ -381,7 +373,7 @@ mean(values, na.rm = TRUE) # removes NAs first
 
 This function can be used to answer questions like: How many total live births were there? What are the `r glossary("mean")` and `r glossary("median")` number of births per year? Let's start with a very simple example to calculate the total number of births:
 
-* The first argument that `summarise()` takes is the data table you wish to summarise, in this case the object `delivery`.
+* The first argument that `summarise()` takes is the data table you wish to summarise, in this case the object `births`.
 * `summarise()` will create a new table. The column names of this new table will be the left hand-side arguments (e.g., `total_births`)
 * The values of these columns are the result of the summary operation on the right hand-side.
 
@@ -443,9 +435,9 @@ births |>
 
 You can add multiple variables to `group_by()` to further break down your data. For example, the below gives us the number of births broken down by delivery type and year.
 
-* Reverse the order of `delivery` and financial_year` in `group_by()` to see how it changes the output.
+* Reverse the order of `delivery` and `financial_year` in `group_by()` to see how it changes the output.
 
-```{r eval = FALSE}
+```{r}
 births |>
   group_by(delivery, financial_year) |>
   summarise(n = sum(livebirths)) |>
@@ -494,6 +486,7 @@ However, it's more likely that you would want to calculate percent by groups. Fo
 count(births, age_group, induced)|> #age then induced
   group_by(age_group) |>
   mutate(percent = n/sum(n)*100)|>
+  ungroup() |>
   adorn_totals(c("row")) 
 ```
 
@@ -502,14 +495,14 @@ count(births, age_group, induced)|> #age then induced
 count(births, induced, age_group)|> #induced then age
   group_by(induced) |>
   mutate(percent = n/sum(n)*100)|>
+  ungroup() |>
   adorn_totals(c("row"))
 ```
 
 
-If you have updated `r pkg("dyplr")` then you can also use the `.by` argument in `mutate()`:
+If you have updated `r pkg("dplyr")` then you can also use the `.by` argument in `mutate()`:
 
 ```{r}
-#| eval: false
 # group by age, percentages within each age group will sum to 100
 count(births, age_group, induced)|> #age then induced
   mutate(percent = n/sum(n)*100,
@@ -564,7 +557,7 @@ Now you can use your skills from @sec-viz to plot the data! The code below has a
 ```{r}
 #| label: fig-birth-year-type-age
 #| fig-cap: "Percent of live births per year by age group and delivery type."
-#| fig-alt: "Six plots with year on the x-axis (2000 to 2020) and Percent of live births per year on the y-axis (0 to max for that plot). Three age groups are plotted, Under 25 = red, 25-34 = green, 35 and over = blue. Each plot shows one delivery type: Spontaneous, Caesarean - Emergency, Caesarean - Emergency Forceps, Vacuum, Caesarean - Elective, and Breech. For spontaneous, values start over 60% in 2000 and decline about 20% to 2020, with younger age group having the highest values. Caesarean - Emergency increases from 10-15% (depending on age group) in 2000 to 20% in all age groups in 2020. Caesarean - Emergency Forceps starts around 7.5%, increases to 10% in 2010, and decreases back towrds 7.5%. Vacuum starts at 4% in 2020, increases to 6% around 2005, and decreases to 2-4% depending on age. Caesarean - Elective starts at 5-10% (more common in the older group) in 2020 and increases steadily to 10% for the younger group, 20% for the middle group, and nearly 30% for the older group. Breech births decline from about 0.4% to 0.2% from 2000 to 2020."
+#| fig-alt: "Six plots with year on the x-axis (2000 to 2020) and Percent of live births per year on the y-axis (0 to max for that plot). Three age groups are plotted, Under 25 = red, 25-34 = green, 35 and over = blue. Each plot shows one delivery type: Spontaneous, Caesarean - Emergency, Forceps, Vacuum, Caesarean - Elective, and Breech. For spontaneous, values start over 60% in 2000 and decline about 20% to 2020, with younger age group having the highest values. Caesarean - Emergency increases from 10-15% (depending on age group) in 2000 to 20% in all age groups in 2020. Forceps starts around 7.5%, increases to 10% in 2010, and decreases back towards 7.5%. Vacuum starts at 4% in 2000, increases to 6% around 2005, and decreases to 2-4% depending on age. Caesarean - Elective starts at 5-10% (more common in the older group) in 2000 and increases steadily to 10% for the younger group, 20% for the middle group, and nearly 30% for the older group. Breech births decline from about 0.4% to 0.2% from 2000 to 2020."
 births_per_year_type_age  |>
   ggplot(aes(x = year, y = pcnt, color = age_group)) +
   geom_line() +
