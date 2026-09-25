@@ -50,12 +50,12 @@ A few hints to help you on your way:
 ```{r}
 #| eval: false
 
-uv202 <- read_csv("data/UV202 - National Identity.csv", 
+uv202 <- read_csv("data/UV202 - National Identity.csv",
                   skip = 4, # skip the title rows
                   n_max = 46363, # stop before the footnote rows
                   na = c("", "NA", "-")) |> # suppressed cells are "-"
   rename(output_area = ...1) |>
-  pivot_longer(2:10, names_to = "identity", values_to = "count") 
+  pivot_longer(2:10, names_to = "identity", values_to = "count")
 ```
 
 -   The Output Area is formatted as a "block quote".

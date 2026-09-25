@@ -27,14 +27,14 @@ library(janitor)       # clean up data
 ## Functions used {#sec-func-summary -}
 
 * built-in (you can always use these without loading any packages)
-    * base:: `c()`, `dput()`, `library()`, `max()`, `mean()`, `min()`, `sum()`
-    * stats:: `quantile()`
+    * base:: `as.integer()`, `c()`, `colnames()`, `dput()`, `library()`, `mean()`, `round()`, `sum()`
     * utils:: `head()`
 * tidyverse (you can use all these with `library(tidyverse)`)
     * readr:: `cols()`, `col_factor()`, `col_skip()`, `read_csv()`, `spec()`
-    * dplyr:: `arrange()`, `count()`, `desc()`, `filter()`, `glimpse()`, `group_by()`, `mutate()`, `n()`, `summarise()`, `ungroup()`
+    * dplyr:: `arrange()`, `count()`, `desc()`, `filter()`, `glimpse()`, `group_by()`, `mutate()`, `summarise()`, `ungroup()`
+    * stringr:: `str_extract()`
 * other (you need to load each package to use these)
-    * janitor:: `clean_names()`
+    * janitor:: `adorn_totals()`, `clean_names()`
 
 ## Setup {#sec-setup-summary -}
 
@@ -173,13 +173,13 @@ dput(delivery_table$Delivery) # print the text from the variable Delivery in tha
 # edit the output of spec(births)
 birth_cols <- cols(
   SIMDQuintileQF = col_skip(),
-  AgeGroup = col_factor(levels = c("Under 25", "25-34", "35 and over","Unknown")),
-  Delivery = col_factor(levels = c("Spontaneous", 
-                                   "Caesarean - Emergency", 
-                                   "Forceps", 
-                                   "Vacuum", 
-                                   "Caesarean - Elective", 
-                                   "Breech", 
+  AgeGroup = col_factor(levels = c("Under 25", "25-34", "35 and over", "Unknown")),
+  Delivery = col_factor(levels = c("Spontaneous",
+                                   "Caesarean - Emergency",
+                                   "Forceps",
+                                   "Vacuum",
+                                   "Caesarean - Elective",
+                                   "Breech",
                                    "Not Known")),
   Induced = col_factor(levels = c("Not Induced", "Induced", "Unknown"))
 )
@@ -234,14 +234,14 @@ We need to take a couple of brief detours to introduce some additional coding co
 The dollar sign allows you to select items from some objects, like lists or data frames.  The left-hand side is the object/table, and the right-hand side is the variable/column. Here, we will select columns from a table. When you call a column like this, R will return all the observations in that column.
 
 ```{r}
-years <- births$financial_year
+financial_years <- births$financial_year
 ```
 
 If your item has multiple observations, you can specify which ones to return using square brackets `[]` and the row number or a `r glossary("vector")` of row numbers.
 
 ```{r}
 births$financial_year[1] # select the first observation
-births$livebirths[c(20,30,40)] # select multiple with c()
+births$livebirths[c(20, 30, 40)] # select multiple with c()
 ```
 
 ## Pipes {#sec-pipes-first}
@@ -257,12 +257,12 @@ Let's say you want to filter the dataset down to just the emergency C-sections, 
 
 ```{r}
 # filter the table to just emergency c-sections
-c_sections <- filter(births, 
+c_sections <- filter(births,
                      delivery == "Caesarean - Emergency")
 
 # calculate the total number of births per year
-c_per_year <- summarise(c_sections, 
-                        n = sum(livebirths), 
+c_per_year <- summarise(c_sections,
+                        n = sum(livebirths),
                         .by = financial_year)
 
 # sort by n, descending
@@ -278,14 +278,14 @@ Pipes allow you to send the output from one function straight into another funct
 It can be useful to translate the pipe as "**and then**". It's easier to show than tell, so let's look at an example.
 
 ```{r}
-        
+
 c_per_year <- births |> # start with the dataset births and then
-  
+
   filter(delivery == "Caesarean - Emergency") |> # filter for delivery types and then
-  
-  summarise(n = sum(livebirths), 
+
+  summarise(n = sum(livebirths),
             .by = financial_year) |> # summarise the data and then
-  
+
   arrange(desc(n)) # arrange the data by n
 
 head(c_per_year)
@@ -337,9 +337,9 @@ count(births, age_group, induced, sort = TRUE)
 
 ```{r}
 #| echo: false
-mcq1 <- c(answer = "`count(births, induced, sort = TRUE)`", 
-          x = "`count(induced, births, sort = TRUE)`", 
-          x = "`count(births, induced)`", 
+mcq1 <- c(answer = "`count(births, induced, sort = TRUE)`",
+          x = "`count(induced, births, sort = TRUE)`",
+          x = "`count(births, induced)`",
           x = "`count(induced, births)`") |>
   sample() |>
   longmcq()
@@ -472,35 +472,35 @@ When we just had one variable to count, adding percent was nice and easy:
 
 ```{r}
 count(births, delivery) |>
-  mutate(percent = n/sum(n)*100)
+  mutate(percent = n / sum(n) * 100)
 ```
 
 With multiple variables, problems can arise if we use the exact same approach because by default, it will calculate the percent that each row contributes to the dataset as a whole (that is, all of the numbers in the percent column will add up to 100%). This might be what you want and this also provides a good time to introduce another helpful`janitor` function `adorn_totals()` which adds `row` or `col` totals to a table:
 
 ```{r}
-count(births, age_group, induced, sort = TRUE)|>
-  mutate(percent = n/sum(n)*100)|>
-  adorn_totals(c("row")) 
+count(births, age_group, induced, sort = TRUE) |>
+  mutate(percent = n / sum(n) * 100) |>
+  adorn_totals("row")
 ```
 
 However, it's more likely that you would want to calculate percent by groups. For example, what percent of people in the Induced category were in which age group? Or what percent of 25-34 year olds were induced? To calculate these numbers, we add in a call to `group_by()`. The column of percent totals now looks a bit mad at 400% and 300% but it's a useful sense check for how many groups the percentages are being calculated by:
 
 ```{r}
 # group by age, percentages within each age group will sum to 100
-count(births, age_group, induced)|> #age then induced
+count(births, age_group, induced) |> #age then induced
   group_by(age_group) |>
-  mutate(percent = n/sum(n)*100)|>
+  mutate(percent = n / sum(n) * 100) |>
   ungroup() |>
-  adorn_totals(c("row")) 
+  adorn_totals("row")
 ```
 
 ```{r}
 # group by induced, percentages within each induction group will sum to 100
-count(births, induced, age_group)|> #induced then age
+count(births, induced, age_group) |> #induced then age
   group_by(induced) |>
-  mutate(percent = n/sum(n)*100)|>
+  mutate(percent = n / sum(n) * 100) |>
   ungroup() |>
-  adorn_totals(c("row"))
+  adorn_totals("row")
 ```
 
 
@@ -508,16 +508,16 @@ If you have updated `r pkg("dplyr")` then you can also use the `.by` argument in
 
 ```{r}
 # group by age, percentages within each age group will sum to 100
-count(births, age_group, induced)|> #age then induced
-  mutate(percent = n/sum(n)*100,
-         .by = age_group)|>
-  adorn_totals(c("row")) 
+count(births, age_group, induced) |> #age then induced
+  mutate(percent = n / sum(n) * 100,
+         .by = age_group) |>
+  adorn_totals("row")
 
 # group by induced, percentages within each induction group will sum to 100
-count(births, induced, age_group)|> #induced then age
-  mutate(percent = n/sum(n)*100,
-         .by = induced)|>
-  adorn_totals(c("row")) 
+count(births, induced, age_group) |> #induced then age
+  mutate(percent = n / sum(n) * 100,
+         .by = induced) |>
+  adorn_totals("row")
 ```
 
 
@@ -542,9 +542,9 @@ births_per_year_type_age <- births |>
          delivery != "Not Known") |> # remove not known
   summarise(n = sum(livebirths),
             .by = c(year, delivery, age_group)) |>
-  mutate(pcnt = n / sum(n) * 100, 
+  mutate(pcnt = n / sum(n) * 100,
          .by = c(year, age_group))
-  
+
 
 # show just the first 6 rows
 head(births_per_year_type_age)
@@ -556,20 +556,20 @@ head(births_per_year_type_age)
 1. Re-write the code above using `group_by()` instead of the `.by` argument
 :::
 
-Now you can use your skills from @sec-viz to plot the data! The code below has a few elements you haven't seen before. For example, it adds a transparent horizontal line at 0, which is a trick to force all the y-axes to start at 0, but allows different scales per facet. It also angles the text in the x-axis. 
+Now you can use your skills from @sec-viz to plot the data! The code below has a few elements you haven't seen before. For example, it uses `expand_limits(y = 0)` to force all the y-axes to start at 0, but still allows different scales per facet. It also angles the text in the x-axis. 
 
 ```{r}
 #| label: fig-birth-year-type-age
 #| fig-cap: "Percent of live births per year by age group and delivery type."
 #| fig-alt: "Six plots with year on the x-axis (2000 to 2020) and Percent of live births per year on the y-axis (0 to max for that plot). Three age groups are plotted, Under 25 = red, 25-34 = green, 35 and over = blue. Each plot shows one delivery type: Spontaneous, Caesarean - Emergency, Forceps, Vacuum, Caesarean - Elective, and Breech. For spontaneous, values start over 60% in 2000 and decline about 20% to 2020, with younger age group having the highest values. Caesarean - Emergency increases from 10-15% (depending on age group) in 2000 to 20% in all age groups in 2020. Forceps starts around 7.5%, increases to 10% in 2010, and decreases back towards 7.5%. Vacuum starts at 4% in 2000, increases to 6% around 2005, and decreases to 2-4% depending on age. Caesarean - Elective starts at 5-10% (more common in the older group) in 2000 and increases steadily to 10% for the younger group, 20% for the middle group, and nearly 30% for the older group. Breech births decline from about 0.4% to 0.2% from 2000 to 2020."
-births_per_year_type_age  |>
-  ggplot(aes(x = year, y = pcnt, color = age_group)) +
+births_per_year_type_age |>
+  ggplot(aes(x = year, y = pcnt, colour = age_group)) +
   geom_line() +
   facet_wrap(~delivery, scales = "free_y") +
-  geom_hline(yintercept = 0, color = "transparent") + 
-  labs(x = NULL, 
+  expand_limits(y = 0) +
+  labs(x = NULL,
        y = "Percent of Live Births per Year",
-       color = "Age Group") +
+       colour = "Age Group") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 

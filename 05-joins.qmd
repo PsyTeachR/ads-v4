@@ -16,9 +16,10 @@ library(tidyverse)
 
 * built-in (you can always use these without loading any packages)
     * base:: `library()`, `dir.create()`, `list.files()`, `as.numeric()`, `as.factor()`, `as.character()`, `as.data.frame()`
+    * utils:: `str()`
 * tidyverse (you can use all these with `library(tidyverse)`)
     * readr:: `write_csv()`, `read_csv()`
-    * dplyr:: `left_join()`, `right_join()`, `inner_join()`, `full_join()`, `semi_join()`, `anti_join()`, `bind_rows()`, `bind_cols()`, `intersect()`, `union()`, `setdiff()`, `mutate()`
+    * dplyr:: `left_join()`, `right_join()`, `inner_join()`, `full_join()`, `semi_join()`, `anti_join()`, `bind_rows()`, `bind_cols()`, `intersect()`, `union()`, `setdiff()`, `mutate()`, `select()`
     * tibble:: `tibble()`, `as_tibble()`
     * purrr:: `map()`, `list_rbind()`
     * stringr:: `str_replace_all()`
@@ -120,7 +121,7 @@ For each of the joins below, run the code and inspect the object it creates and 
 A `left_join` keeps all the data from the first (left) table and adds anything that matches from the second (right) table. If the right table has more than one match for a row in the left table, there will be more than one row in the joined table (see ids 4 and 5).
 
 ```{r}
-#| label: left_join
+#| label: left-join
 left_data <- left_join(patients, visits, by = "id")
 left_data
 ```
@@ -139,7 +140,7 @@ left_join(patients, visits, by = "id", relationship = "one-to-many")
 The order you specify the tables matters, in the below code we have reversed the order and so the result is all rows from the `visits` table joined to any matching rows from the `patients` table.
 
 ```{r}
-#| label: left_join-2
+#| label: left-join-2
 left2_data <- left_join(visits, patients, by = "id")
 left2_data
 ```
@@ -153,7 +154,7 @@ left2_data
 A `right_join` keeps all the data from the second (right) table and joins anything that matches from the first (left) table.
 
 ```{r}
-#| label: right_join
+#| label: right-join
 right_data <- right_join(patients, visits, by = "id")
 right_data
 ```
@@ -171,7 +172,7 @@ This table has the same information as `left_join(visits, patients, by = "id")`,
 An `inner_join` returns all the rows that have a match in both tables. Changing the order of the tables will change the order of the columns, but not which rows are kept.
 
 ```{r}
-#| label: inner_join
+#| label: inner-join
 inner_data <- inner_join(patients, visits, by = "id")
 inner_data
 ```
@@ -185,7 +186,7 @@ inner_data
 A `full_join` lets you join up rows in two tables while keeping all of the information from both tables. If a row doesn't have a match in the other table, the other table's column values are set to `NA`.
 
 ```{r}
-#| label: full_join
+#| label: full-join
 full_data <- full_join(patients, visits, by = "id")
 full_data
 ```
@@ -234,7 +235,7 @@ full_data
 A `semi_join` returns all rows from the left table where there are matching values in the right table, keeping just columns from the left table.
 
 ```{r}
-#| label: semi_join
+#| label: semi-join
 semi_data <- semi_join(patients, visits, by = "id")
 semi_data
 ```
@@ -250,7 +251,7 @@ Unlike an inner join, a semi join will never duplicate the rows in the left tabl
 Order matters in a semi join.
 
 ```{r}
-#| label: semi_join-2
+#| label: semi-join-2
 semi2_data <- semi_join(visits, patients, by = "id")
 semi2_data
 ```
@@ -264,7 +265,7 @@ semi2_data
 An `anti_join` return all rows from the left table where there are *not* matching values in the right table, keeping just columns from the left table.
 
 ```{r}
-#| label: anti_join
+#| label: anti-join
 anti_data <- anti_join(patients, visits, by = "id")
 anti_data
 ```
@@ -276,7 +277,7 @@ anti_data
 Order matters in an anti join.
 
 ```{r}
-#| label: anti_join-2
+#| label: anti-join-2
 anti2_data <- anti_join(visits, patients, by = "id")
 anti2_data
 ```
@@ -316,7 +317,7 @@ satisfaction <- tibble(
 join_1 <- left_join(patients, visits, by = "id")
 
 # perform the second join on the new object
-join_2 <- left_join(join_1, satisfaction, 
+join_2 <- left_join(join_1, satisfaction,
                     by = "id")
 ```
 
@@ -347,7 +348,7 @@ You can combine the rows of two tables with `bind_rows`.
 Here we'll add patient data for patients 6-9 and bind that to the original patient table.
 
 ```{r}
-#| label: bind_rows
+#| label: bind-rows
 new_patients <- tibble(
   id = 6:9,
   city = c("Falkirk", "Ardbeg", "Doogal", "Kirkwall"),
@@ -368,7 +369,7 @@ new_patients <- tibble(
   id = 5:9,
   postcode = c("PA75 6NR", "FK1 4RS", "PA42 7EA", "G81 4SJ", "KW15 1SE"),
   city = c("Tobermory", "Falkirk", "Ardbeg", "Doogal", "Kirkwall"),
-  new = c(1,2,3,4,5)
+  new = 1:5
 )
 
 bindr2_data <- bind_rows(patients, new_patients)
@@ -380,13 +381,13 @@ bindr2_data
 You can merge two tables with the same number of rows using `bind_cols`. This is only useful if the two tables have the same number of rows *in the exact same order*.
 
 ```{r}
-#| label: bind_cols
+#| label: bind-cols
 new_info <- tibble(
   smoker = c("no", "no", "yes", "yes", "yes")
 )
 
 bindc_data <- bind_cols(patients, new_info)
-bindc_data 
+bindc_data
 ```
 
 ::: {.callout-note}
@@ -410,8 +411,8 @@ Next, retrieve a list of all file names in the data folder that contain the stri
 
 ```{r}
 files <- list.files(
-  path = "data", 
-  pattern = "patients", 
+  path = "data",
+  pattern = "patients",
   full.names = TRUE
 )
 
@@ -428,8 +429,8 @@ The <pkg>purrr</pkg> package contains functions to help with iteration. `purrr::
 
 ```{r}
 #| message: false
-all_files <- purrr::map(.x = files, .f = read_csv) |>
-  purrr::list_rbind()
+all_files <- map(.x = files, .f = read_csv) |>
+  list_rbind()
 ```
 
 ::: {.callout-note}
@@ -666,7 +667,7 @@ Often when we're working with student grades they are provided to us in only one
 #| include: false
 
 schedule <- read_csv("data/scheduleA.csv")
-grades1 <- read_csv("data/grade_data1.csv") 
+grades1 <- read_csv("data/grade_data1.csv")
 grades2 <- read_csv("data/grade_data2.csv")
 ```
 
@@ -684,7 +685,7 @@ grades1 <- grades1 |>
     id, # the variable you want to search
     pattern = "[a-z]", # find all letters a-z
     replacement = "" # replace with nothing
-  ))  
+  ))
 ```
 
 
@@ -748,8 +749,8 @@ It's worth noting that in reality you wouldn't actually go back to the raw data 
 
 ```{r}
 #| include: false
-completes <- inner_join(exam_grades, essay_grades, 
-                        by = "id", 
+completes <- inner_join(exam_grades, essay_grades,
+                        by = "id",
                         suffix = c("_exam", "_essay")) |>
   select(id, Grade_exam, Grade_essay)
 ```
