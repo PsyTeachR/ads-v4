@@ -237,7 +237,7 @@ This book and course are only intended to get you started with the skills you wi
 
 Lisa participated in the 2022 30 Day Chart Challenge and ended up collecting all 30 plots in a [tutorial book](https://debruine.github.io/30DCC-2022/) with step-by-step explanations of how they created them. 
 
-![An example map plot with annotations](https://debruine.github.io/30DCC-2022/08-mountains_files/figure-html/mountains-pretty-1.png){#fig-munros fig-alt="A map of all Munros (mountains 3000ft or higher) in Scotland.  The font is in the visual style of Rennie Mackintosh, a famous Glasgow artist."}
+![An example map plot with annotations](images/present/munros.png){#fig-munros fig-alt="A map of all Munros (mountains 3000ft or higher) in Scotland.  The font is in the visual style of Rennie Mackintosh, a famous Glasgow artist."}
 
 ### Websites and presentations with Quarto
 
