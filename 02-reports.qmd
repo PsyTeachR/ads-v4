@@ -64,7 +64,7 @@ Next, open <if>Tools > Global Options...</if>, navigate to the <if>General</if> 
 ::: {.callout-caution collapse="true"}
 ## Avoid long path names
 
-On some versions of Windows 10 and 11, it can cause problems if path names are longer than 260 characters. Set your default working directory to a path with a length well below that to avoid problems when R creates temporary files while rendering a report. If you are having issues, a helpful test is to try moving your project folder to the desktop to see if that solves the problem as this will likely have a much short path name than most other folders on your computer.
+On some versions of Windows 10 and 11, it can cause problems if path names are longer than 260 characters. Set your default working directory to a path with a length well below that to avoid problems when R creates temporary files while rendering a report. If you are having issues, a helpful test is to try moving your project folder to the desktop to see if that solves the problem as this will likely have a much shorter path name than most other folders on your computer. If the project works on the desktop, move it back to OneDrive but into a folder with a shorter path, so that your work is still backed up.
 :::
 
 You can set the working directory to another location manually with menu commands: <if>Session > Set Working Directory > Choose Directory...</if> However, there's a better way of organising your files by using Projects in RStudio.

@@ -33,7 +33,7 @@ R is a programming language that you will write code in and RStudio is a program
 ::: {.callout-tip .activity}
 
 
-Install R and RStudio on your computer. We have written [a guide](https://psyteachr.github.io/RSetGo/) for how to do this on Windows and Mac and also how to use RStudio on a UofG desktop computer.
+Install R and RStudio on your computer. We have written [a guide](https://psyteachr.github.io/RSetGo/) for how to do this on Windows and Mac and also how to use RStudio on a UofG desktop computer. If you don't have a computer you can install R on, you can use [Posit Cloud](https://psyteachr.github.io/RSetGo/posit-cloud.html) in a web browser instead.
 
 Once you have installed R and RStudio, come back to this chapter. If you already had R and/or RStudio installed, we recommend updating to the latest version before you work through this course - there is also [a guide](https://psyteachr.github.io/RSetGo/updating-r.html) for how to do this.
 :::
@@ -136,13 +136,15 @@ install.packages("tidyverse")
 
 :::
 
-If you get a message that says something like `package ‘tidyverse’ successfully unpacked and MD5 sums checked`, the installation was successful. If you get an error and the package wasn't installed, Google the error message or use AI to help identify the problem.
+If you get a message that says something like `package ‘tidyverse’ successfully unpacked and MD5 sums checked`, the installation was successful. If you get an error and the package wasn't installed, Google the error message or use AI to help identify the problem. Our [installation troubleshooting guide](https://psyteachr.github.io/RSetGo/updating-r.html#sec-package-install-troubleshooting) has fixes for the most common errors, such as "non-zero exit status" and "cannot open file".
 
 
 ::: {.callout-caution}
 ## Install packages from the console only
 
 Never install a package from inside a script. Only do this from the console pane or the packages tab of the lower right pane. This is because if you put the install code in a script, you might run it accidentally and re-install the package, which will update it. Sometimes you want to do this, and sometimes a package update might cause your code to stop working.
+
+A good habit is to update all of your packages once at the start of each semester (<if>Tools > Check for Package Updates...</if>), and never right before an assessment deadline.
 :::
 
 ::: {.callout-tip .activity}
@@ -418,6 +420,12 @@ There are several ways to create a new script:
 - Use the shortcut <mac>Cmd-Shift-N</mac> or <pc>Ctl-Shift-N</pc>
 
 Once you've created your new script, hit <mac>Cmd-S</mac> or <pc>Ctl-S</pc> to save it. Name it `ads-week1-1.R` and save it somewhere sensible (on a cloud drive)
+:::
+
+::: {.callout-note}
+## Working on OneDrive
+
+Save your work on your University OneDrive so that it is backed up and you can open it from any computer. Occasionally, OneDrive syncing can clash with RStudio: for example, you might get an error that a file "cannot be opened" or "permission denied", or a report might fail to render. This usually happens because OneDrive is uploading the file at the same moment R is trying to use it. If this happens, wait a few seconds and try again, or pause syncing while you work (click the OneDrive cloud icon > <if>Pause syncing</if>). It also helps to right-click your course folder and choose <if>Always keep on this device</if>, so that the files are stored on your computer rather than downloaded when R asks for them.
 :::
 
 Scripts are useful for when you need to save the code you're writing but you're not bothered about making a full report. By default, everything you write in a script will be treat as code If you want to add any text as notes, you must use a `r glossary("comment", "comments")`. You can add comments inside scripts with the hash symbol (`#`). R will ignore characters from the hash to the end of the line.
