@@ -376,6 +376,10 @@ sample(letters, 5, TRUE)
 
 Importantly, if you do not write out the argument names, R will use the default order of arguments. That is, for `sample` it will assume that the first value you enter is `x`, the second value is `size` and the third value is `replace`. 
 
+::: {.callout-warning}
+If you leave out argument names, check that you've put the values in the right order. The sneakiest mistakes are the ones that don't give an error. For example, if you wanted 5 numbers with a mean of 1 and a standard deviation of 2, `rnorm(5, 2, 1)` would run without complaint, but it would give you numbers with a mean of 2 and a standard deviation of 1.
+:::
+
 If you write out the argument names, then you can write the arguments in whatever order you like:
 
 ```{r}
@@ -538,6 +542,22 @@ vignette(package = "ggplot2")
 # opens a specific vignette in the Help pane
 vignette("ggplot2-specs", package = "ggplot2")
 ```
+
+### Common errors {#sec-common-errors}
+
+Everyone gets errors, no matter how experienced they are. You never stop making mistakes; you just get better at fixing them.
+
+::: {.callout-tip collapse="true"}
+## Checklist for when your code doesn't work
+
+- **Is it actually an error?** Not all red text is an error. *Messages* just give you information (like the text you might see when you load a package) and *warnings* tell you that something might be wrong, but the code still ran. If the text starts with `Error`, the code didn't run.
+- **Is the package installed and loaded?** `could not find function "beep"` usually means you haven't loaded the package with `library()` in this session (or you've made a typo in the function name). `there is no package called ‘beepr’` means the package isn't installed yet, so run `install.packages("beepr")` in the console.
+- **Check for typos and capitals.** R is case-sensitive, so `Name` is a different object to `name`, and `Sys.date()` won't work but `Sys.Date()` will. `object 'name' not found` usually means there's a typo, or you haven't yet run the code that creates that object.
+- **Is R waiting for you?** If the console shows a `+` instead of `>`, R thinks your code isn't finished, usually because a bracket or quotation mark hasn't been closed. Press the Esc key to cancel, then fix the code. Turning on rainbow parentheses (<if>Tools > Global Options > Code > Display > Use rainbow parentheses</if>) makes each matching pair of brackets the same colour, so it's easier to spot one that's missing.
+- **Find the broken line.** Run your code one line at a time to find where it stops working. You can temporarily switch off lines of code by selecting them and choosing <if>Code > Comment/Uncomment Lines</if> (<mac>Cmd-Shift-C</mac> or <pc>Ctl-Shift-C</pc>), which adds a `#` to the start of each line.
+
+We'll point out common errors as they come up, such as "Could not find function" in @sec-loading-online and "Location of the +" in @sec-viz. Add each error you solve to your reflective log, along with how you fixed it.
+:::
 
 
 ## Glossary {#sec-glossary-intro}
