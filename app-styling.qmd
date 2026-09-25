@@ -8,6 +8,7 @@ knitr::opts_chunk$set(
 )
 library(tidyverse)
 library(ggthemes)
+library(patchwork)
 ```
 
 
@@ -55,7 +56,7 @@ colors <- tibble(name = name,
        hue = hsv[1, ] |> round(2),
        sat = hsv[2, ] |> round(2),
        val = hsv[3, ] |> round(2),
-       hex = hex) %>%
+       hex = hex) |>
   arrange(hue, sat, val)
 
 glue::glue("    <li style='background-color: #{colors$hex};'><span>{colors$name}</span></li>") |>
@@ -72,8 +73,8 @@ The `alpha` argument changes transparency (0 = totally transparent, 1 = totally 
 alphas <- crossing(alpha = seq(0, 1, .1), y = 0:1)
 ggplot(alphas, aes(x = alpha, y = y, alpha = I(alpha), 
                    color = as.factor(y))) +
-  geom_hline(yintercept = 0, size = 5, color = "dodgerblue") +
-  geom_hline(yintercept = 1, size = 5, color = "black") +
+  geom_hline(yintercept = 0, linewidth = 5, color = "dodgerblue") +
+  geom_hline(yintercept = 1, linewidth = 5, color = "black") +
   geom_point(size = 20, show.legend = FALSE) +
   scale_x_continuous("alpha", breaks = alphas$alpha) +
   scale_y_continuous("", breaks = -1:2, limits = c(-1, 2)) +
@@ -103,16 +104,16 @@ ggplot(shapes, aes(x = shape, y = y, shape = I(shape))) +
 You can probably guess what the `linetype` argument does.
 
 
-```{r linetype-demo, echo = FALSE, fig.height = 4, fig.width = 10, fig.cap="The 6 linetype values at different sizes."}
-lines <- crossing(linetype = 1:6, size = c(0.25, 0.5, 1, 2)) |> 
+```{r linetype-demo, echo = FALSE, fig.height = 4, fig.width = 10, fig.cap="The 6 linetype values at different linewidths."}
+lines <- crossing(linetype = 1:6, linewidth = c(0.25, 0.5, 1, 2)) |> 
   mutate(x = linetype)
 ggplot(lines) +
   geom_vline(aes(xintercept = linetype, 
                  linetype = I(linetype),
-                 size = I(size))) +
+                 linewidth = I(linewidth))) +
   scale_x_continuous("linetype", breaks = 1:6, 
                      expand = expansion(add = 1)) +
-  facet_wrap(~size, nrow = 1, labeller = label_both) +
+  facet_wrap(~linewidth, nrow = 1, labeller = label_both) +
   theme_minimal(base_size = 20) +
   theme(axis.text.y = element_blank(),
         panel.grid.minor = element_blank())
@@ -215,9 +216,8 @@ g <- faux::rnorm_multi(
         axis.ticks.x = element_blank())
 
 # install hexbin if this fails
-viridis_c_plot <- function(g, option, geom = geom_hex) {
-  g + scale_color_viridis_c(option = option) +
-    geom_hex() +
+viridis_c_plot <- function(g, option) {
+  g + geom_hex() +
     scale_fill_viridis_c(option = option) +
     ggtitle(glue::glue("option = \"{option}\""))
 }
@@ -290,12 +290,12 @@ wrap_plots(plots, ncol = 2)
 
 ### ggthemes
 
-You can get more themes from add-on packages, like <pkg>ggthemes", "https://yutannihilation.github.io/allYourFigureAreBelongToUs/ggthemes/")`. Most of the themes also have custom `scale_` functions like `scale_colour_economist()`. Their website has extensive examples and instructions for alternate or dark versions of these themes.
+You can get more themes from add-on packages, like `r pkg("ggthemes", "https://yutannihilation.github.io/allYourFigureAreBelongToUs/ggthemes/")`. Most of the themes also have custom `scale_` functions like `scale_colour_economist()`. Their website has extensive examples and instructions for alternate or dark versions of these themes.
 
 ```{r, fig.width = 8, fig.height = 18, fig.cap="{ggthemes} themes."}
 g <- palette_demo(2) + facet_wrap(~condition)
 
-themes <- c("theme_wsj", "theme_tufte", "theme_stata", "theme_gdocs", "theme_fivethirtyeight", "theme_economist", "theme_igray", "theme_hc", "theme_few", "theme_map", "theme_excel", "theme_calc", "theme_economist_white", "theme_excel_new", "theme_pander", "theme_solarized", "theme_solarized_2") |> sort() %>% setNames(., .)
+themes <- c("theme_wsj", "theme_tufte", "theme_stata", "theme_gdocs", "theme_fivethirtyeight", "theme_economist", "theme_igray", "theme_hc", "theme_few", "theme_map", "theme_excel", "theme_calc", "theme_economist_white", "theme_excel_new", "theme_pander", "theme_solarized", "theme_solarized_2") |> sort() |> set_names()
 
 plots <- lapply(themes, function(f) {
   scale_colour <- tryCatch({
