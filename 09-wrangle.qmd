@@ -42,7 +42,7 @@ library(janitor)    # data table cleaning
 1. Open your `ADS-2026` project 
 1. Download the [Data transformation cheat sheet](https://rstudio.github.io/cheatsheets/html/data-transformation.html)
 1. Download a data file into the "data" folder: 
-    * <a href="https://psyteachr.github.io/ads-v2/data/SDG-11.2.1.xlsx" download>SDG-11.2.1.xlsx</a>
+    * <a href="https://psyteachr.github.io/ads-v4/data/SDG-11.2.1.xlsx" download>SDG-11.2.1.xlsx</a>
 1. Create a new quarto file called `09-wrangle.qmd`
 1. Update the YAML header 
 1. Replace the setup chunk with the one below
@@ -261,10 +261,11 @@ one_val_cols <- one_val[, one_val] |>  # <5>
   names()                              # <6>
 ```
 
+1. Use `across()` to apply a function to multiple columns
 2. Use `everything()` to select all columns
 3. Create an anonymous function (`\(col)`) that makes a vector of the unique values for each column and returns its length
 4. Check which values are equal to 1
-5 Choose the columns where this is TRUE
+5. Choose the columns where this is TRUE
 6. Get the names of these columns
 
 :::
@@ -366,7 +367,7 @@ a4 <- setNames(a, c("x", "x", "x", "answer")) |> mcq()
 Which IDs are kept from the table below?
 
 ```{r, echo = FALSE}
-class
+class_tbl
 ```
 
 * `filter(class_tbl, score < 80)`
@@ -520,7 +521,7 @@ transport_data <- transport_factor |>
 ```
 
 ::: {.callout-warning}
-You can overwrite a column by giving a new column the same name as the old column (see `region` or `product`) above. Make sure that you mean to do this and that you aren't trying to use the old column value after you redefine it.
+You can overwrite a column by giving a new column the same name as the old column (see `value` above). Make sure that you mean to do this and that you aren't trying to use the old column value after you redefine it.
 :::
 
 You can also use `case_when()` to specify what values to return, rather than defaulting to TRUE or FALSE:
@@ -629,10 +630,10 @@ Examples:
 How would you find out the maximum value for each country, separately by sex?
 
 ```{r, results='asis', echo = FALSE}
-c(x      = "<pre>transport_data |>\n  summarise(.by = value, country, max = max(sex)</pre>",
-  answer = "<pre>transport_data |>\n  summarise(.by = c(sex, country), max = max(value)</pre>",
-  x      = "<pre>transport_data |>\n  summarise(by = c(value, country), max = max(sex)</pre>",
-  x      = "<pre>transport_data |>\n  summarise(.by = sex, country, max = max(value)</pre>") |>
+c(x      = "<pre>transport_data |>\n  summarise(.by = value, country, max = max(sex))</pre>",
+  answer = "<pre>transport_data |>\n  summarise(.by = c(sex, country), max = max(value))</pre>",
+  x      = "<pre>transport_data |>\n  summarise(by = c(value, country), max = max(sex))</pre>",
+  x      = "<pre>transport_data |>\n  summarise(.by = sex, country, max = max(value))</pre>") |>
   sample() |> webexercises::longmcq() |> cat()
 ```
 
@@ -663,7 +664,7 @@ Let's say we want to round all the values to the nearest percent and add a % sig
 ```{r}
 transport_data |>
   mutate(pcnt = round(value) |> paste0("%")) |>
-  filter(str_detect(value, "\\.5")) |>
+  filter(value %% 1 == 0.5) |>
   select(value, pcnt)
 ```
 
@@ -706,10 +707,9 @@ missing_bad <- transport_data |>
 ```
 
 
-Now, if you try to compute the mean value, you will get an error message and the result will be `NA`.
+Now, if you try to compute the mean value, you will get a warning message and the result will be `NA`.
 
 ```{r}
-#| error: true
 # try to compute mean value
 missing_bad |>
   summarise(mean = mean(value))
@@ -774,7 +774,7 @@ You may also want to remove rows that have missing values and only work from com
 complete_data <- missing_data |>
   drop_na()
 
-# remove any rows that are missing a value for sales
+# remove any rows that are missing a value
 complete_values <- missing_data |>
   drop_na(value)
 
@@ -806,6 +806,7 @@ Scenario: Michael has decided that Dunder Mifflin needs an “SDG progress dashb
    - SDG 13 (Climate Action): CO₂ emissions per capita
 
 ```{r}
+#| eval: false
 #| message: false
 #| warning: false
 
