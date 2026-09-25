@@ -26,7 +26,7 @@ rstudioapi::versionInfo()$release_name
 
 This book was created using `r R.version.string` (`r R.version$nickname`) and RStudio version 2025.5.1.513 (Mariposa Orchid). It was rendered with quarto version `r quarto::quarto_version()`.  Most of the content of this book will work fine in versions of R above 4.0 and earlier versions of RStudio, although there may be some small differences in the interface. 
 
-This is the 3rd version of the book and is currently under revision. You can access previous versions at: [v1](https://psyteachr.github.io/ads-v1) and [v2](https://psyteachr.github.io/ads-v2).
+This is the 4th version of the book and is currently under revision. You can access previous versions at: [v1](https://psyteachr.github.io/ads-v1), [v2](https://psyteachr.github.io/ads-v2) and [v3](https://psyteachr.github.io/ads-v3).
 :::
 
 
@@ -58,8 +58,11 @@ Learning to code involves making a **lot** of mistakes. These mistakes are compl
 
 ```{r include=FALSE}
 # automatically create a bib database for R packages
+# list packages explicitly: .packages() only sees what .Rprofile attached,
+# and this chunk only re-runs when index.qmd changes (freeze: auto)
 knitr::write_bib(c(
-  .packages(), 'knitr', 'rmarkdown', 'tinytex', 'tidyverse'
-), 'include/packages.bib')
+  "base", "tidyverse", "knitr", "rmarkdown", "tinytex",
+  "glossary", "webexercises", "patchwork"
+), "include/packages.bib")
 ```
 
