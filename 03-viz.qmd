@@ -14,7 +14,6 @@ library(patchwork) # for multi-part plots
 
 ## Intended Learning Outcomes {#sec-ilo-viz - .ilo}
 
-- [ ] Identify categorical versus continuous data
 - [ ] Create plots in layers using ggplot
 - [ ] Choose appropriate plots for data
 
@@ -72,7 +71,7 @@ There are multiple approaches to data visualisation in R; in this course we will
 ```{r}
 #| label: fig-layers
 #| fig-cap: Evolution of a layered plot
-#| fig-alt: "A grid of 6 layers buidling up a plot. 1: A blank plot. 2: Adds the x-axis `gini` with ticks 0.3 to 0.6 and the y-axis `welfare_mean` with ticks form 0 to 80. 3: Adds blue scatterplot points. 4: Adds a linear trendline with error shading. 5: Changes the x-axis label to `Gini Index` and the y-axis label to `Mean Welfare (log10)` and the y-axis to a log10 scale with ticks at 3, 10, 30 and 100. 6: Changes the y-axis ticks to 1, 2, 5, 10, 20, 50, and 100."
+#| fig-alt: "A grid of 6 layers buidling up a plot. 1: A blank plot. 2: Adds the x-axis `gini` with ticks 0.3 to 0.6 and the y-axis `welfare_mean` with ticks form 0 to 80. 3: Adds blue scatterplot points. 4: Adds a linear trendline with error shading. 5: Changes the x-axis label to `Gini Index` with ticks every 0.1 and the y-axis label to `Mean Welfare` with ticks every 20. 6: Sets the y-axis to run from 0 to 100 and applies a light theme."
 #| echo: false
 #| message: false
 #| fig-height: 8
@@ -82,8 +81,8 @@ pip <- read_csv(file = "data/pip_gini_welfare_2010.csv",
                         show_col_types = FALSE)
 
 x_breaks <- seq(from = 0, to = 1, by = 0.1)
-y_breaks <- c(1, 2, 5, 10, 20, 50, 100)
-y_breaks_minor <- c(1:5, seq(10, 50, 10), 50, 100)
+y_breaks <- seq(from = 0, to = 100, by = 20)
+y_breaks_minor <- seq(from = 0, to = 100, by = 5)
 
 a <- ggplot() + labs(subtitle = "Layer 1")
 b <- ggplot(pip, aes(x = gini, y = welfare_mean)) +
@@ -93,13 +92,13 @@ c_plot <- b + geom_point(alpha = 0.2, colour = "dodgerblue") +
 d <- c_plot + geom_smooth(method = "lm", colour = rgb(0, 0.5, 0.8)) +
   labs(subtitle = "Layer 4")
 e <- d + scale_x_continuous(name = "Gini Index", breaks = x_breaks) +
-  scale_y_log10(name = "Mean Welfare (log10)") +
+  scale_y_continuous(name = "Mean Welfare", breaks = y_breaks) +
   labs(subtitle = "Layer 5")
 f <- e + theme_light(base_size = 11) +
-  scale_y_log10(name = "Mean Welfare (log10)",
-                breaks = y_breaks,
-                minor_breaks = y_breaks_minor) +
-  coord_cartesian(ylim = c(1, 100)) +
+  scale_y_continuous(name = "Mean Welfare",
+                     breaks = y_breaks,
+                     minor_breaks = y_breaks_minor) +
+  coord_cartesian(ylim = c(0, 100)) +
   theme(plot.background = element_blank()) +
   labs(subtitle = "Layer 6") +
   theme(plot.subtitle = element_text(colour = "black"))
@@ -113,17 +112,17 @@ Importantly, each layer is independent and independently customisable. For examp
 ```{r}
 #| label: fig-remove-layer
 #| fig-cap: Final plot with scatterplot layer removed.
-#| fig-alt: "A regression line with Gini Index on the x-axis and Mean Welfare (log10) on the y-axis, showing a negative relationship from 2.5 gini/30 welfare to 6.5 gini/5 welfare."
+#| fig-alt: "A regression line with Gini Index on the x-axis and Mean Welfare (0 to 100) on the y-axis, showing a negative relationship falling from about 41 at a Gini index of 0.25 to about 0 at 0.63."
 #| echo: false
 
 ggplot(pip, aes(x = gini, y = welfare_mean)) +
   #geom_point(alpha = 0.15, colour = "dodgerblue") +
   geom_smooth(method = "lm", formula = y ~ x, colour = rgb(0, 0.5, 0.8)) +
   scale_x_continuous(name = "Gini Index", breaks = x_breaks) +
-  scale_y_log10(name = "Mean Welfare (log10)",
-                breaks = y_breaks,
-                minor_breaks = y_breaks_minor) +
-  coord_cartesian(xlim = c(0.2, 0.7), ylim = c(1, 100)) +
+  scale_y_continuous(name = "Mean Welfare",
+                     breaks = y_breaks,
+                     minor_breaks = y_breaks_minor) +
+  coord_cartesian(xlim = c(0.2, 0.7), ylim = c(0, 100)) +
   theme_light(base_size = 11) +
   theme(plot.background = element_blank())
 ```
@@ -404,7 +403,7 @@ This method is only for changing the style of *all* the shapes made with that ge
 
 ### Format axes
 
-Now we need to make the axes look neater. There are several functions you can use to change the axis labels, but the most powerful ones are the `scale_` functions. You need to use a scale function that matches the data you're plotting on that axis and this is where it becomes particularly important to know what type of data you're working with. Both of the axes here are `r glossary("continuous")`, so we'll use `scale_x_continuous()` and `scale_y_continuous()`.
+Now we need to make the axes look neater. There are several functions you can use to change the axis labels, but the most powerful ones are the `scale_` functions. You need to use a scale function that matches the data you're plotting on that axis. Both of the axes here are `r glossary("continuous")`, so we'll use `scale_x_continuous()` and `scale_y_continuous()`.
 
 ```{r}
 #| label: fig-build-plot-axes
@@ -505,7 +504,7 @@ ggplot(pip, aes(x = gini, y = welfare_mean)) +
   scale_x_continuous(breaks = seq(from = 0, to = 1, by = 0.1)) +
   scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),
                      minor_breaks = seq(from = 0, to = 100, by = 5)) +
-  coord_cartesian(ylim = c(1, 100)) +
+  coord_cartesian(ylim = c(0, 100)) +
   # change the theme
   theme_light(base_size = 11)
 ```
@@ -528,7 +527,7 @@ ggplot(pip, aes(x = gini, y = welfare_mean)) +
   scale_x_continuous(breaks = seq(from = 0, to = 1, by = 0.1)) +
   scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),
                      minor_breaks = seq(from = 0, to = 100, by = 5)) +
-  coord_cartesian(ylim = c(1, 100)) +
+  coord_cartesian(ylim = c(0, 100)) +
   theme_light(base_size = 11) +
   # customise theme elements
   theme(plot.background = element_blank())
@@ -551,7 +550,7 @@ ggplot(pip, aes(x = gini, y = welfare_mean)) +
   scale_x_continuous(breaks = seq(from = 0, to = 1, by = 0.1)) +
   scale_y_continuous(breaks = seq(from = 0, to = 100, by = 20),
                      minor_breaks = seq(from = 0, to = 100, by = 5)) +
-  coord_cartesian(ylim = c(1, 100)) +
+  coord_cartesian(ylim = c(0, 100)) +
   theme_light(base_size = 11) +
   theme(plot.background = element_blank()) +
   # add labels
