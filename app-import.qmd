@@ -98,7 +98,7 @@ table1
 
 The function `tibble::glimpse()` gives a sideways version of the table. This is useful if the table is very wide and you can't easily see all of the columns. It also tells you the `r glossary("data type")` of each column in angled brackets after each column name. 
 
-```{r sw_glimpse}
+```{r table1-glimpse}
 glimpse(table1)
 ```
 
@@ -126,8 +126,8 @@ demo <- tibble(
                   levels = c("low", "med", "high")),
   integer = 1:6,
   double = 1.5:6.5,
-  logical = c(T, T, F, F, NA, T),
-  date = lubridate::today() - 0:5
+  logical = c(TRUE, TRUE, FALSE, FALSE, NA, TRUE),
+  date = as.Date("2026-01-12") - 0:5
 )
 
 export(demo, "data/demo.csv")
@@ -165,7 +165,7 @@ demo_sav <- haven::read_sav("data/demo.sav")
 Look at the help for each function above and read through the Arguments section to see how you can customise import.
 :::
 
-If you keep data in Google Sheets, you can access it directly from R using `<pkg>googlesheets4", "https://googlesheets4.tidyverse.org/")`. The code below imports data from a [public sheet](https://docs.google.com/spreadsheets/d/16dkq0YL0J7fyAwT1pdgj1bNNrheckAU_2-DKuuM6aGI){target="_blank"}. You can set the `ss` argument to the entire `r glossary("URL")` for the target sheet, or just the section after "https://docs.google.com/spreadsheets/d/".
+If you keep data in Google Sheets, you can access it directly from R using `r pkg("googlesheets4", "https://googlesheets4.tidyverse.org/")`. The code below imports data from a [public sheet](https://docs.google.com/spreadsheets/d/16dkq0YL0J7fyAwT1pdgj1bNNrheckAU_2-DKuuM6aGI){target="_blank"}. You can set the `ss` argument to the entire `r glossary("URL")` for the target sheet, or just the section after "https://docs.google.com/spreadsheets/d/".
 
 ```{r, message = FALSE}
 gs4_deauth() # skip authorisation for public data
@@ -295,7 +295,7 @@ You may not need to do this very often if you are primarily working with data th
 
 If you have data that you want to save, use `rio::export()`, as follows.
 
-```{r write_csv, eval = FALSE}
+```{r write-data, eval = FALSE}
 export(avatar, "data/avatar.csv")
 ```
 
@@ -319,7 +319,7 @@ letter_data <- tibble(
   character = LETTERS[1:5],
   integer = 1:5,
   double = c(1.1, 2.2, 3.3, 4.4, 5.5),
-  logical = c(T, F, T, F, T),
+  logical = c(TRUE, FALSE, TRUE, FALSE, TRUE),
   date = lubridate::today()
 )
 
@@ -385,21 +385,20 @@ mess <- rio::import("data/mess.csv")
 When importing goes wrong, it's often easier to fix it using the  specific importing function for that file type (e.g., use `read_csv()` rather than `rio::import()`. This is because the problems tend to be specific to the file format and you can look up the help for these functions more easily. For CSV files, the import function is `readr::read_csv`.
 
 ```{r}
-# lazy = FALSE loads the data right away so you can see error messages
-# this default changed in late 2021 and might change back soon
-mess <- read_csv("data/mess.csv", lazy = FALSE)
+mess <- read_csv("data/mess.csv")
 ```
 
 You'll get a warning about parsing issues and the data table is just a single column. View the file `data/mess.csv` by clicking on it in the File pane, and choosing "View File". Here are the first 10 lines. What went wrong?
 
-`r head(mess)`
+```{r mess-raw}
+readLines("data/mess.csv", n = 10) |> cat(sep = "\n")
+```
 
 First, the file starts with a note: "This is my messy dataset" and then a blank line. The first line of data should be the column headings, so we want to skip the first two lines. You can do this with the argument `skip` in `read_csv()`.
 
 ```{r mess}
 mess <- read_csv("data/mess.csv", 
-                 skip = 2,
-                 lazy = FALSE)
+                 skip = 2)
 glimpse(mess)
 ```
 
@@ -440,26 +439,17 @@ ct <- cols(
 
 tidier <- read_csv("data/mess.csv", 
                    skip = 2,
-                   col_types = ct,
-                   lazy = FALSE)
+                   col_types = ct)
 ```
 
 You will get a message about parsing issues when you run this that tells you to run the `problems()` function to see a table of the problems. Warnings look scary at first, but always start by reading the message.
 
-```{r, eval = FALSE}
-problems()
+```{r}
+problems(tidier) |> select(-file) # hide the full file path
 ```
 
-
-```{r, echo = FALSE}
-prob <- tibble(
-  row = 3L,
-  col = 2L, 
-  expected = "an integer", 
-  actual = "missing",
-  file = "data/mess.csv"
-)
-prob
+```{r, include = FALSE}
+prob <- problems(tidier)
 ```
 
 
@@ -468,9 +458,8 @@ The output of `problems()` tells you what row (`r prob$row[[1]]`) and column (`r
 ```{r}
 tidiest <- read_csv("data/mess.csv", 
                    skip = 2,
-                   na = "missing",
-                   col_types = ct,
-                   lazy = FALSE)
+                   na = c("", "NA", "missing"),
+                   col_types = ct)
 ```
 
 
@@ -642,7 +631,7 @@ glossary_table()
 
 ```{r, include = FALSE}
 # clean up temp datasets
-files <- c("data/avatar_na.csv", "data/family.csv", "data/starwars.csv")
+files <- c("data/starwars.csv")
 
 files[file.exists(files)] |>
   file.remove()
