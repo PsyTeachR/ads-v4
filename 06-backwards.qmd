@@ -69,7 +69,7 @@ uv202 <- read_csv("data/UV202 - National Identity.csv",
 
 ## Why am I being assessed like this?
 
-This report serves as a practice for the full report, which will be due at the end of the semester. The backwards engineering report gives you the intended output so that you can focus on your coding skills, rather than deciding how to summarise and present the data. You will need to make these decisions yourself for the full report.
+This report serves as a practice for the full report (check Moodle for the deadline). The backwards engineering report gives you the intended output so that you can focus on your coding skills, rather than deciding how to summarise and present the data. You will need to make these decisions yourself for the full report.
 
 The peer review exercise will support you to evaluate code. It will provide a useful demonstration of how there are always mulitple approaches to the same problem and reading other people's code will reinforce why reproducibility and clear comments are useful.
 
