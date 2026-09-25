@@ -65,6 +65,8 @@ Imports:
     webexercises,
     yaml
 Remotes:
-    ropensci/rnaturalearthhires
+    ropensci/rnaturalearthhires,
+    hrbrmstr/waffle,
+    davidsjoberg/ggbump
 Depends: 
     tidyverse
