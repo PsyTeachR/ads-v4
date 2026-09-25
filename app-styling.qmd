@@ -1,12 +1,8 @@
 # Advanced: Styling Plots {#sec-plotstyle}
 
 ```{r}
+#| label: setup
 #| include: false
-knitr::opts_chunk$set(
-  echo = FALSE,
-  warning = FALSE,
-  message = FALSE
-)
 library(tidyverse)
 library(ggthemes)
 library(patchwork)
@@ -49,21 +45,21 @@ Hover over a colour to see its R name.
 #| echo: false
 #| results: asis
 
-name <- colours(TRUE)
-rgb <- col2rgb(name) 
-hsv <- rgb2hsv(rgb)
-hex <- as.hexmode(rgb) |> 
+colour_names <- colours(distinct = TRUE)
+colour_rgb <- col2rgb(colour_names)
+colour_hsv <- rgb2hsv(colour_rgb)
+colour_hex <- as.hexmode(colour_rgb) |>
   as.character(keepStr = TRUE) |>
   apply(2, paste, collapse = "")
 
-colors <- tibble(name = name,
-       hue = hsv[1, ] |> round(2),
-       sat = hsv[2, ] |> round(2),
-       val = hsv[3, ] |> round(2),
-       hex = hex) |>
+colour_table <- tibble(name = colour_names,
+                       hue = colour_hsv[1, ] |> round(2),
+                       sat = colour_hsv[2, ] |> round(2),
+                       val = colour_hsv[3, ] |> round(2),
+                       hex = colour_hex) |>
   arrange(hue, sat, val)
 
-glue::glue("    <li style='background-color: #{colors$hex};'><span>{colors$name}</span></li>") |>
+glue::glue("    <li style='background-color: #{colour_table$hex};'><span>{colour_table$name}</span></li>") |>
   paste(collapse = "\n") |>
   paste0("\n<ul class='colordemo'>\n", x = _, "\n</ul>\n") |>
   cat()
@@ -74,20 +70,20 @@ glue::glue("    <li style='background-color: #{colors$hex};'><span>{colors$name}
 The `alpha` argument changes transparency (0 = totally transparent, 1 = totally opaque). 
 
 ```{r}
-#| label: alpha-demo
+#| label: fig-alpha-demo
 #| echo: false
 #| fig-height: 3
 #| fig-width: 10
 #| fig-cap: Varying alpha values.
-alphas <- crossing(alpha = seq(0, 1, .1), y = 0:1)
-ggplot(alphas, aes(x = alpha, y = y, alpha = I(alpha), 
-                   color = as.factor(y))) +
-  geom_hline(yintercept = 0, linewidth = 5, color = "dodgerblue") +
-  geom_hline(yintercept = 1, linewidth = 5, color = "black") +
+alphas <- crossing(alpha = seq(0, 1, 0.1), y = 0:1)
+ggplot(alphas, aes(x = alpha, y = y, alpha = I(alpha),
+                   colour = as.factor(y))) +
+  geom_hline(yintercept = 0, linewidth = 5, colour = "dodgerblue") +
+  geom_hline(yintercept = 1, linewidth = 5, colour = "black") +
   geom_point(size = 20, show.legend = FALSE) +
   scale_x_continuous("alpha", breaks = alphas$alpha) +
   scale_y_continuous("", breaks = -1:2, limits = c(-1, 2)) +
-  scale_color_manual(values = c("black", "dodgerblue")) +
+  scale_colour_manual(values = c("black", "dodgerblue")) +
   theme_minimal(base_size = 20) +
   theme(axis.text.y = element_blank(),
         panel.grid.minor = element_blank())
@@ -98,7 +94,7 @@ ggplot(alphas, aes(x = alpha, y = y, alpha = I(alpha),
 The `shape` argument changes the shape of points. 
 
 ```{r}
-#| label: shape-demo
+#| label: fig-shape-demo
 #| echo: false
 #| fig-height: 2
 #| fig-width: 10
@@ -119,18 +115,18 @@ You can probably guess what the `linetype` argument does.
 
 
 ```{r}
-#| label: linetype-demo
+#| label: fig-linetype-demo
 #| echo: false
 #| fig-height: 4
 #| fig-width: 10
 #| fig-cap: The 6 linetype values at different linewidths.
-lines <- crossing(linetype = 1:6, linewidth = c(0.25, 0.5, 1, 2)) |> 
+linetypes <- crossing(linetype = 1:6, linewidth = c(0.25, 0.5, 1, 2)) |>
   mutate(x = linetype)
-ggplot(lines) +
-  geom_vline(aes(xintercept = linetype, 
+ggplot(linetypes) +
+  geom_vline(aes(xintercept = linetype,
                  linetype = I(linetype),
                  linewidth = I(linewidth))) +
-  scale_x_continuous("linetype", breaks = 1:6, 
+  scale_x_continuous("linetype", breaks = 1:6,
                      expand = expansion(add = 1)) +
   facet_wrap(~linewidth, nrow = 1, labeller = label_both) +
   theme_minimal(base_size = 20) +
@@ -144,34 +140,34 @@ ggplot(lines) +
 #| include: false
 palette_demo <- function(levels, seed = 8675309) {
   set.seed(seed)
-  
+
   dat <- faux::sim_design(
     within = list(level = as.character(1:levels)),
-    between = list(condition= c("control", "experimental")),
+    between = list(condition = c("control", "experimental")),
     n = 50, dv = "score",
     plot = FALSE, long = TRUE)
-  
-  ggplot(dat, aes(x = level, 
-                  y = score, 
-                  color = level, 
-                  fill = level)) + 
-    geom_violin(alpha = 0.8, color = "black") +
-    stat_summary(fun = mean) +
+
+  ggplot(dat, aes(x = level,
+                  y = score,
+                  colour = level,
+                  fill = level)) +
+    geom_violin(alpha = 0.8, colour = "black") +
+    stat_summary(fun = mean, na.rm = TRUE) +
     scale_x_discrete(name = "") +
-    guides(color = "none", fill = "none") +
-     theme(axis.text.y = element_blank(),
-           axis.title.y = element_blank(),
-           axis.ticks.y = element_blank())
+    guides(colour = "none", fill = "none") +
+    theme(axis.text.y = element_blank(),
+          axis.title.y = element_blank(),
+          axis.ticks.y = element_blank())
 }
 
-palette_plot <- function(g, p) { 
-  g + scale_color_brewer(palette = p) +
+palette_plot <- function(g, p) {
+  g + scale_colour_brewer(palette = p) +
     scale_fill_brewer(palette = p) +
     ggtitle(glue::glue("palette = \"{p}\""))
 }
 
-viridis_d_plot <- function(g, option = "viridis") { 
-  g + scale_color_viridis_d(option = option) +
+viridis_d_plot <- function(g, option = "viridis") {
+  g + scale_colour_viridis_d(option = option) +
     scale_fill_viridis_d(option = option) +
     ggtitle(glue::glue("option = \"{option}\""))
 }
@@ -182,9 +178,12 @@ viridis_d_plot <- function(g, option = "viridis") {
 Discrete palettes change depending on the number of categories. 
 
 ```{r}
+#| label: fig-default-palette
+#| echo: false
 #| fig-width: 8
 #| fig-height: 10
 #| fig-cap: Default discrete palette with different numbers of levels.
+#| fig-alt: "Eight violin plots in two columns with 1 to 8 levels on the x-axis. Each violin is filled with the default ggplot2 colour for its level and has a point at the mean; the hues are spread evenly around the colour wheel, so they change as the number of levels increases."
 plots <- lapply(1:8, palette_demo)
 wrap_plots(plots, ncol = 2)
 ```
@@ -200,19 +199,22 @@ Set `r glossary("discrete")` viridis colours with `scale_colour_viridis_d()` or 
 
 
 ```{r}
+#| label: fig-viridis-discrete
+#| echo: false
 #| fig-width: 8
 #| fig-height: 10
 #| fig-cap: Discrete viridis palettes.
-options <- list("magma", "inferno", "plasma", "viridis", "cividis")
+#| fig-alt: "Two columns of violin plots, each row using one viridis option (magma, inferno, plasma, viridis, cividis). The left column has 5 levels and the right column has 15 levels, with colours running from dark to light across the levels."
+viridis_options <- list("magma", "inferno", "plasma", "viridis", "cividis")
 
 g <- palette_demo(5)
-plots5 <- lapply(options, viridis_d_plot, g = g)
+plots5 <- lapply(viridis_options, viridis_d_plot, g = g)
 
 g <- palette_demo(15)
-plots15 <- lapply(options, viridis_d_plot, g = g)
+plots15 <- lapply(viridis_options, viridis_d_plot, g = g)
 
-( wrap_plots(plots5, ncol = 1) | 
-  wrap_plots(plots15, ncol = 1)) +
+(wrap_plots(plots5, ncol = 1) |
+   wrap_plots(plots15, ncol = 1)) +
   plot_layout(widths = c(1, 3))
 ```
 
@@ -226,21 +228,24 @@ If the end colour is too light for your plot or the start colour too dark, you c
 Set `r glossary("continuous")` viridis colours with `scale_colour_viridis_c()` or `scale_fill_viridis_c()` and set the `option` argument to one of the options below. Set `direction = -1` to reverse the order of colours.
 
 ```{r}
+#| label: fig-viridis-continuous
 #| echo: false
+#| message: false
 #| fig-width: 8
 #| fig-height: 8
 #| fig-cap: Continuous viridis palettes.
-options <- list("magma", "inferno", "plasma", "viridis", "cividis")
+#| fig-alt: "Five hexagonal bin plots of the same positively correlated bivariate data, one for each viridis option (magma, inferno, plasma, viridis, cividis), with the fill colour of each hexagon showing the count of points in it."
+viridis_options <- list("magma", "inferno", "plasma", "viridis", "cividis")
 
 set.seed(8675309)
 g <- faux::rnorm_multi(
-    n = 10000,
-    vars = 2, 
-    r = 0.5) |>
-  ggplot(aes(X1, X2)) + 
+  n = 10000,
+  vars = 2,
+  r = 0.5) |>
+  ggplot(aes(X1, X2)) +
   theme(axis.text.y = element_blank(),
         axis.title.y = element_blank(),
-        axis.ticks.y = element_blank(), 
+        axis.ticks.y = element_blank(),
         axis.text.x = element_blank(),
         axis.title.x = element_blank(),
         axis.ticks.x = element_blank())
@@ -252,9 +257,8 @@ viridis_c_plot <- function(g, option) {
     ggtitle(glue::glue("option = \"{option}\""))
 }
 
-hex_plots <- lapply(options, viridis_c_plot, g = g)
+hex_plots <- lapply(viridis_options, viridis_c_plot, g = g)
 wrap_plots(hex_plots, nrow = 3)
-    
 ```
 
 ### Brewer Palettes
@@ -266,10 +270,13 @@ Brewer palettes give you a lot of control over plot colour and fill. You set the
 These palettes are good for `r glossary("categorical")` data with up to 8 categories (some palettes can handle up to 12). The "Paired" palette is useful if your categories are arranged in pairs.
 
 ```{r}
+#| label: fig-brewer-qualitative
 #| echo: false
+#| warning: false
 #| fig-width: 8
 #| fig-height: 8
 #| fig-cap: Qualitative brewer palettes.
+#| fig-alt: "Eight violin plots with 12 levels each, one for each qualitative brewer palette (Accent, Dark2, Paired, Pastel1, Pastel2, Set1, Set2, Set3). Palettes with fewer than 12 colours show the extra levels in grey."
 palettes <- list("Accent", "Dark2", "Paired", "Pastel1", "Pastel2", "Set1", "Set2", "Set3")
 
 g <- palette_demo(12)
@@ -282,16 +289,18 @@ wrap_plots(plots, ncol = 2)
 These palettes are good for up to 9 `r glossary("ordinal")` categories with a lot of categories.
 
 ```{r}
+#| label: fig-brewer-sequential
 #| warning: false
 #| echo: false
 #| fig-width: 8
 #| fig-height: 18
 #| fig-cap: Sequential brewer palettes.
+#| fig-alt: "Eighteen violin plots with 9 levels each, one for each sequential brewer palette (Reds, RdPu, Oranges, OrRd, YlOrRd, YlOrBr, YlGn, YlGnBu, Greens, GnBu, Blues, BuGn, BuPu, Purples, PuRd, PuBu, PuBuGn, Greys), with colours running from light to dark across the levels."
 palettes <- c("Reds", "RdPu",
-              "Oranges", "OrRd", 
+              "Oranges", "OrRd",
               "YlOrRd", "YlOrBr", "YlGn", "YlGnBu",
               "Greens", "GnBu",
-              "Blues", "BuGn", "BuPu", 
+              "Blues", "BuGn", "BuPu",
               "Purples", "PuRd", "PuBu", "PuBuGn",
               "Greys")
 
@@ -305,9 +314,12 @@ wrap_plots(plots, ncol = 2)
 These palettes are good for `r glossary("ordinal")` categories with up to 11 levels where the centre level is a neutral or baseline category and the levels above and below it differ in an important way, such as agree versus disagree options.
 
 ```{r}
+#| label: fig-brewer-diverging
+#| echo: false
 #| fig-width: 8
 #| fig-height: 10
 #| fig-cap: Diverging brewer palettes.
+#| fig-alt: "Nine violin plots with 11 levels each, one for each diverging brewer palette (BrBG, PiYG, PRGn, PuOr, RdBu, RdGy, RdYlBu, RdYlGn, Spectral), with a pale neutral colour for the middle level and increasingly saturated contrasting colours towards each end."
 palettes <- c("BrBG", "PiYG", "PRGn", "PuOr", "RdBu", "RdGy", "RdYlBu", "RdYlGn", "Spectral")
 
 g <- palette_demo(11)
@@ -320,9 +332,12 @@ wrap_plots(plots, ncol = 2)
 <pkg>ggplot2</pkg> has 8 built-in themes that you can add to a plot like `plot + theme_bw()` or set as the default theme at the top of your script like `theme_set(theme_bw())`.
 
 ```{r}
+#| label: fig-ggplot2-themes
+#| echo: false
 #| fig-width: 8
 #| fig-height: 8
 #| fig-cap: '{ggplot2} themes.'
+#| fig-alt: "The same faceted violin plot of two levels in control and experimental conditions, drawn with each built-in ggplot2 theme: theme_bw, theme_classic, theme_dark, theme_gray, theme_light, theme_linedraw, theme_minimal and theme_void."
 g <- palette_demo(2) + facet_wrap(~condition)
 
 themes <- c("theme_bw", "theme_classic", "theme_dark", "theme_gray", "theme_light", "theme_linedraw", "theme_minimal", "theme_void")
@@ -338,29 +353,33 @@ wrap_plots(plots, ncol = 2)
 You can get more themes from add-on packages, like `r pkg("ggthemes", "https://yutannihilation.github.io/allYourFigureAreBelongToUs/ggthemes/")`. Most of the themes also have custom `scale_` functions like `scale_colour_economist()`. Their website has extensive examples and instructions for alternate or dark versions of these themes.
 
 ```{r}
+#| label: fig-ggthemes-themes
+#| echo: false
+#| warning: false
 #| fig-width: 8
 #| fig-height: 18
 #| fig-cap: '{ggthemes} themes.'
+#| fig-alt: "The same faceted violin plot of two levels in control and experimental conditions, drawn with 17 themes from the ggthemes package, such as theme_economist, theme_fivethirtyeight, theme_wsj and theme_solarized, each with its matching colour and fill scales where available."
 g <- palette_demo(2) + facet_wrap(~condition)
 
 themes <- c("theme_wsj", "theme_tufte", "theme_stata", "theme_gdocs", "theme_fivethirtyeight", "theme_economist", "theme_igray", "theme_hc", "theme_few", "theme_map", "theme_excel", "theme_calc", "theme_economist_white", "theme_excel_new", "theme_pander", "theme_solarized", "theme_solarized_2") |> sort() |> set_names()
 
 plots <- lapply(themes, function(f) {
   scale_colour <- tryCatch({
-    get(gsub("theme_","scale_colour_", gsub("_(2|white)", "", f)))()
+    get(gsub("theme_", "scale_colour_", gsub("_(2|white)", "", f)))()
   }, error = function(e) {
     return(NULL)
   })
-  
+
   scale_fill <- tryCatch({
-    get(gsub("theme_","scale_fill_", gsub("_(2|white)", "", f)))()
+    get(gsub("theme_", "scale_fill_", gsub("_(2|white)", "", f)))()
   }, error = function(e) {
     return(NULL)
   })
-  
-  g + get(f)() + 
-    ggtitle(glue::glue("{f}()")) + 
-    scale_colour + 
+
+  g + get(f)() +
+    ggtitle(glue::glue("{f}()")) +
+    scale_colour +
     scale_fill
 })
 
@@ -380,18 +399,18 @@ if (.Platform$OS.type == "windows") {
 ```
 
 ```{r}
-#| label: theme-font-demo
+#| label: fig-theme-font-demo
 #| echo: true
 #| fig-width: 10
 #| fig-height: 2.5
 #| fig-cap: Different fonts.
-sans <- g + theme_bw(base_family = "sans") + 
+sans <- g + theme_bw(base_family = "sans") +
   ggtitle("Sans")
-serif <- g + theme_bw(base_family = "serif") + 
+serif <- g + theme_bw(base_family = "serif") +
   ggtitle("Serif")
-mono <- g + theme_bw(base_family = "mono") + 
+mono <- g + theme_bw(base_family = "mono") +
   ggtitle("Mono")
-font <- g + theme_bw(base_family = "Comic Sans MS") + 
+font <- g + theme_bw(base_family = "Comic Sans MS") +
   ggtitle("Comic Sans MS")
 
 sans + serif + mono + font + plot_layout(nrow = 1)
@@ -414,6 +433,8 @@ If you have a .ttf file from a font site, like [Font Squirrel](https://www.fonts
 
 ```{r}
 #| echo: true
+#| message: false
+#| warning: false
 library(showtext)
 
 # font from https://www.fontsquirrel.com/fonts/SF-Cartoonist-Hand
@@ -423,7 +444,7 @@ font_add(
   bold = "fonts/cartoonist/SF_Cartoonist_Hand_Bold.ttf",
   italic = "fonts/cartoonist/SF_Cartoonist_Hand_Italic.ttf",
   bolditalic = "fonts/cartoonist/SF_Cartoonist_Hand_Bold_Italic.ttf",
-  family = "cartoonist" 
+  family = "cartoonist"
 )
 ```
 
@@ -446,26 +467,26 @@ showtext_auto() # load the fonts
 To change the fonts used overall in a plot, use the `theme()` function and set `text` to `element_text(family = "new_font_family")`.
 
 ```{r}
+#| label: fig-font-demo
 #| echo: true
-#| label: font-demo
 #| fig-width: 8
 #| fig-height: 2.5
 #| fig-cap: Custom Fonts.
-a <- g + theme(text = element_text(family = "courgette")) +
+courgette_plot <- g + theme(text = element_text(family = "courgette")) +
   ggtitle("Courgette")
-b <- g + theme(text = element_text(family = "cartoonist")) +
+cartoonist_plot <- g + theme(text = element_text(family = "cartoonist")) +
   ggtitle("Cartoonist Hand")
-c <- g + theme(text = element_text(family = "poiret")) +
+poiret_plot <- g + theme(text = element_text(family = "poiret")) +
   ggtitle("Poiret One")
 
-a + b + c
+courgette_plot + cartoonist_plot + poiret_plot
 ```
 
 To set the fonts for individual elements in the plot, you need to find the specific argument for that element. You can use the argument `face` to choose "bold", "italic",  or "bolditalic" versions, if they are available.
 
 ```{r}
+#| label: fig-demo-multi-text
 #| echo: true
-#| label: demo-multi-text
 #| fig-width: 6
 #| fig-height: 2.5
 #| fig-cap: Multiple custom fonts on the same plot.
