@@ -1,6 +1,6 @@
 # Advanced: Dates and Times {#sec-dates-times}
 
-Working with dates and times can be a little tricky, but the <pkg>lubridate", "https://lubridate.tidyverse.org/")` package in tidyverse is there to help. Their website has a helpful [cheatsheet](https://rstudio.github.io/cheatsheets/html/lubridate.html) and you can view a tutorial by typing `vignette("lubridate")` in the console pane. The [Dates and Times](https://r4ds.had.co.nz/dates-and-times.html){target="_blank"} in R for Data Science also gives a helpful overview.
+Working with dates and times can be a little tricky, but the `r pkg("lubridate", "https://lubridate.tidyverse.org/")` package in tidyverse is there to help. Their website has a helpful [cheatsheet](https://rstudio.github.io/cheatsheets/html/lubridate.html) and you can view a tutorial by typing `vignette("lubridate")` in the console pane. The [Dates and Times](https://r4ds.had.co.nz/dates-and-times.html){target="_blank"} in R for Data Science also gives a helpful overview.
 
 This appendix is a quick intro to some of the most useful functions for making reproducible reports.
 
@@ -42,10 +42,11 @@ You can see that only the first column read as a date, and the rest read as char
 ```{r}
 ct <- cols(ok = col_date("%Y %B %d"),
            bad = col_date("%B %d, %Y"),
-           terrible = col_date("%a is %m %y %d"))
+           terrible = col_date("%a is %d %y %m"))
 
 df <- read_csv("data/date_formats.csv", 
                col_types = ct)
+df
 ```
 
 
@@ -53,7 +54,7 @@ df <- read_csv("data/date_formats.csv",
 
 The `ymd` functions can deal with almost all date formats, regardless of the punctuation used in the format. All of the examples below produce a date in the standard format "2022-01-03".
 
-```{r ymd, results='hide'}
+```{r ymd}
 # year-month-day orders
 ymd("22 Jan 3")
 ymd("2022 January 3rd")
@@ -101,7 +102,7 @@ time_parts <- list(
   wday    = wday(now), # day of the week
   yday    = yday(now), # day of the year
   week    = week(now),
-  isoweek = isoweek(now), # ISO 8501 week calendar (Monday start)
+  isoweek = isoweek(now), # ISO 8601 week calendar (Monday start)
   epiweek = epiweek(now), # CDC epidemiological week (Sunday Start)
   month   = month(now),
   year    = year(now),
@@ -138,7 +139,7 @@ wday(birthdate, label = TRUE)
 You can add and subtract dates. For example, you can get the dates two weeks from today by adding `weeks(2)` to `today()`. You can probably guess how to add and subtract seconds, minutes, days, months, and years.
 
 ```{r}
-today() + weeks(1)
+today() + weeks(2)
 ```
 
 ::: {.callout-tip .activity}
@@ -194,15 +195,17 @@ You may need to work with dates from a different locale than your computer's def
 
 ```{r, error = TRUE}
 ymd("2022 January 24", locale = "en_GB")
-ymd("2022 Janvier 24", locale = "fr_FR")
-wday("2022-01-03", label = TRUE, locale = "ru_RU")
+ymd("2022 Janvier 24", locale = "fr_FR.UTF-8")
+wday("2022-01-03", label = TRUE, locale = "ru_RU.UTF-8")
 ```
+
+Locale names differ between systems: the `.UTF-8` suffix above is needed on Windows (where `"ru_RU"` on its own gives a cryptic `dimnames` error), and Windows also accepts its own names, such as `"Russian_Russia.utf8"`.
 
 Some of the locale functions only work on unix-based machines, like Macs or machines running linux.
 
-```{r, error = TRUE}
-# check your own locale; doesn't work for Windows
-locale()
+```{r}
+# check your own locale
+Sys.getlocale("LC_TIME")
 ```
 
 ```{r, eval = FALSE}
@@ -226,7 +229,7 @@ tweets <- list.files(
   pattern = "^tweet_activity_metrics",
   full.names = TRUE
 ) |>
-  map_df(read_csv) |>
+  read_csv() |>
   select(!starts_with("promoted"))
 ```
 
@@ -237,7 +240,7 @@ tweets |>
   mutate(weekday = wday(time, label = TRUE),
          hour = hour(time)) |>
   ggplot(aes(x = hour, fill = weekday)) +
-  geom_bar(size = 1, alpha = 0.5, show.legend = FALSE) +
+  geom_bar(alpha = 0.5, show.legend = FALSE) +
   facet_grid(~weekday) +
   scale_fill_manual(values = rainbow(7)) +
   scale_x_continuous(breaks = seq(0, 24, 4))
