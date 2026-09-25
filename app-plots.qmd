@@ -4,12 +4,11 @@ This appendix will introduce you to some more plot styles, like maps and word cl
 
 
 ```{r}
-#| label: setup-next
+#| label: setup
 #| include: false
 
 # packages needed for this chapter section
 library(tidyverse)   # for data wrangling
-library(ggthemes)    # for themes
 library(patchwork)   # for combining plots
 library(plotly)      # for interactive plots
 library(treemap)     # for treemap plots
@@ -47,7 +46,6 @@ theme_set(theme_light())
 
 # packages needed for this chapter section
 library(tidyverse)   # for data wrangling
-library(ggthemes)    # for themes
 library(patchwork)   # for combining plots
 library(plotly)      # for interactive plots
 library(treemap)     # for treemap plots
@@ -93,11 +91,11 @@ Next, create a bar plot of number of calls by issue category.
 ```{r}
 #| message: false
 # create bar plot
-bar <- ggplot(data = survey_data, 
+bar <- ggplot(data = survey_data,
               mapping = aes(x = issue_category,
                             fill = issue_category)) +
   geom_bar(show.legend = FALSE) +
-  labs(x = "Issue Category", 
+  labs(x = "Issue Category",
        y = "Count",
        title = "Calls by Issue Category")
 ```
@@ -106,23 +104,25 @@ And create a scatterplot of wait time by call time, distinguished by issue categ
 
 ```{r}
 #| message: false
-#create scatterplot
-point <- ggplot(data = survey_data, 
-                mapping = aes(x = wait_time, 
+# create scatterplot
+point <- ggplot(data = survey_data,
+                mapping = aes(x = wait_time,
                               y = call_time,
-                              color = issue_category)) +
+                              colour = issue_category)) +
   geom_point(alpha = 0.5) +
-  geom_smooth(method = lm, formula = y~x) +
+  geom_smooth(method = "lm", formula = y ~ x) +
   labs(x = "Wait Time",
        y = "Call Time",
-       color = "Issue Category",
+       colour = "Issue Category",
        title = "Wait Time by Call Time")
 ```
 
 Finally, combine the two plots using the `+` from `r pkg("patchwork")` to see the default styles for these plots.
 
 ```{r}
+#| label: fig-default-styles
 #| fig-cap: Default plot styles.
+#| fig-alt: "Two plots side by side. Left: a bar plot of call counts for the tech, returns, sales and other issue categories, each bar a different default colour. Right: a scatterplot of call time against wait time with points and linear regression lines coloured by issue category."
 bar + point
 ```
 
@@ -145,22 +145,22 @@ Add a text annotation by setting the `geom` argument to "text" or "label" and ad
 * You can  change the `angle` of text, but not labels.
 
 ```{r}
-#| label: annotate-text
+#| label: fig-annotate-text
 #| fig-cap: An example of annotation text and label.
 bar +
   # add left-justified text to the second bar
   annotate(geom = "text",
            label = "Our goal is to\nreduce this\ncategory",
            x = 1.65, y = 150,
-           hjust = 0, vjust = 1, 
-           color = "white", fontface = "bold",
+           hjust = 0, vjust = 1,
+           colour = "white", fontface = "bold",
            angle = 45) +
   # add a centred label to the third bar
   annotate(geom = "label",
            label = "Our goal is\nto increase this\ncategory",
            x = 3, y = 75,
-           hjust = 0.5, vjust = 1, 
-           color = " darkturquoise", fontface = "bold")
+           hjust = 0.5, vjust = 1,
+           colour = "darkturquoise", fontface = "bold")
 ```
 
 
@@ -173,25 +173,29 @@ See if you can work out how to make the figure below, starting with the followin
 tibble(x = c(0, 0, 1, 1),
        y = c(0, 1, 0, 1)) |>
   ggplot(aes(x, y)) +
-  geom_point(alpha = 0.25, size = 4, color = "red")
+  geom_point(alpha = 0.25, size = 4, colour = "red")
 ```
 
 Hint: you will need to add 1 label annotation and 8 separate text annotations.
 
 ```{r}
-#| echo: false
+#| label: fig-annotate-exercise
+#| code-fold: true
+#| code-summary: "Solution"
+#| fig-cap: The annotated plot to recreate.
+#| fig-alt: "Four faint red points at the corners of a square. A blue rounded label reading 'In the middle' sits in the centre, the corners are labelled Bottom Left, Top Left, Bottom Right and Top Right, and text reading 45 degrees, 90 degrees, 270 degrees and -45 degrees runs across the middle at those angles."
 tibble(x = c(0, 0, 1, 1),
        y = c(0, 1, 0, 1)) |>
   ggplot(aes(x, y)) +
-  geom_point(alpha = 0.25, size = 4, color = "red") +
+  geom_point(alpha = 0.25, size = 4, colour = "red") +
   annotate("label", label = "In the\nmiddle",
            x = 0.5, y = 0.5,
-           fill = "dodgerblue", color = "white",
+           fill = "dodgerblue", colour = "white",
            label.padding = unit(1, "lines"),
            label.r = unit(1.5, "lines")) +
   annotate("text", label = "Bottom\nLeft",
            x = 0, y = 0, hjust = 0, vjust = 0) +
-  annotate("text", label = "Top\nLeft", 
+  annotate("text", label = "Top\nLeft",
            x = 0, y = 1, hjust = 0, vjust = 1) +
   annotate("text", label = "Bottom\nRight",
            x = 1, y = 0, hjust = 1, vjust = 0) +
@@ -202,38 +206,7 @@ tibble(x = c(0, 0, 1, 1),
   annotate("text", label = "90 degrees",
            x = 0.25, y = 0.5, angle = 90) +
   annotate("text", label = "270 degrees",
-           x = 0.75, y = 0.5, angle = 270)+
-  annotate("text", label = "-45 degrees",
-           x = 1, y = 0.5, hjust = 1, angle = -45)
-```
-
-
-```{r}
-#| eval: false
-#| webex.hide: true
-tibble(x = c(0, 0, 1, 1),
-       y = c(0, 1, 0, 1)) |>
-  ggplot(aes(x, y)) +
-  geom_point(alpha = 0.25, size = 4, color = "red") +
-  annotate("label", label = "In the\nmiddle",
-           x = 0.5, y = 0.5,
-           fill = "dodgerblue", color = "white",
-           label.padding = unit(1, "lines"),
-           label.r = unit(1.5, "lines")) +
-  annotate("text", label = "Bottom\nLeft",
-           x = 0, y = 0, hjust = 0, vjust = 0) +
-  annotate("text", label = "Top\nLeft", 
-           x = 0, y = 1, hjust = 0, vjust = 1) +
-  annotate("text", label = "Bottom\nRight",
-           x = 1, y = 0, hjust = 1, vjust = 0) +
-  annotate("text", label = "Top\nRight",
-           x = 1, y = 1, hjust = 1, vjust = 1) +
-  annotate("text", label = "45 degrees",
-           x = 0, y = 0.5, hjust = 0, angle = 45) +
-  annotate("text", label = "90 degrees",
-           x = 0.25, y = 0.5, angle = 90) +
-  annotate("text", label = "270 degrees",
-           x = 0.75, y = 0.5, angle = 270)+
+           x = 0.75, y = 0.5, angle = 270) +
   annotate("text", label = "-45 degrees",
            x = 1, y = 0.5, hjust = 1, angle = -45)
 ```
@@ -244,30 +217,30 @@ tibble(x = c(0, 0, 1, 1),
 You can add other geoms to highlight parts of a plot. The example below adds a rectangle around a group of points, a text label, a straight arrow from the label to the rectangle, and a curved arrow from the label to an individual point.
 
 ```{r}
-#| label: annotation-other
-#| fig-cap: Example of annotatins with the rect, text, segment, and curve geoms.
+#| label: fig-annotation-other
+#| fig-cap: Example of annotations with the rect, text, segment, and curve geoms.
 point +
   # add a rectangle surrounding long call times
   annotate(geom = "rect",
            xmin = 100, xmax = 275,
            ymin = 140, ymax = 180,
-           fill = "transparent", color = "red") +
+           fill = "transparent", colour = "red") +
   # add a text label
   annotate("text",
            x = 260, y = 120,
            label = "outliers") +
   # add an line with an arrow from the text to the box
-  annotate(geom = "segment", 
-           x = 240, y = 120, 
+  annotate(geom = "segment",
+           x = 240, y = 120,
            xend = 200, yend = 135,
            arrow = arrow(length = unit(0.5, "lines"))) +
-  # add a curved line with an arrow 
+  # add a curved line with an arrow
   # from the text to a wait time outlier
-  annotate(geom = "curve", 
-          x = 280, y = 120, 
-          xend = 320, yend = 45,
-          curvature = -0.5,
-          arrow = arrow(length = unit(0.5, "lines")))
+  annotate(geom = "curve",
+           x = 280, y = 120,
+           xend = 320, yend = 45,
+           curvature = -0.5,
+           arrow = arrow(length = unit(0.5, "lines")))
 ```
 
 See the `r pkg("ggforce", "https://ggforce.data-imaginist.com/")` package for more sophisticated options, such as highlighting a group of points with an ellipse. 
@@ -279,7 +252,7 @@ See the `r pkg("ggforce", "https://ggforce.data-imaginist.com/")` package for mo
 The `r pkg("plotly")` package can be used to make interactive graphs. Assign your ggplot to a variable and then use the function `ggplotly()` on the plot object. Note that interactive plots only work in HTML files, not PDFs or Word files.
 
 ```{r}
-#| label: plotly
+#| label: fig-plotly
 #| message: false
 #| fig-cap: Interactive graph using plotly
 ggplotly(point)
@@ -306,8 +279,10 @@ devtools::install_github("hrbrmstr/waffle")
 By default, `geom_waffle()` represents each observation with a tile and splits these across 10 rows. You can play about with the `n_rows` argument to determine what works best for your data.
 
 ```{r}
+#| label: fig-waffle
 #| fig-cap: Waffle plot.
-survey_data |> 
+#| fig-alt: "A waffle plot of 23 rows of small square tiles, one per call, coloured by issue category (tech, returns, sales, other) so the area of each colour shows how many calls were in that category."
+survey_data |>
   count(issue_category) |>
   ggplot(aes(fill = issue_category, values = n)) +
   geom_waffle(
@@ -326,19 +301,21 @@ survey_data |>
 The waffle plot can also be used to display the counts as proportions To achieve these, set `n_rows = 10` and `make_proportional = TRUE`. Now, rather than each tile representing one observation, each tile represents 1% of the data. 
 
 ```{r}
+#| label: fig-waffle-proportional
 #| fig-cap: Proportional waffle plot.
-survey_data |> 
+#| fig-alt: "A 10 by 10 waffle plot where each tile represents 1% of calls, coloured by issue category (tech, returns, sales, other)."
+survey_data |>
   count(issue_category) |>
   ggplot(aes(fill = issue_category, values = n)) +
   geom_waffle(
-    n_rows = 10, 
-    size = 0.33, 
+    n_rows = 10,
+    size = 0.33,
     make_proportional = TRUE, # compute proportions
-    colour = "white", 
-    flip = FALSE, 
-    radius = grid::unit(0.1, "npc") 
+    colour = "white",
+    flip = FALSE,
+    radius = grid::unit(0.1, "npc")
   ) +
-  theme_enhance_waffle() + 
+  theme_enhance_waffle() +
   scale_fill_manual(name = "Issue Category",
                     values = unname(palette.colors(palette = "Okabe-Ito")))
 ```
@@ -348,8 +325,10 @@ survey_data |>
 Treemap plots are another way to visualise proportions. Like the waffle plots, you need to count the data by category first. You can use any [brewer palette](https://www.datanovia.com/en/blog/the-a-z-of-rcolorbrewer-palette/) for the fill. 
 
 ```{r}
+#| label: fig-treemap
 #| fig-cap: Treemap plot.
-survey_data |> 
+#| fig-alt: "A treemap with four rectangles in shades of blue and purple, one for each issue category (tech, returns, sales, other), sized by the number of calls, with the category names written large inside each rectangle."
+survey_data |>
   count(issue_category) |>
   treemap(
     index = "issue_category", # column with number of rectangles
@@ -363,21 +342,23 @@ survey_data |>
 You can also represent multiple categories with treemaps
 
 ```{r}
+#| label: fig-treemap-two
 #| fig-cap: Treemap with two variables
+#| fig-alt: "A treemap with one coloured block per employee, labelled with the employee ID in the top left, and each block subdivided into smaller rectangles for the issue categories, sized by the number of calls."
 
-survey_data |> 
+survey_data |>
   count(issue_category, employee_id) |>
   arrange(employee_id) |>
   treemap(
     # use c() to specify two variables
-    index = c("employee_id", "issue_category"), 
-    vSize = "n", 
+    index = c("employee_id", "issue_category"),
+    vSize = "n",
     title = "",
     palette = "Dark2",
     # set different label sizes for each type of label
-    fontsize.labels = c(30, 10), 
+    fontsize.labels = c(30, 10),
     # set different alignments for two label types
-    align.labels = list(c("left", "top"), c("center", "center")) 
+    align.labels = list(c("left", "top"), c("center", "center"))
   )
 
 ```
@@ -417,40 +398,40 @@ rank_data
 A typical mapping for a bump plot puts the time variable in the x-axis, the rank variable on the y-axis, and sets colour to the identifying variable.
 
 ```{r}
-#| label: basic-bump
+#| label: fig-basic-bump
 #| fig-width: 8
 #| fig-height: 3
 #| fig-cap: "Basic bump plot"
-ggplot(data = rank_data, 
-       mapping = aes(x = week, 
-                     y = rank, 
+ggplot(data = rank_data,
+       mapping = aes(x = week,
+                     y = rank,
                      colour = person)) +
-  ggbump::geom_bump()
+  geom_bump()
 ```
 
 We can make this more attractive by customising the axes and adding text labels. Try running each line of this code to see how it builds up.
 
 
 ```{r}
-#| label: bump-example
+#| label: fig-bump-example
 #| fig-width: 8
 #| fig-height: 3
 #| fig-cap: "Bump plot with added customisation"
-ggplot(data = rank_data, 
-       mapping = aes(x = week, 
-                     y = rank, 
+ggplot(data = rank_data,
+       mapping = aes(x = week,
+                     y = rank,
                      colour = person,
                      label = person)) + # <1>
-  ggbump::geom_bump(linewidth = 10) + # <2>
+  geom_bump(linewidth = 10) + # <2>
   scale_x_continuous(name = "",
                      breaks = 1:3, # <3>
                      labels = c("Week 1", "Week 2", "Week 3"),
-                     expand = expansion(c(.05, .2))) +
+                     expand = expansion(c(0.05, 0.2))) +
   scale_y_reverse(name = "Ranking", # <4>
-                  breaks = 1:3, 
-                  expand = expansion(.2)) + # <5>
+                  breaks = 1:3,
+                  expand = expansion(0.2)) + # <5>
   geom_text(data = filter(rank_data, week == 3), # <6>
-            color = "black", 
+            colour = "black",
             x = 3.05, # <7>
             hjust = 0) + # <8>
   theme(legend.position = "none", # <9>
@@ -478,48 +459,48 @@ Word clouds are a common way to summarise text data. First, download <a href="ht
 ```{r}
 # https://www.kaggle.com/sid321axn/amazon-alexa-reviews
 # extracted from Amazon by Manu Siddhartha & Anurag Bhatt
-alexa <- rio::import("data/amazon_alexa.csv")
+alexa <- read_csv("data/amazon_alexa.csv", show_col_types = FALSE)
 ```
 
 We can use this data to look at how the words used differ depending on the rating given. To make the text data easy to work with, the function `tidytext::unnest_tokens()` splits the words in the `input` column into individual words in a new `output` column. `unnnest_tokens()` is particularly helpful because it also does things like removes punctuation and transforms all words to lower case to make it easier to work with. Compare `words` and `alexa` to see how they map on to each other.
 
 ```{r}
 words <- alexa |>
-  tidytext::unnest_tokens(output = "word", input = "verified_reviews")
+  unnest_tokens(output = "word", input = "verified_reviews")
 ```
 
 We can then add another line of code using a pipe that counts how many instances of each word there is by rating to give us the most popular words.
 
 ```{r}
 words <- alexa |>
-  tidytext::unnest_tokens(output = "word", input = "verified_reviews") |>
-  count(word, rating, sort = TRUE) 
+  unnest_tokens(output = "word", input = "verified_reviews") |>
+  count(word, rating, sort = TRUE)
 ```
 
 ```{r}
-#| echo: false
 head(words)
 ```
 
 The problem is that the most common words are all function words rather than content words, which makes sense because these words have the highest word frequency in natural language.
 
-Helpfully, `tidytext` contains a list of common "stop words", i.e., words that you want to ignore, that are stored in an object named `stop_words`.  It is also very useful to define a list of custom stop words based upon the unique properties of your data (it can sometimes take a few attempts to identify what's appropriate for your dataset). This dataset contains a lot of numbers that aren't informative, and it also contains "https" from website links, so we'll get rid of both with a custom stop list.
+Helpfully, `tidytext` contains a list of common "stop words", i.e., words that you want to ignore, that are stored in an object named `stop_words`.  It is also very useful to define a list of custom stop words based upon the unique properties of your data (it can sometimes take a few attempts to identify what's appropriate for your dataset). This dataset contains a lot of numbers that aren't informative, and it also contains "https" from website links, so we'll add "https" to a custom stop list and remove any word made up only of digits with `filter()` and `str_detect()`.
 
 Once you have defined your stop words, you can then use `anti_join()`  to remove any `word` that is present in the stop word list.
 
 To get the top 25 words, we then group by rating and use `dplyr::slice_max()`, ordered by the column `n`. 
 
 ```{r}
-custom_stop <- tibble(word = c(0:9, "https", 34))
+custom_stop <- tibble(word = "https")
 
 words <- alexa |>
-  tidytext::unnest_tokens(output = "word", input = "verified_reviews") |>
+  unnest_tokens(output = "word", input = "verified_reviews") |>
   count(word, rating) |>
-  anti_join(tidytext::stop_words, by = "word") |>
+  anti_join(stop_words, by = "word") |>
   anti_join(custom_stop, by = "word") |>
-  slice_max(order_by = n, 
-            n = 25, 
-            with_ties = FALSE, 
+  filter(!str_detect(word, "^[0-9]+$")) |> # remove numbers
+  slice_max(order_by = n,
+            n = 25,
+            with_ties = FALSE,
             by = rating)
 ```
 
@@ -589,7 +570,7 @@ Working with maps can be tricky. The `r pkg("sf")` package provides functions th
 world_sf <- ne_countries(returnclass = "sf", scale = "medium")
 
 # plot them on a light blue background
-ggplot() + 
+ggplot() +
   geom_sf(data = world_sf, linewidth = 0.3) +
   theme(panel.background = element_rect(fill = "lightskyblue2"))
 ```
@@ -614,15 +595,15 @@ country_colours <- c("Scotland" = "#0962BA",
                      "Northern Ireland" = "#FFCD2C",
                      "Ireland" = "#F77613")
 
-ggplot() + 
+ggplot() +
   geom_sf(data = islands,
           mapping = aes(fill = geonunit),
           colour = NA,
           alpha = 0.75) +
-  coord_sf(crs = sf::st_crs(4326),
-           xlim = c(-10.7, 2.1), 
+  coord_sf(crs = st_crs(4326),
+           xlim = c(-10.7, 2.1),
            ylim = c(49.7, 61)) +
-  scale_fill_manual(name = "Country", 
+  scale_fill_manual(name = "Country",
                     values = country_colours)
 ```
 
@@ -631,18 +612,18 @@ You can join <a href="https://psyteachr.github.io/ads-v4/data/scottish_populatio
 
 ```{r}
 # load map data
-scotland_sf <- ne_states(geounit = "Scotland", 
+scotland_sf <- ne_states(geounit = "Scotland",
                          returnclass = "sf")
 
 # load population data from
 # https://www.indexmundi.com/facts/united-kingdom/quick-facts/scotland/population
-scotpop <- read_csv("data/scottish_population.csv", 
+scotpop <- read_csv("data/scottish_population.csv",
                     show_col_types = FALSE)
 
 # join data and fix typo in the map
 scotmap_pop <- scotland_sf |>
-  mutate(name = ifelse(name == "North Ayshire", 
-                       yes = "North Ayrshire", 
+  mutate(name = ifelse(name == "North Ayshire",
+                       yes = "North Ayrshire",
                        no = name)) |>
   left_join(scotpop, by = "name") |>
   select(name, population, geometry)
@@ -660,19 +641,19 @@ There is a typo in the data from `r pkg("rnaturalearth")`, so you need to change
 #| fig-height: 7
 #| fig-cap: "Map coloured by population."
 # plot
-ggplot() + 
+ggplot() +
   geom_sf(data = scotmap_pop,
           mapping = aes(fill = population), # <1>
-          color = "white", 
-          linewidth = .1) +
+          colour = "white",
+          linewidth = 0.1) +
   coord_sf(xlim = c(-8, 0), ylim = c(54, 61)) +
   scale_fill_viridis_c(name = "Population", # <2>
                        breaks = seq(from = 0, to = 6e5, by = 1e5),  # <3>
                        limits = c(0, 6e5), # <4>
                        labels = paste0(0:6, "00 K")) + # <5>
-  theme(legend.justification = c(0,1), # <6>
+  theme(legend.justification = c(0, 1), # <6>
         legend.position = "inside",
-        legend.position.inside = c(0, 1)) 
+        legend.position.inside = c(0, 1))
 ```
 
 1. Setting the fill to population in `geom_sf()` gives each region a colour based on its population. 
@@ -693,7 +674,7 @@ Here, we'll load some population data from the United Nations. <a href="data/WPP
 worldpop <- readxl::read_excel("data/WPP2019_POP_F01_1_TOTAL_POPULATION_BOTH_SEXES.xlsx", skip = 16) |>
   filter(Type == "Region") |>
   select(region = 3, `1950`:`1992`) |>
-  pivot_longer(cols = -region, 
+  pivot_longer(cols = -region,
                names_to = "year",
                values_to = "pop") |>
   mutate(year = as.integer(year),
@@ -703,17 +684,20 @@ worldpop <- readxl::read_excel("data/WPP2019_POP_F01_1_TOTAL_POPULATION_BOTH_SEX
 Let's make an animated plot showing how the population in each region changes with year. First, make a static plot. Filter the data to the most recent year so you can see what a single frame of the animation will look like.
 
 ```{r}
+#| label: fig-worldpop-1992
+#| fig-cap: "Population by world region in 1992."
+#| fig-alt: "A bar plot of population in 1992 for six world regions (Africa, Asia, Europe, Latin America and the Caribbean, Northern America, Oceania), each bar a different viridis colour; Asia is by far the largest at over 3 billion."
 worldpop |>
   filter(year == 1992) |>
   ggplot(aes(x = region, y = pop, fill = region)) +
   geom_col(show.legend = FALSE) +
   scale_fill_viridis_d() +
-  scale_x_discrete(name = "", 
-                   guide = guide_axis(n.dodge=2))+
+  scale_x_discrete(name = "",
+                   guide = guide_axis(n.dodge = 2)) +
   scale_y_continuous(name = "Population",
                      breaks = seq(0, 3e9, 1e9),
                      labels = paste0(0:3, "B")) +
-  ggtitle('Year: 1992')
+  ggtitle("Year: 1992")
 ```
 
 To convert this to an animated plot that shows the data from multiple years:
@@ -729,13 +713,13 @@ anim <- worldpop |>
   geom_col(show.legend = FALSE) +
   scale_fill_viridis_d() +
   scale_x_discrete(name = "",
-                   guide = guide_axis(n.dodge=2))+
+                   guide = guide_axis(n.dodge = 2)) +
   scale_y_continuous(name = "Population",
                      breaks = seq(0, 3e9, 1e9),
                      labels = paste0(0:3, "B")) +
-  ggtitle('Year: {frame_time}') +
+  ggtitle("Year: {frame_time}") +
   transition_time(year)
-  
+
 dir.create("images", FALSE) # creates an images directory if needed
 
 anim_save(filename = "images/gganim-demo.gif",
@@ -746,7 +730,7 @@ anim_save(filename = "images/gganim-demo.gif",
 You can show your animated gif in an html report (animations don't work in Word or a PDF) using `include_graphics()`, or include the GIF in a dynamic document like PowerPoint.
 
 ```{r}
-#| label: anim-demo
+#| label: fig-anim-demo
 #| fig-cap: Animated gif.
 knitr::include_graphics("images/gganim-demo.gif")
 ```
@@ -759,24 +743,24 @@ There are actually not many plots that are really improved by animating them. Th
 #| label: anim-alternative
 #| echo: false
 worldpop |>
-  ggplot(aes(x = year, y = pop, color = region)) +
+  ggplot(aes(x = year, y = pop, colour = region)) +
   geom_line(linewidth = 2) +
-  geom_text(aes(label = region), 
+  geom_text(aes(label = region,
+                # nudge Europe up a little
+                nudge_y = if_else(region == "Europe", 1e8, 0)),
             # only label last year
             data = filter(worldpop, year == max(year)),
-            hjust = 0,  # right-justify
-            nudge_x = 1, # move x-position 1 to the right
-            # nudge Europe up  a little
-            nudge_y = c(0, 0, 1e8, 0, 0, 0) 
+            hjust = 0, # right-justify
+            nudge_x = 1 # move x-position 1 to the right
   ) +
-  scale_x_continuous(name = "", 
+  scale_x_continuous(name = "",
                      breaks = seq(1950, 1995, 5),
                      expand = expansion(add = c(1, 25))) +
   scale_y_continuous(name = "Population (in billions)",
                      breaks = seq(0, 3e9, 1e9),
                      labels = paste0(0:3, "B"),
                      limits = c(0, 3.5e9)) +
-  scale_color_viridis_d() +
+  scale_colour_viridis_d() +
   ggtitle("Population growth from 1950 to 1995") +
   theme(legend.position = "none")
 ```
