@@ -28,10 +28,11 @@ library(janitor)       # clean up data
 
 * built-in (you can always use these without loading any packages)
     * base:: `as.integer()`, `c()`, `colnames()`, `dput()`, `library()`, `mean()`, `round()`, `sum()`
-    * utils:: `head()`
+    * stats:: `sd()`
+    * utils:: `head()`, `str()`
 * tidyverse (you can use all these with `library(tidyverse)`)
     * readr:: `cols()`, `col_factor()`, `col_skip()`, `read_csv()`, `spec()`
-    * dplyr:: `arrange()`, `count()`, `desc()`, `filter()`, `glimpse()`, `group_by()`, `mutate()`, `summarise()`, `ungroup()`
+    * dplyr:: `arrange()`, `count()`, `desc()`, `filter()`, `glimpse()`, `group_by()`, `mutate()`, `n()`, `summarise()`, `ungroup()`
     * stringr:: `str_extract()`
 * other (you need to load each package to use these)
     * janitor:: `adorn_totals()`, `clean_names()`
@@ -293,6 +294,15 @@ head(c_per_year)
 
 Notice that  `filter()`, `summarise()` and `arrange()` no longer need the first argument to be the data table; it is pulled in from the pipe above. The power of the pipe may not be obvious now, but it will soon prove its worth. 
 
+If you do add the data table again, you'll get an error. The pipe has already put `births` in as the first argument, so `filter()` treats the second `births` as a condition to filter by:
+
+```{r}
+#| label: pipe-data-error
+#| error: true
+births |>
+  filter(births, delivery == "Caesarean - Emergency")
+```
+
 :::{.callout-note}
 Base R recently added a "native pipe" that looks like this: `|>`, while the tidyverse has traditionally used the "magrittr pipe" that looks like this `%>%`. They have a few small differences that you don't need to learn about yet. We'll be using the base R pipe, but you might see the magrittr pipe in other sources. You can use either if you want but remember that `%>%` will only work if you have loaded the tidyverse.
 :::
@@ -363,7 +373,7 @@ However, the numbers above are not the number of births, but rather the number o
 
 ## Summarise {#sec-summary-summarise}
 
-The `summarise()` function from the <pkg>dplyr</pkg> package is loaded as part of the tidyverse and creates summary statistics. It creates a new table with columns that summarise the data from a larger table using summary functions. Check the [Data Transformation Cheat Sheet](https://raw.githubusercontent.com/rstudio/cheatsheets/main/data-transformation.pdf) for various summary functions. Some common ones are: `n()`, `min()`, `max()`, `sum()`, `mean()`, and `quantile()`.
+The `summarise()` function from the <pkg>dplyr</pkg> package is loaded as part of the tidyverse and creates summary statistics. It creates a new table with columns that summarise the data from a larger table using summary functions. Check the [Data Transformation Cheat Sheet](https://raw.githubusercontent.com/rstudio/cheatsheets/main/data-transformation.pdf) for various summary functions. Some common ones are: `n()`, `min()`, `max()`, `sum()`, `mean()`, `sd()`, and `quantile()`.
 
 ::: {.callout-warning}
 If you get the answer `NA` from a summary function, that usually means that there are missing values in the columns you were summarising. This may seem counter-intuitive but it is actually very logical if you consider that NA means "I don't know the value of this cell" because the average of 1 + 2 + I don't know isn't 1.5, it's "I don't know". We'll discuss this more in @sec-missing-values, but you can ignore missing values for many functions by adding the argument `na.rm = TRUE`.
@@ -401,6 +411,19 @@ If you want to group by more than one column, use the `c()` function to group th
 summarise(births,
           total_births = sum(livebirths),
           .by = c(delivery, induced))
+```
+
+You can calculate several summary statistics at once. A typical table of descriptive statistics shows the number of observations, the mean, and the standard deviation (`sd()`) for each group. Each row in `births` is the number of live births for one combination of year, council area, deprivation quintile, age group, delivery type and induction status, so the table below shows how many rows there are for each age group, and the mean and SD of the number of live births per row. The last step rounds the mean and SD to 2 decimal places, ready for reporting.
+
+```{r}
+#| label: descriptives-by-age
+summarise(births,
+          n = n(),
+          mean_births = mean(livebirths),
+          sd_births = sd(livebirths),
+          .by = age_group) |>
+  mutate(mean_births = round(mean_births, 2),
+         sd_births = round(sd_births, 2))
 ```
 
 
@@ -451,10 +474,27 @@ births |>
 ::: {.callout-warning}
 You may get the following message when using `summarise()` after `group_by()`.
 
-> `summarise()` has grouped output by 'delivery'. You can override using the `.groups` argument.
+```
+`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by delivery and financial_year.
+ℹ Output is grouped by delivery.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+```
 
-Tidyverse recently added a message to remind you whether the `summarise()` function automatically ungroups grouped data or not (it may do different things depending on how it's used). You can set the argument `.groups` to "drop", "drop_last", "keep", or "rowwise" (see the help for `?summarise`), but it's good practice to explicitly use `ungroup()` when you're done working by groups, regardless. 
+This message reminds you that the output of `summarise()` can still be grouped (it may do different things depending on how it's used). You can set the argument `.groups` to "drop", "drop_last", "keep", or "rowwise" (see the help for `?summarise`), but it's good practice to explicitly use `ungroup()` when you're done working by groups, regardless. 
 :::
+
+Grouping is easy to miss because it's hidden: a grouped table looks just like any other table when you view it. You can check with the `str()` function, which shows the structure of an object. Here, the first line says `gropd_df` (a grouped data frame) and the `groups` attribute at the bottom shows that the table is still grouped by `delivery`, even after `summarise()`. This is why you need `ungroup()`.
+
+```{r}
+#| label: grouped-str
+#| message: false
+births_grouped <- births |>
+  group_by(delivery, financial_year) |>
+  summarise(n = sum(livebirths))
+
+str(births_grouped)
+```
 
 ::: {.callout-tip .activity}
 
