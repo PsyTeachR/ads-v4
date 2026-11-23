@@ -517,7 +517,11 @@ gtag('config', 'G-6NP3MF25W3', { 'anonymize_ip': true});
   <li><a href="#clean-up" id="toc-clean-up" class="nav-link" data-scroll-target="#clean-up"><span class="header-section-number">8.7.4</span> Clean up</a></li>
   <li><a href="#plot-the-data" id="toc-plot-the-data" class="nav-link" data-scroll-target="#plot-the-data"><span class="header-section-number">8.7.5</span> Plot the data</a></li>
   </ul></li>
-  <li><a href="#peer-coding-exercises" id="toc-peer-coding-exercises" class="nav-link" data-scroll-target="#peer-coding-exercises"><span class="header-section-number">8.8</span> Peer Coding Exercises</a></li>
+  <li><a href="#peer-coding-exercises" id="toc-peer-coding-exercises" class="nav-link" data-scroll-target="#peer-coding-exercises"><span class="header-section-number">8.8</span> Peer Coding Exercises</a>
+  <ul>
+  <li><a href="#fix-the-outputs" id="toc-fix-the-outputs" class="nav-link" data-scroll-target="#fix-the-outputs"><span class="header-section-number">8.8.1</span> Fix the outputs</a></li>
+  <li><a href="#extra-practice-reshaping-data" id="toc-extra-practice-reshaping-data" class="nav-link" data-scroll-target="#extra-practice-reshaping-data"><span class="header-section-number">8.8.2</span> Extra practice: reshaping data</a></li>
+  </ul></li>
   <li><a href="#sec-glossary-tidy" id="toc-sec-glossary-tidy" class="nav-link" data-scroll-target="#sec-glossary-tidy"><span class="header-section-number">8.9</span> Glossary</a></li>
   <li><a href="#sec-resources-tidy" id="toc-sec-resources-tidy" class="nav-link" data-scroll-target="#sec-resources-tidy"><span class="header-section-number">8.10</span> Further resources</a></li>
   </ul>
@@ -2558,6 +2562,11 @@ Figure&nbsp;8.3: Total population by region from 1950 to 2020, with the legend o
 <section id="peer-coding-exercises" class="level2" data-number="8.8">
 <h2 data-number="8.8" class="anchored" data-anchor-id="peer-coding-exercises"><span class="header-section-number">8.8</span> Peer Coding Exercises</h2>
 <p>If you are enrolled on PSYCH1012 Applied Data Skills, do not do these exercises until the Tuesday workshop.</p>
+<section id="fix-the-outputs" class="level3" data-number="8.8.1">
+<h3 data-number="8.8.1" class="anchored" data-anchor-id="fix-the-outputs"><span class="header-section-number">8.8.1</span> Fix the outputs</h3>
+<p>Every chunk of code in this exercise runs without error and every output is technically correct. All of them are also bad: each one makes at least one of the mistakes that cost marks on the presentation criterion in last year’s Full Reports. In yesterday’s workshop we covered what those mistakes are. Today you fix them. The examples are different from the ones on yesterday’s slides: the same principles apply, but not always in the same way, so think about what each reader needs rather than copying yesterday’s code.</p>
+<p>The data are the two fire datasets from last year’s Full Report, combined into one file. Each row is one person harmed in a fire attended by a Fire and Rescue Service in England between 2010/11 and 2024/25, with an <code>outcome</code> column recording whether they were a casualty or a fatality.</p>
+<p>Most of what you need is in the book chapters so far and in yesterday’s slides, but not all of it. Some of the fixes use functions we haven’t taught, so you will need to look them up: try the help pages, the ggplot2 cheat sheet or a search. This is deliberate. You will have to do the same in the Full Report. Do not use AI for your first attempt: the point is to train your own eye. Once you have fixed an output, you can ask an AI whether it would have fixed it in the same way, and decide whose fix is better.</p>
 <div class="activity callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2568,17 +2577,421 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>It’s very unlikely that you will get through all of the exercises during the class time - just do as many as you can as a pair. However, given that reshaping data is one of the biggest conceptual leaps in ADS, it will be worth finishing them at home on your own (or you could continue as a pair after class, that would be great).</strong></p>
+<p>There are no solutions provided for the pair programming activities.</p>
 <ol type="1">
-<li><p>Decide who is going to start as the Driver and Navigator. Remember to switch every so often. The Navigator will find it helpful to have a copy of these instructions open and read the next step to the Driver.</p></li>
+<li><p>Decide who is going to start as the Driver and Navigator.</p></li>
+<li><p>Open RStudio, ensure the environment is clear, and restart R.</p></li>
+<li><p>Create a new quarto document and save it as <code>ads-week8-fix-outputs.qmd</code>.</p></li>
+<li><p>Download a copy of <a href="data/fire_harm.csv">fire_harm.csv</a>{download} into your data folder. It is a large file (about 15 MB, with 114,627 rows), so it may take a moment.</p></li>
+<li><p>In the set-up code chunk, load the <pkg>tidyverse</pkg> and the data.</p></li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-label="2"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-label="3"></a>fire <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/fire_harm.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol start="6" type="1">
+<li><p>Copy the code for each output below into its own code chunk. Then, for each output:</p>
+<ul>
+<li><strong>Navigator</strong>: before anyone touches the code, say what is wrong with the output and why a reader who has not seen the code would struggle with it. There is at least one problem in each; most have three or four.</li>
+<li><strong>Driver</strong>: fix it in code. Render after each change so you can see the effect.</li>
+<li><strong>Both</strong>: agree a title that states the finding, not the axes.</li>
+<li>Swap roles and move to the next output.</li>
+</ul></li>
+</ol>
+<section id="output-1-smoke-alarms" class="level4" data-number="8.8.1.1">
+<h4 data-number="8.8.1.1" class="anchored" data-anchor-id="output-1-smoke-alarms"><span class="header-section-number">8.8.1.1</span> Output 1: smoke alarms</h4>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-label="1"></a><span class="fu">ggplot</span>(fire, <span class="fu">aes</span>(<span class="at">x =</span> ALARM_SYSTEM, <span class="at">fill =</span> outcome)) <span class="sc">+</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-label="2"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-alarm" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A deliberately poor stacked bar plot with ALARM_SYSTEM on the x-axis and count on the y-axis, from 0 to about 47,000, filled by outcome in the default red (Casualty) and teal (Fatality). There are four bars in alphabetical order: Alarm Absent (about 38,000), Alarm Present and raised the alarm (about 47,000), Alarm Present but did not operate (about 16,000) and Alarm Present but did not raise alarm (about 13,500). The x-axis labels overlap each other, and the Fatality section at the bottom of each bar is so thin that it is almost impossible to compare across bars.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-alarm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08-tidy_files/figure-html/fig-alarm-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A deliberately poor stacked bar plot with ALARM_SYSTEM on the x-axis and count on the y-axis, from 0 to about 47,000, filled by outcome in the default red (Casualty) and teal (Fatality). There are four bars in alphabetical order: Alarm Absent (about 38,000), Alarm Present and raised the alarm (about 47,000), Alarm Present but did not operate (about 16,000) and Alarm Present but did not raise alarm (about 13,500). The x-axis labels overlap each other, and the Fatality section at the bottom of each bar is so thin that it is almost impossible to compare across bars.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alarm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.4: Output 1: fix this plot.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Fix it.</strong> The reader wants to know whether people harmed in a fire were more likely to die when there was no working alarm.</p>
+</section>
+<section id="output-2-age-and-the-risk-of-dying" class="level4" data-number="8.8.1.2">
+<h4 data-number="8.8.1.2" class="anchored" data-anchor-id="output-2-age-and-the-risk-of-dying"><span class="header-section-number">8.8.1.2</span> Output 2: age and the risk of dying</h4>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a>fire <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-label="2"></a>  <span class="fu">count</span>(VICTIM_AGE, outcome) <span class="sc">|&gt;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-label="3"></a>  <span class="fu">group_by</span>(VICTIM_AGE) <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">prop =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-label="5"></a>  <span class="fu">filter</span>(outcome <span class="sc">==</span> <span class="st">"Fatality"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">fct_reorder</span>(VICTIM_AGE, prop), <span class="at">y =</span> prop, <span class="at">fill =</span> VICTIM_AGE)) <span class="sc">+</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-label="7"></a>  <span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-age-risk" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A deliberately poor column plot with 20 bars, one per age band, with an x-axis titled fct_reorder(VICTIM_AGE, prop) and a y-axis titled prop, from 0 to about 0.08. The bars are sorted from shortest to tallest, not in age order, so 'Aged 20 to 24' is first at about 0.013 and 'Aged 75 to 79' is last at about 0.081, with 'Age Not Known' fifth. Each bar is a different rainbow colour, repeated in a 20-item legend that takes up the right of the plot, and the x-axis labels overlap so much that they cannot be read.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-age-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08-tidy_files/figure-html/fig-age-risk-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A deliberately poor column plot with 20 bars, one per age band, with an x-axis titled fct_reorder(VICTIM_AGE, prop) and a y-axis titled prop, from 0 to about 0.08. The bars are sorted from shortest to tallest, not in age order, so 'Aged 20 to 24' is first at about 0.013 and 'Aged 75 to 79' is last at about 0.081, with 'Age Not Known' fifth. Each bar is a different rainbow colour, repeated in a 20-item legend that takes up the right of the plot, and the x-axis labels overlap so much that they cannot be read.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-age-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.5: Output 2: fix this plot.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Fix it.</strong> The reader wants to know how the risk of dying changes with age. Decide what to do with “Age Not Known” and “ERROR”, and write one sentence under the plot that says what you did and how many people it affected.</p>
+<p>Tip: R sorts text alphabetically, so “Aged 5 to 9” ends up between “Aged 45 to 49” and “Aged 50 to 54”. If you need the bands in age order, <code>fct_reorder(VICTIM_AGE, parse_number(VICTIM_AGE))</code> sorts them by the first number in each label.</p>
+</section>
+<section id="output-3-deliberate-fires-over-time" class="level4" data-number="8.8.1.3">
+<h4 data-number="8.8.1.3" class="anchored" data-anchor-id="output-3-deliberate-fires-over-time"><span class="header-section-number">8.8.1.3</span> Output 3: deliberate fires over time</h4>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-label="1"></a><span class="fu">ggplot</span>(fire, <span class="fu">aes</span>(<span class="at">x =</span> FINANCIAL_YEAR, <span class="at">fill =</span> ACCIDENTAL_OR_DELIBERATE)) <span class="sc">+</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-label="2"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-deliberate-time" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A deliberately poor stacked bar plot with FINANCIAL_YEAR on the x-axis (15 years from 2010/11 to 2024/25) and count on the y-axis, from 0 to 10,000, filled by ACCIDENTAL_OR_DELIBERATE in the default red (Recorded as Accidental) and teal (Recorded as Deliberate). The total height of the bars falls from about 9,700 in 2010/11 to about 6,700 in 2024/25. The deliberate section at the bottom of each bar is between about 900 and 1,500, but because the totals change it is hard to tell whether its share has changed. The x-axis labels overlap.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-deliberate-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08-tidy_files/figure-html/fig-deliberate-time-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A deliberately poor stacked bar plot with FINANCIAL_YEAR on the x-axis (15 years from 2010/11 to 2024/25) and count on the y-axis, from 0 to 10,000, filled by ACCIDENTAL_OR_DELIBERATE in the default red (Recorded as Accidental) and teal (Recorded as Deliberate). The total height of the bars falls from about 9,700 in 2010/11 to about 6,700 in 2024/25. The deliberate section at the bottom of each bar is between about 900 and 1,500, but because the totals change it is hard to tell whether its share has changed. The x-axis labels overlap.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-deliberate-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.6: Output 3: fix this plot.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Fix it.</strong> The reader wants to know whether the share of people harmed in deliberate fires has changed between 2010/11 and 2024/25.</p>
+</section>
+<section id="output-4-where-fires-are-most-deadly" class="level4" data-number="8.8.1.4">
+<h4 data-number="8.8.1.4" class="anchored" data-anchor-id="output-4-where-fires-are-most-deadly"><span class="header-section-number">8.8.1.4</span> Output 4: where fires are most deadly</h4>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-label="1"></a>fire <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-label="2"></a>  <span class="fu">count</span>(FIRE_START_LOCATION, outcome) <span class="sc">|&gt;</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-label="3"></a>  <span class="fu">group_by</span>(FIRE_START_LOCATION) <span class="sc">|&gt;</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">prop =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-label="5"></a>  <span class="fu">filter</span>(outcome <span class="sc">==</span> <span class="st">"Fatality"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-label="6"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-location-risk" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-location-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.9: Output 4: fix this table.
+</figcaption>
+<div aria-describedby="tbl-location-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 66%">
+<col style="width: 12%">
+<col style="width: 7%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">FIRE_START_LOCATION</th>
+<th style="text-align: left;">outcome</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">prop</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Barn</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.0150000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bathroom/ Toilet</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">0.0256783</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bedroom/ Bedsitting Room</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">991</td>
+<td style="text-align: right;">0.0596054</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Boiler Room/ Power house/ Plant/ Generator</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0027174</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Boot</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.0166667</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Corridor/ Hall/ Open Plan Area/ Reception Area</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">0.0396745</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dining Room/ Utility Room/ Conservatory</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">0.0299566</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Driver/ Passenger area</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">179</td>
+<td style="text-align: right;">0.1247387</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Driver/Passenger Area</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.0352113</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Engine</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">0.0258216</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">External fittings and structures</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0.0146199</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fuel tank</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.0701754</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Garage</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">0.0280597</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">In open area next to housing</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">0.0496403</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kitchen</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">528</td>
+<td style="text-align: right;">0.0114192</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Living Room</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">1162</td>
+<td style="text-align: right;">0.0993757</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Meeting Room/ Office</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.0260223</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">640</td>
+<td style="text-align: right;">0.0475695</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other inside / Cargo area</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.0417582</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Process/ Production room</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.0119048</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Roof/ Roof Space</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.0134576</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Shop floor/ Showroom/ Display hall</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.0039293</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stairs/ Under stairs (enclosed area)</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0.0246723</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Store Room/ Laundry Room/ Cloakroom</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.0128824</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wheels/ Brakes</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0076336</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Fix it.</strong> The reader wants to know where a fire starting is most likely to kill the person it harms. Give them enough information to judge how much to trust each percentage. Read every location name in the output carefully before you start, and count the rows: is every location in the data in the table?</p>
+<p>Tip: <code>summarise(people = n(), deaths = sum(outcome == "Fatality"))</code> gives you the number of people harmed and the number who died in each group.</p>
+</section>
+<section id="output-5-fire-deaths-each-year" class="level4" data-number="8.8.1.5">
+<h4 data-number="8.8.1.5" class="anchored" data-anchor-id="output-5-fire-deaths-each-year"><span class="header-section-number">8.8.1.5</span> Output 5: fire deaths each year</h4>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-label="1"></a>fire <span class="sc">|&gt;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-label="2"></a>  <span class="fu">filter</span>(outcome <span class="sc">==</span> <span class="st">"Fatality"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> FINANCIAL_YEAR, <span class="at">fill =</span> FINANCIAL_YEAR)) <span class="sc">+</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-label="4"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-deaths" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A deliberately poor bar plot of the number of fatalities with FINANCIAL_YEAR on the x-axis (15 years from 2010/11 to 2024/25) and count on the y-axis, from 0 to about 340. Each bar is a different rainbow colour, repeated in a 15-item legend on the right. The counts fall from 334 in 2010/11 to 264 in 2014/15, peak at 338 in 2017/18, and are between about 235 and 270 from 2018/19 onwards. The x-axis labels overlap.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-deaths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08-tidy_files/figure-html/fig-deaths-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A deliberately poor bar plot of the number of fatalities with FINANCIAL_YEAR on the x-axis (15 years from 2010/11 to 2024/25) and count on the y-axis, from 0 to about 340. Each bar is a different rainbow colour, repeated in a 15-item legend on the right. The counts fall from 334 in 2010/11 to 264 in 2014/15, peak at 338 in 2017/18, and are between about 235 and 270 from 2018/19 onwards. The x-axis labels overlap.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-deaths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.7: Output 5: fix this plot and table.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a>fire <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-label="2"></a>  <span class="fu">filter</span>(outcome <span class="sc">==</span> <span class="st">"Fatality"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-label="3"></a>  <span class="fu">count</span>(FINANCIAL_YEAR) <span class="sc">|&gt;</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-label="4"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-deaths" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-deaths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.10: Output 5: the same information as a table.
+</figcaption>
+<div aria-describedby="tbl-deaths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">FINANCIAL_YEAR</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2010/11</td>
+<td style="text-align: right;">334</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2011/12</td>
+<td style="text-align: right;">313</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2012/13</td>
+<td style="text-align: right;">286</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2013/14</td>
+<td style="text-align: right;">276</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2014/15</td>
+<td style="text-align: right;">264</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2015/16</td>
+<td style="text-align: right;">305</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2016/17</td>
+<td style="text-align: right;">264</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2017/18</td>
+<td style="text-align: right;">338</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2018/19</td>
+<td style="text-align: right;">251</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2019/20</td>
+<td style="text-align: right;">243</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2020/21</td>
+<td style="text-align: right;">236</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2021/22</td>
+<td style="text-align: right;">272</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2022/23</td>
+<td style="text-align: right;">268</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023/24</td>
+<td style="text-align: right;">251</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024/25</td>
+<td style="text-align: right;">271</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Fix it.</strong> This section shows the same information twice. The reader wants to know whether the number of people killed in fires has fallen. Decide whether this finding needs a figure, a table, or a sentence, and why.</p>
+</section>
+</div>
+</div>
+</section>
+<section id="extra-practice-reshaping-data" class="level3" data-number="8.8.2">
+<h3 data-number="8.8.2" class="anchored" data-anchor-id="extra-practice-reshaping-data"><span class="header-section-number">8.8.2</span> Extra practice: reshaping data</h3>
+<div class="activity callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>These exercises are extra practice and we won’t work through them in class. However, given that reshaping data is one of the biggest conceptual leaps in ADS, it will be worth doing them at home on your own (or you could work through them as a pair after class, that would be great).</strong></p>
+<ol type="1">
+<li><p>If you are working as a pair, decide who is going to start as the Driver and Navigator. Remember to switch every so often. The Navigator will find it helpful to have a copy of these instructions open and read the next step to the Driver.</p></li>
 <li><p>Open RStudio, ensure the environment is clear, and restart R.</p></li>
 <li><p>Create a new quarto document and save it as <code>ads-week8-pivot.qmd</code></p></li>
 <li><p>Download a copy of <a href="data/wide_exercise-1.csv">wide_exercise-1.csv</a>{download} and <a href="data/wide_exercise-2.csv">wide_exercise-2.csv</a>{download} into your data folder.</p></li>
 <li><p>In the set-up code chunk, load the <pkg>tidyverse</pkg> then load the two data files in using <code>read_csv()</code> and name the objects <code>wide1</code> and <code>wide2</code>.</p></li>
 </ol>
 <p>The two datasets represent simulated data from a patient satisfaction survey. We’ll do them one at a time, as they differ in complexity.</p>
-<section id="survey-1" class="level3" data-number="8.8.1">
-<h3 data-number="8.8.1" class="anchored" data-anchor-id="survey-1"><span class="header-section-number">8.8.1</span> Survey 1</h3>
+<section id="survey-1" class="level4" data-number="8.8.2.1">
+<h4 data-number="8.8.2.1" class="anchored" data-anchor-id="survey-1"><span class="header-section-number">8.8.2.1</span> Survey 1</h4>
 <p><code>wide1</code> has data from 50 patients who were asked five questions about their most recent experience at a health centre. The results from this questionnaire are typically reported as a single overall satisfaction score, which is calculated by taking the mean of the five responses. Additionally, the survey also records whether the patient was attending the clinic for the first time, or as a repeat patient.</p>
 <ol start="6" type="1">
 <li>Use your method of choice to look at the dataset and familiarise yourself with its structure and data. The Navigator should describe, in words, what “tidy” should look like before you write any code.</li>
@@ -2604,15 +3017,15 @@ Explain these answers
 <li>Confirm you have 250 rows and that is one row per patient per question.</li>
 </ol>
 </section>
-<section id="survey-2" class="level3" data-number="8.8.2">
-<h3 data-number="8.8.2" class="anchored" data-anchor-id="survey-2"><span class="header-section-number">8.8.2</span> Survey 2</h3>
+<section id="survey-2" class="level4" data-number="8.8.2.2">
+<h4 data-number="8.8.2.2" class="anchored" data-anchor-id="survey-2"><span class="header-section-number">8.8.2.2</span> Survey 2</h4>
 <p><code>wide2</code> also has data from 50 patients, however, there are now two measures included in the questionnaire. There are still five questions that relate to satisfaction, but there are also five questions that relate to whether the patient would recommend the medical practice to a friend. Both measures are typically reported by calculating an overall mean for each of the five items.</p>
 <ol start="9" type="1">
 <li>Use your method of choice to look at the dataset and familiarise yourself with its structure and data. The Navigator should describe, in words, what “tidy” should look like before you write any code.</li>
 </ol>
 <p>This is not as simple as the first exercise because there’s two potential ways you might tidy this data, depending on what you want to do with it and how you conceptualise the different measurements. It’s important to recognise that many of your coding problems will not have just one solution or approach which is why transparency is so vital.</p>
-<section id="tidy-2a" class="level4" data-number="8.8.2.1">
-<h4 data-number="8.8.2.1" class="anchored" data-anchor-id="tidy-2a"><span class="header-section-number">8.8.2.1</span> Tidy 2a</h4>
+<section id="tidy-2a" class="level5" data-number="8.8.2.2.1">
+<h5 data-number="8.8.2.2.1" class="anchored" data-anchor-id="tidy-2a"><span class="header-section-number">8.8.2.2.1</span> Tidy 2a</h5>
 <p>For the first option, we’re going to treat the “satisfaction” and “recommendation” measurements as two categories of the same variable. This will be a fully long-form data set with five variables <code>id</code>, <code>repeat_patient</code>, <code>question</code> (the question number), <code>category</code> (whether it’s <code>sat</code> or <code>rec</code>), and <code>response</code> (the numerical rating).</p>
 <ol start="10" type="1">
 <li>How many <strong>observations</strong> should the fully long-form version of <code>wide2</code> have? <input class="webex-solveme nospaces" size="3" data-answer="[&quot;500&quot;]"></li>
@@ -2632,23 +3045,23 @@ Hint
 </button>
 <p>When column names contain two pieces of information joined by a separator, like <code>q1_sat</code>, you can split them into two new columns as you pivot: give <code>names_to</code> two names and set <code>names_sep</code> to the separator. Here’s an example with a different table, where each column name combines a month and whether items were sold or returned:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-label="1"></a>sales <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb20-2"><a href="#cb20-2" aria-label="2"></a>  <span class="at">shop =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>),</span>
-<span id="cb20-3"><a href="#cb20-3" aria-label="3"></a>  <span class="at">jan_sold =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>),</span>
-<span id="cb20-4"><a href="#cb20-4" aria-label="4"></a>  <span class="at">feb_sold =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">15</span>),</span>
-<span id="cb20-5"><a href="#cb20-5" aria-label="5"></a>  <span class="at">jan_returned =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>),</span>
-<span id="cb20-6"><a href="#cb20-6" aria-label="6"></a>  <span class="at">feb_returned =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb20-7"><a href="#cb20-7" aria-label="7"></a>)</span>
-<span id="cb20-8"><a href="#cb20-8" aria-label="8"></a></span>
-<span id="cb20-9"><a href="#cb20-9" aria-label="9"></a>sales_long <span class="ot">&lt;-</span> sales <span class="sc">|&gt;</span></span>
-<span id="cb20-10"><a href="#cb20-10" aria-label="10"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb20-11"><a href="#cb20-11" aria-label="11"></a>    <span class="at">cols =</span> jan_sold<span class="sc">:</span>feb_returned,</span>
-<span id="cb20-12"><a href="#cb20-12" aria-label="12"></a>    <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">"month"</span>, <span class="st">"type"</span>),</span>
-<span id="cb20-13"><a href="#cb20-13" aria-label="13"></a>    <span class="at">names_sep =</span> <span class="st">"_"</span>,</span>
-<span id="cb20-14"><a href="#cb20-14" aria-label="14"></a>    <span class="at">values_to =</span> <span class="st">"items"</span></span>
-<span id="cb20-15"><a href="#cb20-15" aria-label="15"></a>  )</span>
-<span id="cb20-16"><a href="#cb20-16" aria-label="16"></a></span>
-<span id="cb20-17"><a href="#cb20-17" aria-label="17"></a>sales_long</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-label="1"></a>sales <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-label="2"></a>  <span class="at">shop =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>),</span>
+<span id="cb27-3"><a href="#cb27-3" aria-label="3"></a>  <span class="at">jan_sold =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>),</span>
+<span id="cb27-4"><a href="#cb27-4" aria-label="4"></a>  <span class="at">feb_sold =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">15</span>),</span>
+<span id="cb27-5"><a href="#cb27-5" aria-label="5"></a>  <span class="at">jan_returned =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>),</span>
+<span id="cb27-6"><a href="#cb27-6" aria-label="6"></a>  <span class="at">feb_returned =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb27-7"><a href="#cb27-7" aria-label="7"></a>)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-label="8"></a></span>
+<span id="cb27-9"><a href="#cb27-9" aria-label="9"></a>sales_long <span class="ot">&lt;-</span> sales <span class="sc">|&gt;</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-label="10"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb27-11"><a href="#cb27-11" aria-label="11"></a>    <span class="at">cols =</span> jan_sold<span class="sc">:</span>feb_returned,</span>
+<span id="cb27-12"><a href="#cb27-12" aria-label="12"></a>    <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">"month"</span>, <span class="st">"type"</span>),</span>
+<span id="cb27-13"><a href="#cb27-13" aria-label="13"></a>    <span class="at">names_sep =</span> <span class="st">"_"</span>,</span>
+<span id="cb27-14"><a href="#cb27-14" aria-label="14"></a>    <span class="at">values_to =</span> <span class="st">"items"</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-label="15"></a>  )</span>
+<span id="cb27-16"><a href="#cb27-16" aria-label="16"></a></span>
+<span id="cb27-17"><a href="#cb27-17" aria-label="17"></a>sales_long</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -2716,8 +3129,8 @@ Hint
 </div>
 </div>
 </section>
-<section id="tidy-2b" class="level4" data-number="8.8.2.2">
-<h4 data-number="8.8.2.2" class="anchored" data-anchor-id="tidy-2b"><span class="header-section-number">8.8.2.2</span> Tidy 2b</h4>
+<section id="tidy-2b" class="level5" data-number="8.8.2.2.2">
+<h5 data-number="8.8.2.2.2" class="anchored" data-anchor-id="tidy-2b"><span class="header-section-number">8.8.2.2.2</span> Tidy 2b</h5>
 <p>The second option is to treat the satisfaction and recommendation scores as two distinct variables. This only makes sense if the satisfaction and recommendation scores for each question number are related to each other (e.g., q1 is about the same thing for both questions), making them part of the same observation.</p>
 <p>This version should also have five variables, but it won’t be fully tidy, it’ll be a slight mix of the two that we’re going to call “semi-tidy”. The variables in the semi-tidy version will be <code>id</code>, <code>repeat_patient</code>, <code>question</code> (the question number), <code>sat</code> (the response for the satisfaction question), and <code>rec</code> (the response for the recommendation question).</p>
 <ol start="12" type="1">
@@ -2738,8 +3151,8 @@ Hint
 </button>
 <p>You can reuse the code from <code>tidy2a</code>, you just need to add on an extra line that makes the data slightly wider. For example, to get separate <code>sold</code> and <code>returned</code> columns for each shop and month in the <code>sales_long</code> example from the Tidy 2a hint:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-label="1"></a>sales_long <span class="sc">|&gt;</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-label="2"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> type, <span class="at">values_from =</span> items)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-label="1"></a>sales_long <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-label="2"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> type, <span class="at">values_from =</span> items)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -2794,7 +3207,7 @@ Hint
 <img src="08-tidy_files/figure-html/fig-sat-rec-scatter-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Jittered scatterplot of satisfaction score (x-axis) against recommendation score (y-axis), coloured by repeat_patient, with a separate linear regression line and confidence band for each patient group, in a classic theme.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sat-rec-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.4: Relationship between satisfaction and recommendation scores for new and repeat patients.
+Figure&nbsp;8.8: Relationship between satisfaction and recommendation scores for new and repeat patients.
 </figcaption>
 </figure>
 </div>
@@ -2811,7 +3224,7 @@ Figure&nbsp;8.4: Relationship between satisfaction and recommendation scores for
 <img src="08-tidy_files/figure-html/fig-response-boxplots-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Boxplots of response scores for new and repeat patients, filled by patient type with the Dark2 palette and no legend, in two facets: rec (recommendation) and sat (satisfaction).">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-response-boxplots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.5: Satisfaction and recommendation scores for new and repeat patients.
+Figure&nbsp;8.9: Satisfaction and recommendation scores for new and repeat patients.
 </figcaption>
 </figure>
 </div>
@@ -2828,7 +3241,7 @@ Figure&nbsp;8.5: Satisfaction and recommendation scores for new and repeat patie
 <img src="08-tidy_files/figure-html/fig-response-hist-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Histogram with a binwidth of 1 of all response scores across every question and both categories, with grey bars outlined in black.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-response-hist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.6: Distribution of all responses across questions and categories.
+Figure&nbsp;8.10: Distribution of all responses across questions and categories.
 </figcaption>
 </figure>
 </div>
@@ -2838,6 +3251,7 @@ Figure&nbsp;8.6: Distribution of all responses across questions and categories.
 </section>
 </div>
 </div>
+</section>
 </section>
 <section id="sec-glossary-tidy" class="level2" data-number="8.9">
 <h2 data-number="8.9" class="anchored" data-anchor-id="sec-glossary-tidy"><span class="header-section-number">8.9</span> Glossary</h2>

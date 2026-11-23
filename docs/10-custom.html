@@ -58,7 +58,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
@@ -483,29 +503,41 @@ gtag('config', 'G-6NP3MF25W3', { 'anonymize_ip': true});
   </ul>
 </li>
   <li>
-<a href="#sec-code-quality" id="toc-sec-code-quality" class="nav-link" data-scroll-target="#sec-code-quality"><span class="header-section-number">10.2</span> Code quality and commenting</a>
+<a href="#sec-presenting-data" id="toc-sec-presenting-data" class="nav-link" data-scroll-target="#sec-presenting-data"><span class="header-section-number">10.2</span> Presenting data</a>
   <ul>
-<li><a href="#comments-should-explain-why-not-what" id="toc-comments-should-explain-why-not-what" class="nav-link" data-scroll-target="#comments-should-explain-why-not-what"><span class="header-section-number">10.2.1</span> Comments should explain “why”, not “what”</a></li>
-  <li><a href="#keep-your-code-readable" id="toc-keep-your-code-readable" class="nav-link" data-scroll-target="#keep-your-code-readable"><span class="header-section-number">10.2.2</span> Keep your code readable</a></li>
+<li><a href="#start-with-the-comparison" id="toc-start-with-the-comparison" class="nav-link" data-scroll-target="#start-with-the-comparison"><span class="header-section-number">10.2.1</span> Start with the comparison</a></li>
+  <li><a href="#table-figure-or-sentence" id="toc-table-figure-or-sentence" class="nav-link" data-scroll-target="#table-figure-or-sentence"><span class="header-section-number">10.2.2</span> Table, figure, or sentence?</a></li>
+  <li><a href="#order-and-reduce-categories" id="toc-order-and-reduce-categories" class="nav-link" data-scroll-target="#order-and-reduce-categories"><span class="header-section-number">10.2.3</span> Order and reduce categories</a></li>
+  <li><a href="#counts-or-percentages" id="toc-counts-or-percentages" class="nav-link" data-scroll-target="#counts-or-percentages"><span class="header-section-number">10.2.4</span> Counts or percentages?</a></li>
+  <li><a href="#colour" id="toc-colour" class="nav-link" data-scroll-target="#colour"><span class="header-section-number">10.2.5</span> Colour</a></li>
+  <li><a href="#tables" id="toc-tables" class="nav-link" data-scroll-target="#tables"><span class="header-section-number">10.2.6</span> Tables</a></li>
+  <li><a href="#one-output-per-point" id="toc-one-output-per-point" class="nav-link" data-scroll-target="#one-output-per-point"><span class="header-section-number">10.2.7</span> One output per point</a></li>
   </ul>
 </li>
   <li>
-<a href="#sec-checklist" id="toc-sec-checklist" class="nav-link" data-scroll-target="#sec-checklist"><span class="header-section-number">10.3</span> Reproducible report checklist</a>
+<a href="#sec-code-quality" id="toc-sec-code-quality" class="nav-link" data-scroll-target="#sec-code-quality"><span class="header-section-number">10.3</span> Code quality and commenting</a>
   <ul>
-<li><a href="#know-your-data" id="toc-know-your-data" class="nav-link" data-scroll-target="#know-your-data"><span class="header-section-number">10.3.1</span> Know your data</a></li>
-  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">10.3.2</span> Reproducibility</a></li>
-  <li><a href="#content-and-presentation" id="toc-content-and-presentation" class="nav-link" data-scroll-target="#content-and-presentation"><span class="header-section-number">10.3.3</span> Content and presentation</a></li>
+<li><a href="#comments-should-explain-why-not-what" id="toc-comments-should-explain-why-not-what" class="nav-link" data-scroll-target="#comments-should-explain-why-not-what"><span class="header-section-number">10.3.1</span> Comments should explain “why”, not “what”</a></li>
+  <li><a href="#keep-your-code-readable" id="toc-keep-your-code-readable" class="nav-link" data-scroll-target="#keep-your-code-readable"><span class="header-section-number">10.3.2</span> Keep your code readable</a></li>
   </ul>
 </li>
   <li>
-<a href="#sec-extending" id="toc-sec-extending" class="nav-link" data-scroll-target="#sec-extending"><span class="header-section-number">10.4</span> Extending your skills</a>
+<a href="#sec-checklist" id="toc-sec-checklist" class="nav-link" data-scroll-target="#sec-checklist"><span class="header-section-number">10.4</span> Reproducible report checklist</a>
   <ul>
-<li><a href="#more-plots" id="toc-more-plots" class="nav-link" data-scroll-target="#more-plots"><span class="header-section-number">10.4.1</span> More plots</a></li>
-  <li><a href="#websites-and-presentations-with-quarto" id="toc-websites-and-presentations-with-quarto" class="nav-link" data-scroll-target="#websites-and-presentations-with-quarto"><span class="header-section-number">10.4.2</span> Websites and presentations with Quarto</a></li>
+<li><a href="#know-your-data" id="toc-know-your-data" class="nav-link" data-scroll-target="#know-your-data"><span class="header-section-number">10.4.1</span> Know your data</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">10.4.2</span> Reproducibility</a></li>
+  <li><a href="#content-and-presentation" id="toc-content-and-presentation" class="nav-link" data-scroll-target="#content-and-presentation"><span class="header-section-number">10.4.3</span> Content and presentation</a></li>
   </ul>
 </li>
-  <li><a href="#sec-glossary-next" id="toc-sec-glossary-next" class="nav-link" data-scroll-target="#sec-glossary-next"><span class="header-section-number">10.5</span> Glossary</a></li>
-  <li><a href="#sec-resources-next" id="toc-sec-resources-next" class="nav-link" data-scroll-target="#sec-resources-next"><span class="header-section-number">10.6</span> Further resources</a></li>
+  <li>
+<a href="#sec-extending" id="toc-sec-extending" class="nav-link" data-scroll-target="#sec-extending"><span class="header-section-number">10.5</span> Extending your skills</a>
+  <ul>
+<li><a href="#more-plots" id="toc-more-plots" class="nav-link" data-scroll-target="#more-plots"><span class="header-section-number">10.5.1</span> More plots</a></li>
+  <li><a href="#websites-and-presentations-with-quarto" id="toc-websites-and-presentations-with-quarto" class="nav-link" data-scroll-target="#websites-and-presentations-with-quarto"><span class="header-section-number">10.5.2</span> Websites and presentations with Quarto</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-glossary-next" id="toc-sec-glossary-next" class="nav-link" data-scroll-target="#sec-glossary-next"><span class="header-section-number">10.6</span> Glossary</a></li>
+  <li><a href="#sec-resources-next" id="toc-sec-resources-next" class="nav-link" data-scroll-target="#sec-resources-next"><span class="header-section-number">10.7</span> Further resources</a></li>
   </ul></nav>
     </div>
 <!-- main -->
@@ -527,6 +559,7 @@ gtag('config', 'G-6NP3MF25W3', { 'anonymize_ip': true});
 </header><section id="sec-ilo-next" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="sec-ilo-next">Intended Learning Outcomes</h2>
 <ul class="task-list">
 <li><label><input type="checkbox">Write effective methodological explanations for data analysis decisions</label></li>
+<li><label><input type="checkbox">Choose and format tables and figures so that a reader can understand them without reading the code</label></li>
 <li><label><input type="checkbox">Apply good practice for code quality and commenting</label></li>
 <li><label><input type="checkbox">Use a checklist to verify that data are understood and a reproducible report is complete and functional</label></li>
 <li><label><input type="checkbox">Be aware of ways to continue developing data skills beyond this course</label></li>
@@ -605,11 +638,443 @@ Tip
 </div>
 </div>
 </div>
-</section></section><section id="sec-code-quality" class="level2" data-number="10.2"><h2 data-number="10.2" class="anchored" data-anchor-id="sec-code-quality">
-<span class="header-section-number">10.2</span> Code quality and commenting</h2>
+</section></section><section id="sec-presenting-data" class="level2" data-number="10.2"><h2 data-number="10.2" class="anchored" data-anchor-id="sec-presenting-data">
+<span class="header-section-number">10.2</span> Presenting data</h2>
+<p>A correct analysis can still lose its reader. In previous years, the most common reasons for losing marks on presentation were not coding errors. They were raw variable names like <code>CAUSE_OF_FIRE</code> on axes and in tables, default colours, counts where percentages were needed, too many categories in one plot, unsorted bars, unrounded numbers, and the same information shown in both a figure and a table. Every one of these can be fixed with code you already know.</p>
+<section id="start-with-the-comparison" class="level3" data-number="10.2.1"><h3 data-number="10.2.1" class="anchored" data-anchor-id="start-with-the-comparison">
+<span class="header-section-number">10.2.1</span> Start with the comparison</h3>
+<p>Before you make a plot or table, state the comparison your reader needs to make, e.g., “Which locations do the most harm?”. Then choose the display that makes that comparison easiest. Start from your question, not from the list of plots you know how to make.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Your question</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Display</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Distribution</td>
+<td style="text-align: left;">What does one variable look like?</td>
+<td style="text-align: left;">Histogram, density or violin plot</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Comparison</td>
+<td style="text-align: left;">How does a value differ between groups?</td>
+<td style="text-align: left;">Boxplot or violin-boxplot</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Relationship</td>
+<td style="text-align: left;">How do two continuous variables relate?</td>
+<td style="text-align: left;">Scatterplot</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Trend</td>
+<td style="text-align: left;">How does something change over time?</td>
+<td style="text-align: left;">Line graph</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Composition</td>
+<td style="text-align: left;">How many are in each category?</td>
+<td style="text-align: left;">Bar or column plot, or a table</td>
+</tr>
+</tbody>
+</table>
+<p>If you can’t say what comparison an output is for, you probably don’t need it.</p>
+</section><section id="table-figure-or-sentence" class="level3" data-number="10.2.2"><h3 data-number="10.2.2" class="anchored" data-anchor-id="table-figure-or-sentence">
+<span class="header-section-number">10.2.2</span> Table, figure, or sentence?</h3>
+<ul>
+<li>Use a <strong>table</strong> when your reader needs exact values to look up.</li>
+<li>Use a <strong>figure</strong> when your reader needs to see a pattern, a shape or a comparison at a glance.</li>
+<li>If you only have two or three numbers, don’t make a table or a figure. Report them in a <strong>sentence</strong> using inline code.</li>
+</ul></section><section id="order-and-reduce-categories" class="level3" data-number="10.2.3"><h3 data-number="10.2.3" class="anchored" data-anchor-id="order-and-reduce-categories">
+<span class="header-section-number">10.2.3</span> Order and reduce categories</h3>
+<p>We’ll use data on people harmed in fires attended by Fire and Rescue Services in England between 2010/11 and 2024/25. Each row is one person, and <code>outcome</code> records whether they were a casualty or a fatality.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>fire <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/fire_harm.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Here is the number of people harmed by where the fire started, using the default settings.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="fu">ggplot</span>(fire, <span class="fu">aes</span>(<span class="at">x =</span> FIRE_START_LOCATION)) <span class="sc">+</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-location-before" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A bar plot with FIRE_START_LOCATION on the x-axis and count on the y-axis, from 0 to about 46,000. There are 26 bars in alphabetical order. One bar is far taller than the rest at about 46,000, three more are between about 12,000 and 17,000, and most of the others are barely visible. The x-axis labels overlap so much that none of them can be read, so you can't tell which location is which.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-location-before-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="10-custom_files/figure-html/fig-location-before-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A bar plot with FIRE_START_LOCATION on the x-axis and count on the y-axis, from 0 to about 46,000. There are 26 bars in alphabetical order. One bar is far taller than the rest at about 46,000, three more are between about 12,000 and 17,000, and most of the others are barely visible. The x-axis labels overlap so much that none of them can be read, so you can't tell which location is which.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-location-before-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.1: People harmed by fire start location, before.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>The code runs and the plot is correct, but nobody can read it. There are too many categories, they are in alphabetical order, the labels overlap, and the axis titles are a variable name and “count”.</p>
+<p>For categories with no natural order, sort them by value and keep the top few using <code>fct_lump_n()</code> and <code>fct_reorder()</code>. For categories that do have an order, like years or age bands, keep the natural order.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a>fire <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>  <span class="co"># keep the 8 most common locations and combine the rest into "Other"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">location =</span> <span class="fu">fct_lump_n</span>(FIRE_START_LOCATION, <span class="at">n =</span> <span class="dv">8</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>  <span class="fu">count</span>(location) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a>  <span class="co"># put location on the y-axis so the labels are easy to read</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> <span class="fu">fct_reorder</span>(location, n))) <span class="sc">+</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_comma</span>()) <span class="sc">+</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Number of people harmed"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a>       <span class="at">y =</span> <span class="st">"Where the fire started"</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a>       <span class="at">title =</span> <span class="st">"Kitchen fires harmed the most people"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-location-after" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A horizontal column plot titled 'Kitchen fires harmed the most people', with Number of people harmed on the x-axis, from 0 to about 46,000 with commas in the labels, and Where the fire started on the y-axis. There are eight bars sorted from longest at the top to shortest at the bottom: Kitchen (about 46,000), Other (about 27,000), Bedroom/ Bedsitting Room (about 17,000), Living Room (about 12,000), then Corridor/ Hall/ Open Plan Area/ Reception Area, Engine, External fittings and structures, and Dining Room/ Utility Room/ Conservatory, which are all between about 2,500 and 4,000. All of the labels are easy to read.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-location-after-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="10-custom_files/figure-html/fig-location-after-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A horizontal column plot titled 'Kitchen fires harmed the most people', with Number of people harmed on the x-axis, from 0 to about 46,000 with commas in the labels, and Where the fire started on the y-axis. There are eight bars sorted from longest at the top to shortest at the bottom: Kitchen (about 46,000), Other (about 27,000), Bedroom/ Bedsitting Room (about 17,000), Living Room (about 12,000), then Corridor/ Hall/ Open Plan Area/ Reception Area, Engine, External fittings and structures, and Dining Room/ Utility Room/ Conservatory, which are all between about 2,500 and 4,000. All of the labels are easy to read.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-location-after-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.2: People harmed by fire start location, after.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Notice the title. It states the finding, not the names of the axes.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These data already have a category called “Other”, and it is one of the 8 most common locations. <code>fct_lump_n()</code> merges the locations it lumps with the existing “Other” (see <a href="03-viz.html" class="quarto-xref"><span>Chapter 3</span></a>), so the plot has seven named locations plus “Other”. If we had used <code>other_level</code> to give the lumped locations a different name, the plot would have had two confusingly similar bars. Always use <code>count()</code> to check what categories your data contain before you lump them.</p>
+</div>
+</div>
+</section><section id="counts-or-percentages" class="level3" data-number="10.2.4"><h3 data-number="10.2.4" class="anchored" data-anchor-id="counts-or-percentages">
+<span class="header-section-number">10.2.4</span> Counts or percentages?</h3>
+<p>There are far more casualties than fatalities in these data. If you compare groups of different sizes using counts, the smaller group all but disappears. Compare percentages instead, and think carefully about the denominator: <code>group_by(outcome)</code> below means that each percentage is “of all casualties” or “of all fatalities”.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>fire <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>  <span class="fu">count</span>(outcome, VICTIM_GENDER) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>  <span class="fu">group_by</span>(outcome) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">pct =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> VICTIM_GENDER, <span class="at">y =</span> pct, <span class="at">fill =</span> outcome)) <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-label="8"></a>  <span class="fu">scale_fill_viridis_d</span>(<span class="at">end =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-label="9"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Gender"</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-label="10"></a>       <span class="at">y =</span> <span class="st">"Percentage of each outcome"</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-label="11"></a>       <span class="at">fill =</span> <span class="st">"Outcome"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-gender-pct" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A dodged column plot with Gender on the x-axis (Female, Male, Not known) and Percentage of each outcome on the y-axis, from 0 to about 63. Each gender has two bars side by side: Casualty in dark purple and Fatality in light green. Female is about 42% of casualties and 36% of fatalities, Male is about 56% of casualties and 63% of fatalities, and Not known is about 1% of each.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-gender-pct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="10-custom_files/figure-html/fig-gender-pct-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A dodged column plot with Gender on the x-axis (Female, Male, Not known) and Percentage of each outcome on the y-axis, from 0 to about 63. Each gender has two bars side by side: Casualty in dark purple and Fatality in light green. Female is about 42% of casualties and 36% of fatalities, Male is about 56% of casualties and 63% of fatalities, and Not known is about 1% of each.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gender-pct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.3: Percentage of casualties and fatalities by gender.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>The bars are placed side by side with <code>position = "dodge"</code> rather than stacked, because values are easiest to compare when they share the same baseline <span class="citation" data-cites="franconeri2021science">(<a href="11-refs.html#ref-franconeri2021science" role="doc-biblioref">Franconeri et al., 2021</a>)</span>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you remove <code>group_by(outcome)</code>, the code still runs but every percentage is now out of <strong>everyone</strong> in the dataset. Always ask “percentage of what?”.</p>
+</div>
+</div>
+</section><section id="colour" class="level3" data-number="10.2.5"><h3 data-number="10.2.5" class="anchored" data-anchor-id="colour">
+<span class="header-section-number">10.2.5</span> Colour</h3>
+<ul>
+<li>Use a colour-blind safe palette. The ggplot2 default colours are hard to tell apart for many readers. The viridis palettes (e.g., <code>scale_fill_viridis_d()</code> and <code>scale_colour_viridis_d()</code>) vary in lightness as well as hue, so they also work when printed in greyscale <span class="citation" data-cites="crameri2020">(<a href="11-refs.html#ref-crameri2020" role="doc-biblioref">Crameri et al., 2020</a>)</span>.</li>
+<li>Colour should carry information. If there is only one group, use one colour.</li>
+<li>Use the same colour for the same group in every plot in your report.</li>
+<li>Don’t rely on colour alone. Label lines directly or use facets as well.</li>
+</ul></section><section id="tables" class="level3" data-number="10.2.6"><h3 data-number="10.2.6" class="anchored" data-anchor-id="tables">
+<span class="header-section-number">10.2.6</span> Tables</h3>
+<p>The same principles apply to tables. This table is technically correct.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>fire <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>  <span class="fu">count</span>(CAUSE_OF_FIRE, outcome)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-cause-before" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cause-before-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.1: People harmed by cause of fire, before.
+</figcaption><div aria-describedby="tbl-cause-before-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="cell caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">CAUSE_OF_FIRE</th>
+<th style="text-align: left;">outcome</th>
+<th style="text-align: right;">n</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Careless handling of fire or hot substances</td>
+<td style="text-align: left;">Casualty</td>
+<td style="text-align: right;">11645</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Careless handling of fire or hot substances</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">994</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chip/ fat pan fires</td>
+<td style="text-align: left;">Casualty</td>
+<td style="text-align: right;">11166</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chip/ fat pan fires</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">86</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Deliberate</td>
+<td style="text-align: left;">Casualty</td>
+<td style="text-align: right;">15685</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Deliberate</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">850</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Faulty appliances and leads</td>
+<td style="text-align: left;">Casualty</td>
+<td style="text-align: right;">12595</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Faulty appliances and leads</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">323</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Faulty fuel supplies</td>
+<td style="text-align: left;">Casualty</td>
+<td style="text-align: right;">4917</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Faulty fuel supplies</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">102</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Misuse of equipment or appliances</td>
+<td style="text-align: left;">Casualty</td>
+<td style="text-align: right;">24214</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Misuse of equipment or appliances</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">229</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other accidental</td>
+<td style="text-align: left;">Casualty</td>
+<td style="text-align: right;">15696</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other accidental</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">913</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Placing articles too close to heat</td>
+<td style="text-align: left;">Casualty</td>
+<td style="text-align: right;">12994</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Placing articles too close to heat</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">639</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Playing with fire</td>
+<td style="text-align: left;">Casualty</td>
+<td style="text-align: right;">1397</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Playing with fire</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified cause</td>
+<td style="text-align: left;">Casualty</td>
+<td style="text-align: right;">146</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified cause</td>
+<td style="text-align: left;">Fatality</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>It has raw column names, casualties and fatalities for the same cause are on different rows, the rows are in alphabetical order, there are only counts, and large numbers have no thousands separators.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>fire <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>  <span class="fu">count</span>(CAUSE_OF_FIRE, outcome) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>  <span class="co"># percentage within each outcome, rounded to 1 decimal place</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>  <span class="fu">group_by</span>(outcome) <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">pct =</span> <span class="fu">round</span>(n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a>  <span class="co"># put the two outcomes side by side</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> outcome,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>              <span class="at">values_from =</span> <span class="fu">c</span>(n, pct)) <span class="sc">|&gt;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a>  <span class="co"># sort by the number of casualties</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-label="11"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n_Casualty)) <span class="sc">|&gt;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-label="12"></a>  <span class="co"># readable column names in a sensible order</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-label="13"></a>  <span class="fu">select</span>(<span class="st">`</span><span class="at">Cause of fire</span><span class="st">`</span> <span class="ot">=</span> CAUSE_OF_FIRE,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-label="14"></a>         <span class="at">Casualties =</span> n_Casualty,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-label="15"></a>         <span class="st">`</span><span class="at">% of casualties</span><span class="st">`</span> <span class="ot">=</span> pct_Casualty,</span>
+<span id="cb6-16"><a href="#cb6-16" aria-label="16"></a>         <span class="at">Fatalities =</span> n_Fatality,</span>
+<span id="cb6-17"><a href="#cb6-17" aria-label="17"></a>         <span class="st">`</span><span class="at">% of fatalities</span><span class="st">`</span> <span class="ot">=</span> pct_Fatality) <span class="sc">|&gt;</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-label="18"></a>  <span class="co"># add thousands separators</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-label="19"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-cause-after" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cause-after-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.2: People harmed by cause of fire, after.
+</figcaption><div aria-describedby="tbl-cause-after-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 11%">
+<col style="width: 16%">
+<col style="width: 11%">
+<col style="width: 16%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Cause of fire</th>
+<th style="text-align: right;">Casualties</th>
+<th style="text-align: right;">% of casualties</th>
+<th style="text-align: right;">Fatalities</th>
+<th style="text-align: right;">% of fatalities</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Misuse of equipment or appliances</td>
+<td style="text-align: right;">24,214</td>
+<td style="text-align: right;">21.9</td>
+<td style="text-align: right;">229</td>
+<td style="text-align: right;">5.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other accidental</td>
+<td style="text-align: right;">15,696</td>
+<td style="text-align: right;">14.2</td>
+<td style="text-align: right;">913</td>
+<td style="text-align: right;">21.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Deliberate</td>
+<td style="text-align: right;">15,685</td>
+<td style="text-align: right;">14.2</td>
+<td style="text-align: right;">850</td>
+<td style="text-align: right;">20.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Placing articles too close to heat</td>
+<td style="text-align: right;">12,994</td>
+<td style="text-align: right;">11.8</td>
+<td style="text-align: right;">639</td>
+<td style="text-align: right;">15.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Faulty appliances and leads</td>
+<td style="text-align: right;">12,595</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">323</td>
+<td style="text-align: right;">7.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Careless handling of fire or hot substances</td>
+<td style="text-align: right;">11,645</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">994</td>
+<td style="text-align: right;">23.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chip/ fat pan fires</td>
+<td style="text-align: right;">11,166</td>
+<td style="text-align: right;">10.1</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">2.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Faulty fuel supplies</td>
+<td style="text-align: right;">4,917</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">2.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Playing with fire</td>
+<td style="text-align: right;">1,397</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified cause</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="one-output-per-point" class="level3" data-number="10.2.7"><h3 data-number="10.2.7" class="anchored" data-anchor-id="one-output-per-point">
+<span class="header-section-number">10.2.7</span> One output per point</h3>
+<p>Each table and figure should make one point, and that point should be discussed in the text next to it. If a figure and a table show the same thing, keep the one that suits your reader and delete the other. Extra outputs don’t earn extra credit, they hide your main findings.</p>
+<div class="activity callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Knowledge check: Presenting data
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You have calculated that 63% of fatalities and 56% of casualties were male. What is the best way to present this?</p>
+<div class="cell" data-layout-align="center">
+<div id="radio_VYHPYPLREV" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_VYHPYPLREV" value="x"><span>A table with two rows</span></label><label><input type="radio" autocomplete="off" name="radio_VYHPYPLREV" value="x"><span>A bar plot and a table, so the reader can choose</span></label><label><input type="radio" autocomplete="off" name="radio_VYHPYPLREV" value="answer"><span>A sentence in the text, with the numbers produced by inline code</span></label><label><input type="radio" autocomplete="off" name="radio_VYHPYPLREV" value="x"><span>A bar plot with two bars</span></label>
+</div>
+</div>
+<p>You want to compare how common each cause of fire is among about 4,000 fatalities and 110,000 casualties. What should you plot?</p>
+<div class="cell" data-layout-align="center">
+<div id="radio_GFMKINKPHP" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_GFMKINKPHP" value="answer"><span>The percentage of each cause within each outcome, with the bars side by side</span></label><label><input type="radio" autocomplete="off" name="radio_GFMKINKPHP" value="x"><span>The count of each cause, with a separate colour for each cause</span></label><label><input type="radio" autocomplete="off" name="radio_GFMKINKPHP" value="x"><span>The percentage of each cause out of everyone in the dataset</span></label><label><input type="radio" autocomplete="off" name="radio_GFMKINKPHP" value="x"><span>The count of each cause, stacked by outcome</span></label>
+</div>
+</div>
+</div>
+</div>
+</section></section><section id="sec-code-quality" class="level2" data-number="10.3"><h2 data-number="10.3" class="anchored" data-anchor-id="sec-code-quality">
+<span class="header-section-number">10.3</span> Code quality and commenting</h2>
 <p>Good code is not just code that works, it is code that someone else (or future you) can read and understand. If you come back to a project after six months, or if a colleague needs to check your work, clear and well-commented code will save everyone a lot of time.</p>
-<section id="comments-should-explain-why-not-what" class="level3" data-number="10.2.1"><h3 data-number="10.2.1" class="anchored" data-anchor-id="comments-should-explain-why-not-what">
-<span class="header-section-number">10.2.1</span> Comments should explain “why”, not “what”</h3>
+<section id="comments-should-explain-why-not-what" class="level3" data-number="10.3.1"><h3 data-number="10.3.1" class="anchored" data-anchor-id="comments-should-explain-why-not-what">
+<span class="header-section-number">10.3.1</span> Comments should explain “why”, not “what”</h3>
 <p>Your code comments should give insight into your reasoning, not describe what R is doing. The code itself already tells the reader what it does; what it cannot tell them is why you made a particular decision.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -623,29 +1088,29 @@ Warning
 <div class="callout-body-container callout-body">
 <p><strong>Poor commenting:</strong></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co"># filter the data</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>dat_filtered <span class="ot">&lt;-</span> dat <span class="sc">|&gt;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;=</span> <span class="dv">18</span>) <span class="co"># keep rows where age is 18 or above</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="co"># group by condition and calculate the mean</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>dat_summary <span class="ot">&lt;-</span> dat_filtered <span class="sc">|&gt;</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>  <span class="fu">summarise</span>(<span class="at">mean_score =</span> <span class="fu">mean</span>(score, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.by =</span> condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="co"># filter the data</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>dat_filtered <span class="ot">&lt;-</span> dat <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;=</span> <span class="dv">18</span>) <span class="co"># keep rows where age is 18 or above</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="co"># group by condition and calculate the mean</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a>dat_summary <span class="ot">&lt;-</span> dat_filtered <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a>  <span class="fu">summarise</span>(<span class="at">mean_score =</span> <span class="fu">mean</span>(score, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.by =</span> condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Better commenting:</strong></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="co"># exclude participants under 18 as the survey targeted adults only</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>dat_filtered <span class="ot">&lt;-</span> dat <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;=</span> <span class="dv">18</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a><span class="co"># compare mean scores across conditions, removing 4 missing values</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>dat_summary <span class="ot">&lt;-</span> dat_filtered <span class="sc">|&gt;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>  <span class="fu">summarise</span>(<span class="at">mean_score =</span> <span class="fu">mean</span>(score, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.by =</span> condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="co"># exclude participants under 18 as the survey targeted adults only</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>dat_filtered <span class="ot">&lt;-</span> dat <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;=</span> <span class="dv">18</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a><span class="co"># compare mean scores across conditions, removing 4 missing values</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>dat_summary <span class="ot">&lt;-</span> dat_filtered <span class="sc">|&gt;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>  <span class="fu">summarise</span>(<span class="at">mean_score =</span> <span class="fu">mean</span>(score, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.by =</span> condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 <p>In the poor example, the comments simply restate what the code does. In the better example, the comments explain the rationale, why under-18s were removed, and that there were missing values that needed handling.</p>
-</section><section id="keep-your-code-readable" class="level3" data-number="10.2.2"><h3 data-number="10.2.2" class="anchored" data-anchor-id="keep-your-code-readable">
-<span class="header-section-number">10.2.2</span> Keep your code readable</h3>
+</section><section id="keep-your-code-readable" class="level3" data-number="10.3.2"><h3 data-number="10.3.2" class="anchored" data-anchor-id="keep-your-code-readable">
+<span class="header-section-number">10.3.2</span> Keep your code readable</h3>
 <p>Beyond comments, there are a few simple things you can do to make your code easier to read:</p>
 <ul>
 <li>
@@ -669,17 +1134,17 @@ Warning
 <div class="callout-body-container callout-body">
 <p>Which of the following is the best code comment for the line <code>dat &lt;- dat |&gt; drop_na(score)</code>?</p>
 <div class="cell" data-layout-align="center">
-<div id="radio_VYHPYPLREV" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_VYHPYPLREV" value="x"><span># drop NAs</span></label><label><input type="radio" autocomplete="off" name="radio_VYHPYPLREV" value="x"><span># data cleaning step 3</span></label><label><input type="radio" autocomplete="off" name="radio_VYHPYPLREV" value="answer"><span># remove 6 participants with missing scores (incomplete survey responses)</span></label><label><input type="radio" autocomplete="off" name="radio_VYHPYPLREV" value="x"><span># use drop_na to remove NAs from score</span></label>
+<div id="radio_QFCATBEHDX" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_QFCATBEHDX" value="x"><span># data cleaning step 3</span></label><label><input type="radio" autocomplete="off" name="radio_QFCATBEHDX" value="answer"><span># remove 6 participants with missing scores (incomplete survey responses)</span></label><label><input type="radio" autocomplete="off" name="radio_QFCATBEHDX" value="x"><span># drop NAs</span></label><label><input type="radio" autocomplete="off" name="radio_QFCATBEHDX" value="x"><span># use drop_na to remove NAs from score</span></label>
 </div>
 </div>
 </div>
 </div>
-</section></section><section id="sec-checklist" class="level2" data-number="10.3"><h2 data-number="10.3" class="anchored" data-anchor-id="sec-checklist">
-<span class="header-section-number">10.3</span> Reproducible report checklist</h2>
+</section></section><section id="sec-checklist" class="level2" data-number="10.4"><h2 data-number="10.4" class="anchored" data-anchor-id="sec-checklist">
+<span class="header-section-number">10.4</span> Reproducible report checklist</h2>
 <p>Whenever you produce a report using R and Quarto, it is worth working through a checklist before you consider it finished. Many of these points may seem obvious, but they are the most common sources of errors and broken renders.</p>
-<section id="know-your-data" class="level3" data-number="10.3.1"><h3 data-number="10.3.1" class="anchored" data-anchor-id="know-your-data">
-<span class="header-section-number">10.3.1</span> Know your data</h3>
+<section id="know-your-data" class="level3" data-number="10.4.1"><h3 data-number="10.4.1" class="anchored" data-anchor-id="know-your-data">
+<span class="header-section-number">10.4.1</span> Know your data</h3>
 <p>Before you write a single line of analysis code, make sure you understand the data you are working with.</p>
 <ul class="task-list">
 <li><label><input type="checkbox"><strong>Open and inspect the data</strong> — Use <code>glimpse()</code>, <code><a href="https://rdrr.io/r/utils/head.html">head()</a></code>, or <code><a href="https://rdrr.io/r/utils/View.html">View()</a></code> to look at the structure. How many rows and columns are there? What does each row represent?</label></li>
@@ -687,19 +1152,23 @@ Warning
 <li><label><input type="checkbox"><strong>Check for missing data</strong> — Use e.g., <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> to see which columns have missing values and how many. Decide how you will handle them before you start your analysis, not halfway through.</label></li>
 <li><label><input type="checkbox"><strong>Check for unexpected values</strong> — Are there values that don’t make sense, like negative ages or dates in the future? Use <code>count()</code> on categorical variables to check for typos or inconsistent labels (e.g., “Male”, “male”, “M”).</label></li>
 <li><label><input type="checkbox"><strong>Understand how datasets relate</strong> — If you have multiple data files, identify the common variables that link them. Check whether the key variables match across files (e.g., are there IDs in one file that don’t appear in the other?).</label></li>
-</ul></section><section id="reproducibility" class="level3" data-number="10.3.2"><h3 data-number="10.3.2" class="anchored" data-anchor-id="reproducibility">
-<span class="header-section-number">10.3.2</span> Reproducibility</h3>
+</ul></section><section id="reproducibility" class="level3" data-number="10.4.2"><h3 data-number="10.4.2" class="anchored" data-anchor-id="reproducibility">
+<span class="header-section-number">10.4.2</span> Reproducibility</h3>
 <ul class="task-list">
 <li><label><input type="checkbox"><strong>Restart R and run all chunks in order</strong> — Restart R then <code>Run</code> &gt; <code>Run All</code> (or use the <code>Render</code> button). If you have been running chunks out of order during development, your report may rely on objects that exist in your environment but not in the script. This is the single most common reason reports fail to render.</label></li>
 <li><label><input type="checkbox"><strong>Use relative file paths</strong> — Use paths relative to your project folder (e.g., <code>read_csv("data/myfile.csv")</code>) rather than absolute paths (e.g., <code>read_csv("C:/Users/me/Documents/data/myfile.csv")</code>). Absolute paths will not work on anyone else’s computer.</label></li>
 <li><label><input type="checkbox"><strong>Do not manually edit the data files</strong> — All data cleaning must be done in code. If you have opened the data in Excel and made changes, your report is not reproducible.</label></li>
 <li><label><input type="checkbox"><strong>Load all packages at the top</strong> — Put all your <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> calls in the setup chunk at the start of your document. This makes it immediately clear what your report depends on.</label></li>
-</ul></section><section id="content-and-presentation" class="level3" data-number="10.3.3"><h3 data-number="10.3.3" class="anchored" data-anchor-id="content-and-presentation">
-<span class="header-section-number">10.3.3</span> Content and presentation</h3>
+</ul></section><section id="content-and-presentation" class="level3" data-number="10.4.3"><h3 data-number="10.4.3" class="anchored" data-anchor-id="content-and-presentation">
+<span class="header-section-number">10.4.3</span> Content and presentation</h3>
 <ul class="task-list">
 <li><label><input type="checkbox"><strong>Use inline code for all numbers in the text</strong> — Every number reported in the narrative should be produced using inline R code, not typed out. This ensures that if the data change, the numbers update automatically.</label></li>
 <li><label><input type="checkbox"><strong>Label tables and figures clearly</strong> — Do your tables have informative column names? Do your figures have appropriate axis labels, titles, or captions? Could a reader understand them without reading the code?</label></li>
 <li><label><input type="checkbox"><strong>Control code visibility</strong> — Use <code>echo: false</code> in chunks where the code is not needed in the rendered output. The reader of a report usually wants to see results, not the code that produced them.</label></li>
+<li><label><input type="checkbox"><strong>One output per point</strong> — Does each table and figure make a point that the text discusses? If a table and a figure show the same thing, keep one.</label></li>
+<li><label><input type="checkbox"><strong>Percentages where groups differ in size</strong> — If you are comparing groups of unequal size, have you used percentages, and is the denominator the right one?</label></li>
+<li><label><input type="checkbox"><strong>Readable categories</strong> — Are bars sorted in a sensible order, and have small categories been combined?</label></li>
+<li><label><input type="checkbox"><strong>Colour-blind safe colours</strong> — Have you replaced the default colours with a colour-blind safe palette, and does colour carry information?</label></li>
 <li><label><input type="checkbox"><strong>Check the rendered output</strong> — Open the rendered HTML (or PDF) and read it as a reader would. Does the narrative flow? Are figures and tables appearing where you expect?</label></li>
 </ul>
 <div class="activity callout callout-style-default callout-tip callout-titled">
@@ -714,14 +1183,14 @@ Warning
 <div class="callout-body-container callout-body">
 <p>Why is it important to restart R and run all chunks in order before rendering your report?</p>
 <div class="cell" data-layout-align="center">
-<div id="radio_GFMKINKPHP" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_GFMKINKPHP" value="answer"><span>It checks that your script does not depend on objects that only exist because you ran chunks out of order during development.</span></label><label><input type="radio" autocomplete="off" name="radio_GFMKINKPHP" value="x"><span>It ensures your packages are up to date.</span></label><label><input type="radio" autocomplete="off" name="radio_GFMKINKPHP" value="x"><span>It is faster than rendering the document directly.</span></label><label><input type="radio" autocomplete="off" name="radio_GFMKINKPHP" value="x"><span>It clears the console so the report looks tidy.</span></label>
+<div id="radio_ICNYGLIPCX" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_ICNYGLIPCX" value="x"><span>It clears the console so the report looks tidy.</span></label><label><input type="radio" autocomplete="off" name="radio_ICNYGLIPCX" value="answer"><span>It checks that your script does not depend on objects that only exist because you ran chunks out of order during development.</span></label><label><input type="radio" autocomplete="off" name="radio_ICNYGLIPCX" value="x"><span>It is faster than rendering the document directly.</span></label><label><input type="radio" autocomplete="off" name="radio_ICNYGLIPCX" value="x"><span>It ensures your packages are up to date.</span></label>
 </div>
 </div>
 <p>What is wrong with the following file path in a Quarto report: <code>read_csv("C:/Users/emily/Desktop/ADS/data/survey.csv")</code>?</p>
 <div class="cell" data-layout-align="center">
-<div id="radio_QFCATBEHDX" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_QFCATBEHDX" value="x"><span>The folder name 'ADS' should be in lowercase.</span></label><label><input type="radio" autocomplete="off" name="radio_QFCATBEHDX" value="x"><span>You should use read.csv() instead of read_csv().</span></label><label><input type="radio" autocomplete="off" name="radio_QFCATBEHDX" value="answer"><span>It uses an absolute file path which will not work on another computer, making the report non-reproducible.</span></label><label><input type="radio" autocomplete="off" name="radio_QFCATBEHDX" value="x"><span>The file extension should be .xlsx, not .csv.</span></label>
+<div id="radio_VPXUEQFLCO" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_VPXUEQFLCO" value="x"><span>The folder name 'ADS' should be in lowercase.</span></label><label><input type="radio" autocomplete="off" name="radio_VPXUEQFLCO" value="x"><span>The file extension should be .xlsx, not .csv.</span></label><label><input type="radio" autocomplete="off" name="radio_VPXUEQFLCO" value="x"><span>You should use read.csv() instead of read_csv().</span></label><label><input type="radio" autocomplete="off" name="radio_VPXUEQFLCO" value="answer"><span>It uses an absolute file path which will not work on another computer, making the report non-reproducible.</span></label>
 </div>
 </div>
 <p>True or false: it is acceptable to open your data file in Excel and fix a typo before loading it into R, as long as you note the change in a comment. <select class="webex-select"><option value="blank"></option>
@@ -729,23 +1198,23 @@ Warning
 <option value="answer">FALSE</option></select></p>
 <p>You load a dataset and run <code>count(dat, gender)</code> and see the values “Female”, “female”, “F”, and “Male”. What is the most likely problem?</p>
 <div class="cell" data-layout-align="center">
-<div id="radio_ICNYGLIPCX" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_ICNYGLIPCX" value="x"><span>The data has too many columns.</span></label><label><input type="radio" autocomplete="off" name="radio_ICNYGLIPCX" value="answer"><span>There are inconsistent labels that need to be recoded before analysis.</span></label><label><input type="radio" autocomplete="off" name="radio_ICNYGLIPCX" value="x"><span>The count() function is not appropriate for character variables.</span></label><label><input type="radio" autocomplete="off" name="radio_ICNYGLIPCX" value="x"><span>The gender column should be numeric, not character.</span></label>
+<div id="radio_AIPPKQZTUI" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_AIPPKQZTUI" value="x"><span>The gender column should be numeric, not character.</span></label><label><input type="radio" autocomplete="off" name="radio_AIPPKQZTUI" value="answer"><span>There are inconsistent labels that need to be recoded before analysis.</span></label><label><input type="radio" autocomplete="off" name="radio_AIPPKQZTUI" value="x"><span>The data has too many columns.</span></label><label><input type="radio" autocomplete="off" name="radio_AIPPKQZTUI" value="x"><span>The count() function is not appropriate for character variables.</span></label>
 </div>
 </div>
 <p>Which of the following is the best first step when you receive a new dataset?</p>
 <div class="cell" data-layout-align="center">
-<div id="radio_VPXUEQFLCO" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_VPXUEQFLCO" value="x"><span>Immediately filter out any rows with missing data using drop_na().</span></label><label><input type="radio" autocomplete="off" name="radio_VPXUEQFLCO" value="x"><span>Start writing ggplot code to visualise the main variables.</span></label><label><input type="radio" autocomplete="off" name="radio_VPXUEQFLCO" value="answer"><span>Inspect the structure of the data using functions like glimpse(), summary(), or head() to understand what each variable contains.</span></label><label><input type="radio" autocomplete="off" name="radio_VPXUEQFLCO" value="x"><span>Run a statistical test to check for significant differences.</span></label>
+<div id="radio_AMSUXHYWZK" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_AMSUXHYWZK" value="x"><span>Start writing ggplot code to visualise the main variables.</span></label><label><input type="radio" autocomplete="off" name="radio_AMSUXHYWZK" value="x"><span>Immediately filter out any rows with missing data using drop_na().</span></label><label><input type="radio" autocomplete="off" name="radio_AMSUXHYWZK" value="x"><span>Run a statistical test to check for significant differences.</span></label><label><input type="radio" autocomplete="off" name="radio_AMSUXHYWZK" value="answer"><span>Inspect the structure of the data using functions like glimpse(), summary(), or head() to understand what each variable contains.</span></label>
 </div>
 </div>
 </div>
 </div>
-</section></section><section id="sec-extending" class="level2" data-number="10.4"><h2 data-number="10.4" class="anchored" data-anchor-id="sec-extending">
-<span class="header-section-number">10.4</span> Extending your skills</h2>
+</section></section><section id="sec-extending" class="level2" data-number="10.5"><h2 data-number="10.5" class="anchored" data-anchor-id="sec-extending">
+<span class="header-section-number">10.5</span> Extending your skills</h2>
 <p>This book and course are only intended to get you started with the skills you will need to begin your journey into data skills. Below are some suggestions for where you might go next.</p>
-<section id="more-plots" class="level3" data-number="10.4.1"><h3 data-number="10.4.1" class="anchored" data-anchor-id="more-plots">
-<span class="header-section-number">10.4.1</span> More plots</h3>
+<section id="more-plots" class="level3" data-number="10.5.1"><h3 data-number="10.5.1" class="anchored" data-anchor-id="more-plots">
+<span class="header-section-number">10.5.1</span> More plots</h3>
 <p><a href="app-plots.html" class="quarto-xref"><span>Appendix H</span></a> will introduce you to some more plot styles, like maps and word clouds, and things you can do with plots, such as add annotations.</p>
 <p>Lisa participated in the 2022 30 Day Chart Challenge and ended up collecting all 30 plots in a <a href="https://debruine.github.io/30DCC-2022/">tutorial book</a> with step-by-step explanations of how they created them.</p>
 <div id="fig-munros" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A map of all Munros (mountains 3000ft or higher) in Scotland.  The font is in the visual style of Rennie Mackintosh, a famous Glasgow artist.">
@@ -753,37 +1222,37 @@ Warning
 <img src="images/present/munros.png" class="img-fluid figure-img" alt="A map of all Munros (mountains 3000ft or higher) in Scotland.  The font is in the visual style of Rennie Mackintosh, a famous Glasgow artist.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-munros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10.1: An example map plot with annotations
+Figure&nbsp;10.4: An example map plot with annotations
 </figcaption></figure>
 </div>
-</section><section id="websites-and-presentations-with-quarto" class="level3" data-number="10.4.2"><h3 data-number="10.4.2" class="anchored" data-anchor-id="websites-and-presentations-with-quarto">
-<span class="header-section-number">10.4.2</span> Websites and presentations with Quarto</h3>
+</section><section id="websites-and-presentations-with-quarto" class="level3" data-number="10.5.2"><h3 data-number="10.5.2" class="anchored" data-anchor-id="websites-and-presentations-with-quarto">
+<span class="header-section-number">10.5.2</span> Websites and presentations with Quarto</h3>
 <p>We’ve been concentrating on creating single documents with Quarto, but you can do much more with it, such as create presentations and websites. See the <a href="https://quarto.org/docs/guide/">Quarto guide</a> for a list of everything that it can do.</p>
 <p><a href="app-website.html" class="quarto-xref"><span>Appendix A</span></a> will teach you how to create a simple webpage using <a href="https://psyteachr.github.io/glossary/q#quarto" target="_blank" class="glossary" title="An open-source scientific and technical publishing system.">quarto</a>, link multiple pages, and style your content using <a href="https://psyteachr.github.io/glossary/c#css" target="_blank" class="glossary" title="Cascading Style Sheet: A system for controlling the visual presentation of HTML in web pages.">css</a>.</p>
 <p>You can easily create presentations using revealjs in Quarto. Get started by creating a new Quarto document, pasting in the following, and rendering it.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co">---</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Presentation Title"</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a><span class="an">format:</span><span class="co"> revealjs</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a><span class="co">---</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a><span class="fu">## Slide 1 Title</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a><span class="ss">- </span>Bullet Point 1</span>
-<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a><span class="ss">- </span>Bullet Point 2</span>
-<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a><span class="fu">## Slide 2 Title</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-label="13"></a></span>
-<span id="cb3-14"><a href="#cb3-14" aria-label="14"></a>. . .</span>
-<span id="cb3-15"><a href="#cb3-15" aria-label="15"></a></span>
-<span id="cb3-16"><a href="#cb3-16" aria-label="16"></a><span class="ss">- </span>Bullet Point 1</span>
-<span id="cb3-17"><a href="#cb3-17" aria-label="17"></a></span>
-<span id="cb3-18"><a href="#cb3-18" aria-label="18"></a>. . .</span>
-<span id="cb3-19"><a href="#cb3-19" aria-label="19"></a></span>
-<span id="cb3-20"><a href="#cb3-20" aria-label="20"></a><span class="ss">- </span>Bullet Point 2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="co">---</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Presentation Title"</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a><span class="an">format:</span><span class="co"> revealjs</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a><span class="co">---</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a><span class="fu">## Slide 1 Title</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a><span class="ss">- </span>Bullet Point 1</span>
+<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a><span class="ss">- </span>Bullet Point 2</span>
+<span id="cb9-11"><a href="#cb9-11" aria-label="11"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-label="12"></a><span class="fu">## Slide 2 Title</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-label="13"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-label="14"></a>. . .</span>
+<span id="cb9-15"><a href="#cb9-15" aria-label="15"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-label="16"></a><span class="ss">- </span>Bullet Point 1</span>
+<span id="cb9-17"><a href="#cb9-17" aria-label="17"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-label="18"></a>. . .</span>
+<span id="cb9-19"><a href="#cb9-19" aria-label="19"></a></span>
+<span id="cb9-20"><a href="#cb9-20" aria-label="20"></a><span class="ss">- </span>Bullet Point 2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Check the <a href="https://quarto.org/docs/presentations/revealjs/">revealjs Quarto docs</a> for many more things you can do with presentations.</p>
-</section></section><section id="sec-glossary-next" class="level2" data-number="10.5"><h2 data-number="10.5" class="anchored" data-anchor-id="sec-glossary-next">
-<span class="header-section-number">10.5</span> Glossary</h2>
+</section></section><section id="sec-glossary-next" class="level2" data-number="10.6"><h2 data-number="10.6" class="anchored" data-anchor-id="sec-glossary-next">
+<span class="header-section-number">10.6</span> Glossary</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -804,8 +1273,8 @@ Figure&nbsp;10.1: An example map plot with annotations
 </table>
 </div>
 </div>
-</section><section id="sec-resources-next" class="level2" data-number="10.6"><h2 data-number="10.6" class="anchored" data-anchor-id="sec-resources-next">
-<span class="header-section-number">10.6</span> Further resources</h2>
+</section><section id="sec-resources-next" class="level2" data-number="10.7"><h2 data-number="10.7" class="anchored" data-anchor-id="sec-resources-next">
+<span class="header-section-number">10.7</span> Further resources</h2>
 <ul>
 <li><a href="https://quarto.org/docs/guide/">Quarto guide</a></li>
 <li>
@@ -817,6 +1286,14 @@ Figure&nbsp;10.1: An example map plot with annotations
 </ul>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-crameri2020" class="csl-entry" role="listitem">
+Crameri, F., Shephard, G. E., &amp; Heron, P. J. (2020). The misuse of colour in science communication. <em>Nature Communications</em>, <em>11</em>(1), 5444. <a href="https://doi.org/10.1038/s41467-020-19160-7">https://doi.org/10.1038/s41467-020-19160-7</a>
+</div>
+<div id="ref-franconeri2021science" class="csl-entry" role="listitem">
+Franconeri, S. L., Padilla, L. M., Shah, P., Zacks, J. M., &amp; Hullman, J. (2021). The science of visual data communication: What works. <em>Psychological Science in the Public Interest</em>, <em>22</em>(3), 110–161. <a href="https://doi.org/10.1177/15291006211051956">https://doi.org/10.1177/15291006211051956</a>
+</div>
+</div>
 </section></main><!-- /main --><script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script><script>
 
 /* update total correct if #webex-total_correct exists */
