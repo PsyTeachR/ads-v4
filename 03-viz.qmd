@@ -1445,6 +1445,58 @@ ggplot(simdat, aes(x = score)) +
                      breaks = seq(0, 100, 10))
 ```
 
+### Change over time {#sec-line}
+
+When you want to show how a value changes over time (or over any other ordered variable, like age), use a line graph. A line graph has one value per time point and joins neighbouring points with a line, which makes the trend easy to see.
+
+First we need one value per month. The code below adds a column with the month of each observation and then calculates the mean score for each month. Don't worry about how `summarise()` works yet, you'll learn it in @sec-summary-summarise.
+
+```{r}
+#| label: monthly-scores
+# add a column with the month as a label (Jan, Feb, ...)
+simdat_month <- mutate(simdat, month = month(datetime, label = TRUE))
+
+# calculate the mean score for each month
+monthly_scores <- summarise(simdat_month,
+                            mean_score = mean(score),
+                            .by = month)
+```
+
+The function to create a line graph is `geom_line()`. Try it with `month` on the x-axis.
+
+```{r}
+#| label: fig-line-nogroup
+#| fig-cap: "A line graph with no line."
+#| fig-alt: "An empty plot with month on the x-axis (Jan to Dec) and mean_score on the y-axis (about 44 to 55). The axes and gridlines are drawn but there is no line and there are no points."
+ggplot(monthly_scores, aes(x = month, y = mean_score)) +
+  geom_line()
+```
+
+The plot is empty and R gives you a message asking "Do you need to adjust the group aesthetic?". This happens whenever the x-axis is made of categories or text rather than numbers. `ggplot()` treats each category as a separate group, and it can't draw a line through a group with only one point. To fix it, tell `ggplot()` that all of the points belong to the same line by adding `group = 1` to the mapping.
+
+```{r}
+#| label: fig-line
+#| fig-cap: "Mean score by month."
+#| fig-alt: "A line graph with Month on the x-axis (Jan to Dec) and Mean score on the y-axis (about 44 to 55). A single black line rises fairly steadily from about 44 in January to about 55 in December, with a small dip from 52 in August to 51.5 in September."
+ggplot(monthly_scores, aes(x = month, y = mean_score, group = 1)) +
+  geom_line() +
+  labs(x = "Month", y = "Mean score")
+```
+
+If your x-axis is a number or a date, you don't need `group = 1`. You'll see an example in @sec-tidy, where years stored as text are converted to numbers before plotting.
+
+::: {.callout-warning}
+Only join points with a line when the x-axis has a meaningful order, like time or age. If the x-axis is a set of categories, like regions, use a bar or column plot. A line between categories suggests a trend that would change completely if you reordered them.
+:::
+
+::: {.callout-tip .activity}
+Add `geom_point()` as a second layer so that each monthly mean is marked on the line.
+
+Test your understanding:
+
+* Which of these x-axes is suitable for a line graph? `r mcq(c("region", "type of crime", answer = "financial year", "council area"))`
+:::
+
 ::: {.callout-note}
 ## More plots styles
 
