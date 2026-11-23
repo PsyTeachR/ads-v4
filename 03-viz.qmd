@@ -1574,9 +1574,11 @@ personality <- read_csv("https://psyteachr.github.io/ads-v4/data/personality_sco
 
 8. Write a short summary that interprets the data shown in the plots - it's not enough just to present visualisations, effective reports will also help the reader understand the conclusions they should draw from the plots you've presented. Organise your report so that the plots are shown **after** the text summary.
 
-9. Edit the YAML header of your quarto document so that your rendered report does not show any code, messages, or warnings.
+9. **One sentence of insight.** Pick one of your plots. A *description* states what the plot shows: "scores on Agreeableness are clustered between 3 and 4". An *insight* says why that matters, what is surprising about it, or what it suggests: "the spread of Openness scores is twice that of Agreeableness, so any difference between groups on Openness will be harder to detect". Together, write one sentence of insight about your plot (not a description) and add it to your summary in bold so your tutor can find it. You will be asked for an original insight in the Full Report, so this is practice.
 
-10. Pick one plot above and make a new version. Adjust the visual aesthetics to make it look as bad and as difficult to read as possible. Save the plot as a PNG image then post this plot to the week 3 thread on Teams and explain why it is so bad. Include the code in your post. 
+10. Edit the YAML header of your quarto document so that your rendered report does not show any code, messages, or warnings.
+
+11. Pick one plot above and make a new version. Adjust the visual aesthetics to make it look as bad and as difficult to read as possible. Save the plot as a PNG image then post this plot to the week 3 thread on Teams and explain why it is so bad. Include the code in your post. 
 
 :::
 
