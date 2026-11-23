@@ -475,6 +475,18 @@ ggplot(pip, aes(x = gini, y = welfare_mean)) +
                      minor_breaks = seq(from = 0, to = 100, by = 5))
 ```
 
+::: {.callout-note}
+## Large numbers
+
+When the numbers on an axis are very large, R will sometimes show them in scientific notation (e.g., `5e+05` rather than 500,000), which most readers find hard to read. The `labels` argument of the `scale_` functions controls how the numbers are displayed. `label_comma()` from the <pkg>scales</pkg> package, which is installed with the tidyverse, writes the numbers out in full with commas.
+
+```{r}
+#| label: label-comma
+#| eval: false
+scale_y_continuous(labels = scales::label_comma())
+```
+:::
+
 ### Axis limits
 
 If you want to change the minimum and maximum values on an axis, use the `coord_cartesian()` function. Many plots make more sense if the minimum and maximum values represent the range of possible values, even if those values aren't present in the data. Here, we will set the y-axis for `welfare_mean` to range between 0 and 100, which includes all of the values in the data.
