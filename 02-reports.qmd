@@ -1016,7 +1016,7 @@ tibble::tribble(
 
 9. Render this document to html ([@sec-render]).
 
-10. Once you're done, zip up your entire project folder and share it on Teams under the week 2 exercise post. Try downloading someone else's project and rendering their qmd file.
+10. Once you're done, zip up your entire project folder and share it in the week 2 thread on the Moodle course forum. Try downloading someone else's project and rendering their qmd file.
 
 :::
 

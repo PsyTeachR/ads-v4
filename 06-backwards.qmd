@@ -32,7 +32,7 @@ Most of what you need to do generate this report will have been covered at least
 
 ## Support
 
-This assessment will require you to use the skills you have learned from Chapter 1 (Intro to R and R Studio) up to and including Chapter 5 (Data Relations) of the Applied Data Skills workbook. You can also ask for help on Teams, although because this is a summative activity, the help we give will be constrained.
+This assessment will require you to use the skills you have learned from Chapter 1 (Intro to R and R Studio) up to and including Chapter 5 (Data Relations) of the Applied Data Skills workbook. You can also ask for help on the Moodle course forum, although because this is a summative activity, the help we give will be constrained.
 
 Google and Stack Overflow will help you a lot. Remember to include the names of packages and functions to help ensure the results are closer to what you're trying to do.
 
@@ -43,7 +43,7 @@ Google and Stack Overflow will help you a lot. Remember to include the names of 
 
 A few hints to help you on your way:
 
-- You have no other work to do this week for ADS aside from AITutoR - this replaces the workshops, reading, AND quizzes so expect to spend quite a few hours on the report. It won't be something you're likely to do in one sitting. 
+- Aside from AITutoR and the weekly quiz, you have no other work to do this week for ADS - this replaces the workshops and reading so expect to spend quite a few hours on the report. It won't be something you're likely to do in one sitting. 
 -   Your first step should be to open the data files and figure out what each variable is and whether there are any common variables across the datasets, you may need to rename some of them.
 - For one of the datasets, we're going to give you a few lines of code to load in the data as it needs a little bit of wrangling we haven't yet taught you.
 
@@ -69,10 +69,10 @@ uv202 <- read_csv("data/UV202 - National Identity.csv",
 
 ## Why am I being assessed like this?
 
-This report serves as a practice for the full report (check Moodle for the deadline). The backwards engineering report gives you the intended output so that you can focus on your coding skills, rather than deciding how to summarise and present the data. You will need to make these decisions yourself for the full report.
+This report serves as a practice for the Full Report (check Moodle for the deadline). The backwards engineering report gives you the intended output so that you can focus on your coding skills, rather than deciding how to summarise and present the data. You will need to make these decisions yourself for the Full Report.
 
 The peer review exercise will support you to evaluate code. It will provide a useful demonstration of how there are always mulitple approaches to the same problem and reading other people's code will reinforce why reproducibility and clear comments are useful.
 
 The mark for participation and attendance component rewards consistent engagement with the course. Programming is not a skill that can be developed through cramming, it requires steady practice and we want to reward those of you who engage in this way.
 
-Whilst most of the skills required for this report have been explicitly taught, there are minor bits of the coding that will require you to look up solutions independently. This will be good practice for the final report and for applying your coding skills to new and novel problems. 
+Whilst most of the skills required for this report have been explicitly taught, there are minor bits of the coding that will require you to look up solutions independently. This will be good practice for the Full Report and for applying your coding skills to new and novel problems. 

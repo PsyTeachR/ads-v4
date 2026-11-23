@@ -1569,7 +1569,7 @@ personality <- read_csv("https://psyteachr.github.io/ads-v4/data/personality_sco
 6. Create a visualisation with an appropriate plot style for each question below:
 
 * What does the distribution of scores look like for Agreeableness (`Ag`)?
-* Are Extraversion (`Ex`) and Openness (`Op`) correlated?
+* Is there a relationship between Extraversion (`Ex`) and Openness (`Op`)?
 
 7. Duplicate the code for your first plot and create the same for each of the five personality factors. Combine these 5 plots into a single figure.
 
@@ -1579,7 +1579,7 @@ personality <- read_csv("https://psyteachr.github.io/ads-v4/data/personality_sco
 
 10. Edit the YAML header of your quarto document so that your rendered report does not show any code, messages, or warnings.
 
-11. Pick one plot above and make a new version. Adjust the visual aesthetics to make it look as bad and as difficult to read as possible. Save the plot as a PNG image then post this plot to the week 3 thread on Teams and explain why it is so bad. Include the code in your post. 
+11. Pick one plot above and make a new version. Adjust the visual aesthetics to make it look as bad and as difficult to read as possible. Save the plot as a PNG image then post this plot to the week 3 thread on the Moodle course forum and explain why it is so bad. Include the code in your post. 
 
 :::
 
