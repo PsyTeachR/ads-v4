@@ -25,13 +25,14 @@ library(patchwork) # for multi-part plots
     * stats:: `rnorm()`, `runif()`
 * tidyverse (you can use all these with `library(tidyverse)`)
     * readr:: `readr::read_csv()`
-    * dplyr:: `dplyr::count()`, `dplyr::if_else()`, `dplyr::mutate()`
-    * ggplot2:: `aes()`, `coord_cartesian()`, `element_blank()`, `facet_wrap()`, `geom_bar()`, `geom_boxplot()`, `geom_col()`, `geom_area()`, `geom_freqpoly()`, `geom_histogram()`, `geom_jitter()`, `geom_point()`, `geom_smooth()`, `geom_violin()`, `ggplot()`, `ggsave()`, `ggtitle()`, `guides()`, `labs()`, `scale_fill_manual()`, `scale_x_continuous()`, `scale_x_discrete()`, `scale_y_continuous()`, `stat_summary()`, `theme()`, `theme_bw()`, `theme_light()`, `theme_minimal()`, `theme_set()`
-    * forcats:: `fct_reorder()`
+    * dplyr:: `dplyr::count()`, `dplyr::if_else()`, `dplyr::mutate()`, `dplyr::summarise()`
+    * ggplot2:: `aes()`, `coord_cartesian()`, `element_blank()`, `facet_wrap()`, `geom_bar()`, `geom_boxplot()`, `geom_col()`, `geom_area()`, `geom_freqpoly()`, `geom_histogram()`, `geom_jitter()`, `geom_line()`, `geom_point()`, `geom_smooth()`, `geom_violin()`, `ggplot()`, `ggsave()`, `ggtitle()`, `guides()`, `labs()`, `scale_fill_manual()`, `scale_x_continuous()`, `scale_x_discrete()`, `scale_y_continuous()`, `stat_summary()`, `theme()`, `theme_bw()`, `theme_light()`, `theme_minimal()`, `theme_set()`
+    * forcats:: `fct_lump_n()`, `fct_reorder()`
     * lubridate:: `month()`
     * tibble:: `tibble()`
 * other (you need to load each package to use these)
-    * patchwork:: `patchwork::plot_layout()` 
+    * patchwork:: `patchwork::plot_layout()`
+    * scales:: `scales::label_comma()`
 
 
 ## Set-up {#sec-setup-viz -}
