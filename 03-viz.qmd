@@ -775,6 +775,42 @@ ggplot(count_data, aes(x = fct_reorder(region_code, # variable to reorder
   labs(x = "Region")
 ```
 
+#### Lumping categories
+
+When you have lots of categories, a plot can quickly get crowded. The function `fct_lump_n()` keeps the `n` most common categories and combines all the rest into one category called "Other".
+
+```{r}
+#| label: fig-lump
+#| fig-cap: "Bar plot showing the four most common regions, with the rest combined into Other."
+#| fig-alt: "A bar plot with Region on the x-axis with 5 categories and count on the y-axis, ranging from 0 to 30. The x-axis labels are: ECA, LAC, OHI, SSA, Other. The bars are 21, 11, 27, 10 and 14 high, so Other, which combines the three smallest regions, is the third tallest bar."
+ggplot(pip, aes(x = fct_lump_n(region_code, # variable to lump
+                               n = 4))) +   # number of categories to keep
+  geom_bar() +
+  labs(x = "Region")
+```
+
+If your data have already been counted, like `count_data`, you need to tell `fct_lump_n()` which column holds the counts using the `w` (weight) argument. Otherwise it counts the rows, and because each region only has one row, it can't tell which regions are most common.
+
+```{r}
+#| label: fig-lump-col
+#| fig-cap: "Column plot of pre-counted data, with the four most common regions kept and the rest combined into Other."
+#| fig-alt: "A column plot identical to the bar plot above, except the y-axis label is n and not count. It has Region on the x-axis with 5 categories (ECA, LAC, OHI, SSA, Other) and n on the y-axis, ranging from 0 to 30. The bars are 21, 11, 27, 10 and 14 high."
+ggplot(count_data, aes(x = fct_lump_n(region_code, n = 4, w = n),
+                       y = n)) +
+  geom_col() +
+  labs(x = "Region")
+```
+
+::: {.callout-warning}
+If two or more categories are tied for the last place, `fct_lump_n()` keeps all of them, so you can end up with more than `n` categories. Always check your plot has the number of bars you expected.
+
+If your data already contain a category called "Other", the lumped categories will be merged with it. Use the `other_level` argument to give the lumped category a different name.
+:::
+
+::: {.callout-tip .activity}
+Use the argument `other_level` to change the label "Other" to "Other regions".
+:::
+
 #### Two categorical variables
 
 If you want to count the combinations of two `r glossary("categorical")` variables, map the second variable to `fill`. The `pip` data doesn't have a second categorical variable, so let's make one: we'll label countries with a Gini index above 0.4 as having "High" inequality, and the rest as "Low". The `mutate()` function adds a new column to a table; you'll learn much more about it in @sec-wrangle.
