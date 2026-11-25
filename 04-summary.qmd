@@ -484,7 +484,7 @@ You may get the following message when using `summarise()` after `group_by()`.
 This message reminds you that the output of `summarise()` can still be grouped (it may do different things depending on how it's used). You can set the argument `.groups` to "drop", "drop_last", "keep", or "rowwise" (see the help for `?summarise`), but it's good practice to explicitly use `ungroup()` when you're done working by groups, regardless. 
 :::
 
-Grouping is easy to miss because it's hidden: a grouped table looks just like any other table when you view it. You can check with the `str()` function, which shows the structure of an object. Here, the first line says `gropd_df` (a grouped data frame) and the `groups` attribute at the bottom shows that the table is still grouped by `delivery`, even after `summarise()`. This is why you need `ungroup()`.
+Grouping is easy to miss because it's hidden: a grouped table looks just like any other table when you view it. You can check with the `str()` function, which shows the structure of an object.
 
 ```{r}
 #| label: grouped-str
@@ -495,6 +495,24 @@ births_grouped <- births |>
 
 str(births_grouped)
 ```
+
+The output is long, but there are only two places you need to look:
+
+* The **first line** starts with `gropd_df` and includes `grouped_df` in the brackets. Both mean "grouped data frame".
+* The line that starts **`- attr(*, "groups")`**, just after the list of columns. The line underneath it, `..$ delivery`, names the variable that the table is still grouped by, even after `summarise()`.
+
+You can ignore everything after that; the lines of numbers just list which rows belong to each group.
+
+Compare this to the same table after `ungroup()`. The first line now starts with `tibble`, and there is no `groups` line at all.
+
+```{r}
+#| label: ungrouped-str
+births_grouped |>
+  ungroup() |>
+  str()
+```
+
+If you see `gropd_df` and a `groups` line when you weren't expecting them, you need `ungroup()`.
 
 ::: {.callout-tip .activity}
 
@@ -630,7 +648,7 @@ If you’re enrolled on PSYCH1012 Applied Data Skills, do not do these exercises
 
 - The Navigator reviews in real time, thinks ahead, checks naming, design, and help pages, and catches mistakes and typos.
 
-For the final step in this chapter, we will create a report of data visualisations. You may need to refer back to @sec-reports) to help you complete these exercises. We'd also recommend you `r glossary("render")` at every step so that you can see how your output changes.
+For the final step in this chapter, we will create a report of data summaries. You may need to refer back to @sec-reports to help you complete these exercises. We'd also recommend you `r glossary("render")` at every step so that you can see how your output changes.
 
 ::: {.callout-tip .activity}
 

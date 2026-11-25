@@ -257,7 +257,15 @@ scores |>
   mutate(total = sum(q1, q2, q3))
 ```
 
-With a few columns you could write `q1 + q2 + q3`, but with lots of columns it's much easier to make the data long, with one row per person per question, and then use `summarise()` with `.by = id`. You'll learn how to make data long in the next section. (There are also functions for working row by row, `rowwise()` and `c_across()`, if you want to look them up.)
+To get each person's total, add the columns together with `+`. This works row by row, so each person gets their own total.
+
+```{r}
+#| label: sum-wide-plus
+scores |>
+  mutate(total = q1 + q2 + q3)
+```
+
+This is fine with a few columns, but with lots of columns it's much easier to make the data long, with one row per person per question, and then use `summarise()` with `.by = id`. You'll learn how to make data long in the next section. (There are also functions for working row by row, `rowwise()` and `c_across()`, if you want to look them up.)
 :::
 
 ### Wide to long

@@ -60,7 +60,11 @@ library(patchwork) # for multi-part plots
 
 If you get the message `Error in library(x) : there is no package called ‘x’`, please refer to @sec-install-package.
 
+::: {.callout-tip}
+## Keep notes as you go
+
 We'd recommend making a new code chunk for each different activity, and using the white space to make notes on any errors you make, things you find interesting, or questions you'd like to ask the course team.
+:::
 
 
 ## Building plots {#sec-plots}
@@ -1533,7 +1537,7 @@ If you’re enrolled on PSYCH1012 Applied Data Skills, do not do these exercises
 
 - The Navigator reviews in real time, thinks ahead, checks naming, design, and help pages, and catches mistakes and typos.
 
-For the final step in this chapter, we will create a report of data visualisations. You may need to refer back to @sec-reports) to help you complete these exercises. We'd also recommend you `r glossary("render")` at every step so that you can see how your output changes.
+For the final step in this chapter, we will create a report of data visualisations. You may need to refer back to @sec-reports to help you complete these exercises. We'd also recommend you `r glossary("render")` at every step so that you can see how your output changes.
 
 ::: {.callout-tip .activity}
 
