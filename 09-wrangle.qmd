@@ -888,12 +888,138 @@ Missing data can be quite difficult to deal with depending on how it is represen
 
 If you are enrolled on PSYCH1012 Applied Data Skills, do not do these exercises until the Tuesday workshop.
 
+### Fix the outputs
+
+Every chunk of code in this exercise runs without error and every output is technically correct. All of them are also bad: each one makes at least one of the mistakes that cost marks on the presentation criterion in last year's Full Reports. In yesterday's workshop we covered what those mistakes are. Today you fix them. The examples are different from the ones on yesterday's slides: the same principles apply, but not always in the same way, so think about what each reader needs rather than copying yesterday's code.
+
+The data are the two fire datasets from last year's Full Report, combined into one file. Each row is one person harmed in a fire attended by a Fire and Rescue Service in England between 2010/11 and 2024/25, with an `outcome` column recording whether they were a casualty or a fatality.
+
+Most of what you need is in the book chapters so far and in yesterday's slides, but not all of it. Some of the fixes use functions we haven't taught, so you will need to look them up: try the help pages, the ggplot2 cheat sheet or a search. This is deliberate. You will have to do the same in the Full Report. Do not use AI for your first attempt: the point is to train your own eye. Once you have fixed an output, you can ask an AI whether it would have fixed it in the same way, and decide whose fix is better.
+
 ::: {.callout-tip .activity}
+
+There are no solutions provided for the pair programming activities.
+
+1. Decide who is going to start as the Driver and Navigator.
+
+2. Open RStudio, ensure the environment is clear, and restart R.
+
+3. Create a new quarto document and save it as `ads-week9-fix-outputs.qmd`.
+
+4. Download a copy of [fire_harm.csv](data/fire_harm.csv){download} into your data folder. It is a large file (about 15 MB, with 114,627 rows), so it may take a moment.
+
+5. In the set-up code chunk, load the <pkg>tidyverse</pkg> and the data.
+
+```{r}
+#| label: fix-outputs-setup
+#| message: false
+library(tidyverse)
+
+fire <- read_csv("data/fire_harm.csv")
+```
+
+6. Copy the code for each output below into its own code chunk. Then, for each output:
+
+    * **Navigator**: before anyone touches the code, say what is wrong with the output and why a reader who has not seen the code would struggle with it. There is at least one problem in each; most have three or four.
+    * **Driver**: fix it in code. Render after each change so you can see the effect.
+    * **Both**: agree a title that states the finding, not the axes.
+    * Swap roles and move to the next output.
+
+#### Output 1: smoke alarms
+
+```{r}
+#| label: fig-alarm
+#| fig-cap: "Output 1: fix this plot."
+#| fig-alt: "A deliberately poor stacked bar plot with ALARM_SYSTEM on the x-axis and count on the y-axis, from 0 to about 47,000, filled by outcome in the default red (Casualty) and teal (Fatality). There are four bars in alphabetical order: Alarm Absent (about 38,000), Alarm Present and raised the alarm (about 47,000), Alarm Present but did not operate (about 16,000) and Alarm Present but did not raise alarm (about 13,500). The x-axis labels overlap each other, and the Fatality section at the bottom of each bar is so thin that it is almost impossible to compare across bars."
+ggplot(fire, aes(x = ALARM_SYSTEM, fill = outcome)) +
+  geom_bar()
+```
+
+**Fix it.** The reader wants to know whether people harmed in a fire were more likely to die when there was no working alarm.
+
+#### Output 2: age and the risk of dying
+
+```{r}
+#| label: fig-age-risk
+#| fig-cap: "Output 2: fix this plot."
+#| fig-alt: "A deliberately poor column plot with 20 bars, one per age band, with an x-axis titled fct_reorder(VICTIM_AGE, prop) and a y-axis titled prop, from 0 to about 0.08. The bars are sorted from shortest to tallest, not in age order, so 'Aged 20 to 24' is first at about 0.013 and 'Aged 75 to 79' is last at about 0.081, with 'Age Not Known' fifth. Each bar is a different rainbow colour, repeated in a 20-item legend that takes up the right of the plot, and the x-axis labels overlap so much that they cannot be read."
+fire |>
+  count(VICTIM_AGE, outcome) |>
+  group_by(VICTIM_AGE) |>
+  mutate(prop = n / sum(n)) |>
+  filter(outcome == "Fatality") |>
+  ggplot(aes(x = fct_reorder(VICTIM_AGE, prop), y = prop, fill = VICTIM_AGE)) +
+  geom_col()
+```
+
+**Fix it.** The reader wants to know how the risk of dying changes with age. Decide what to do with "Age Not Known" and "ERROR", and write one sentence under the plot that says what you did and how many people it affected.
+
+Tip: R sorts text alphabetically, so "Aged 5 to 9" ends up between "Aged 45 to 49" and "Aged 50 to 54". If you need the bands in age order, `fct_reorder(VICTIM_AGE, parse_number(VICTIM_AGE))` sorts them by the first number in each label.
+
+#### Output 3: deliberate fires over time
+
+```{r}
+#| label: fig-deliberate-time
+#| fig-cap: "Output 3: fix this plot."
+#| fig-alt: "A deliberately poor stacked bar plot with FINANCIAL_YEAR on the x-axis (15 years from 2010/11 to 2024/25) and count on the y-axis, from 0 to 10,000, filled by ACCIDENTAL_OR_DELIBERATE in the default red (Recorded as Accidental) and teal (Recorded as Deliberate). The total height of the bars falls from about 9,700 in 2010/11 to about 6,700 in 2024/25. The deliberate section at the bottom of each bar is between about 900 and 1,500, but because the totals change it is hard to tell whether its share has changed. The x-axis labels overlap."
+ggplot(fire, aes(x = FINANCIAL_YEAR, fill = ACCIDENTAL_OR_DELIBERATE)) +
+  geom_bar()
+```
+
+**Fix it.** The reader wants to know whether the share of people harmed in deliberate fires has changed between 2010/11 and 2024/25.
+
+#### Output 4: where fires are most deadly
+
+```{r}
+#| label: tbl-location-risk
+#| tbl-cap: "Output 4: fix this table."
+fire |>
+  count(FIRE_START_LOCATION, outcome) |>
+  group_by(FIRE_START_LOCATION) |>
+  mutate(prop = n / sum(n)) |>
+  filter(outcome == "Fatality") |>
+  knitr::kable()
+```
+
+**Fix it.** The reader wants to know where a fire starting is most likely to kill the person it harms. Give them enough information to judge how much to trust each percentage. Read every location name in the output carefully before you start, and count the rows: is every location in the data in the table?
+
+Tip: `summarise(people = n(), deaths = sum(outcome == "Fatality"))` gives you the number of people harmed and the number who died in each group.
+
+#### Output 5: fire deaths each year
+
+```{r}
+#| label: fig-deaths
+#| fig-cap: "Output 5: fix this plot and table."
+#| fig-alt: "A deliberately poor bar plot of the number of fatalities with FINANCIAL_YEAR on the x-axis (15 years from 2010/11 to 2024/25) and count on the y-axis, from 0 to about 340. Each bar is a different rainbow colour, repeated in a 15-item legend on the right. The counts fall from 334 in 2010/11 to 264 in 2014/15, peak at 338 in 2017/18, and are between about 235 and 270 from 2018/19 onwards. The x-axis labels overlap."
+fire |>
+  filter(outcome == "Fatality") |>
+  ggplot(aes(x = FINANCIAL_YEAR, fill = FINANCIAL_YEAR)) +
+  geom_bar()
+```
+
+```{r}
+#| label: tbl-deaths
+#| tbl-cap: "Output 5: the same information as a table."
+fire |>
+  filter(outcome == "Fatality") |>
+  count(FINANCIAL_YEAR) |>
+  knitr::kable()
+```
+
+**Fix it.** This section shows the same information twice. The reader wants to know whether the number of people killed in fires has fallen. Decide whether this finding needs a figure, a table, or a sentence, and why.
+
+:::
+
+### Extra practice: wrangling
+
+::: {.callout-tip .activity}
+
+**This exercise is extra practice and we won't work through it in class. It pulls together everything in this chapter, so it will be worth doing at home on your own (or you could work through it as a pair after class, that would be great).**
 
 Scenario: Michael has decided that Dunder Mifflin needs an “SDG progress dashboard” for a corporate visit. Dwight has volunteered you to build it, using publicly available data.
 
 
-1. Decide who is going to start as the Driver and Navigator. Remember to switch every so often. The Navigator will find it helpful to have a copy of these instructions open and read the next step to the Driver.
+1. If you are working as a pair, decide who is going to start as the Driver and Navigator. Remember to switch every so often. The Navigator will find it helpful to have a copy of these instructions open and read the next step to the Driver.
 
 2. Open RStudio, ensure the environment is clear, and restart R.
 
@@ -919,7 +1045,7 @@ co2_pc <- read_csv("https://ourworldindata.org/grapher/co-emissions-per-capita.c
 
 5. Use your method of choice to inspect each dataset (`glimpse()`, `summary()`, `str()`), and confirm the column names and types.
 
-### Task 1
+#### Task 1
 
 Goal: combine the three indicators into one long (“tidy”) dataset with a consistent structure.
 
@@ -952,7 +1078,7 @@ Checkpoint:
 * `glimpse(sdg_long)` shows exactly five columns.
 * `count(sdg_long, indicator)` returns three rows (one per indicator).
 
-### Task 2
+#### Task 2
 
 Dwight has chosen a shortlist of “strategic markets”:
 
@@ -971,7 +1097,7 @@ Checkpoint 2:
 * `count(sdg_focus, entity)` returns five rows.
 * The earliest year in `sdg_focus` is 2000 (or later).
 
-### Task 3
+#### Task 3
 
 Michael only cares about “the latest number” for each indicator and country.
 
@@ -999,7 +1125,7 @@ Two common approaches:
 
 `r unhide()`
 
-### Task 4
+#### Task 4
 
 Michael wants a single table with one row per country and one column per indicator.
 
@@ -1023,7 +1149,7 @@ Checkpoint 4 (swap roles):
 * `sdg_dashboard` has 5 rows and 4 columns.
 * The indicator columns are numeric.
 
-### Task 5
+#### Task 5
 Dwight wants “a ranking” to show who is doing best.
 
 16. Create two ranked tables:
