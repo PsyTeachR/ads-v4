@@ -44,10 +44,6 @@ This book accompanies a 10-week course, covering one chapter per week. Each chap
 
 Learning data skills is kind of like having a gym membership - you'll be given state-of-the-art equipment to use and instructions for how to use them, but your data skills won't get any stronger unless you practice.
 
-::: {.small_left}
-<img src="images/memes/forgetting.jpg" alt="top text: Not sure if I have a bad memory; photo: Fry from Futurama squinting; bottom text: Or a bad memory"/>
-:::
-
 Data skills do not require you to memorise lots of code. You will be introduced to many different functions, but the main skill to learn is how to efficiently find the information you need. This will require getting used to the structure of help files and [cheat sheets](https://www.rstudio.com/resources/cheatsheets/){target="_blank"}, learning how to Goggle your problem and choose a helpful solution, and learning how to read error messages.
 
 ::: {.small_right}

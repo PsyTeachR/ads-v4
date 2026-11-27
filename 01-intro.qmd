@@ -4,6 +4,8 @@
 
 ## Intended Learning Outcomes {#sec-ilo-intro - .ilo}
 
+*These checklists are to help you keep track of your progress in the chapter, but be aware that they will not save between sessions*
+
 - [ ] Install R and RStudio 
 - [ ] Install add-on packages
 - [ ] Get help for packages and functions
@@ -48,7 +50,7 @@ When you installed R, that gave your computer the ability to process the R progr
 Launch <img src="images/intro/rstudio_icon.png" style="height: 2em; vertical-align: middle;" alt="RStudio.app" />, not <img src="images/intro/new_R_logo.png" style="height: 2em; vertical-align: middle;" alt="R.app" />.
 :::
 
-RStudio is an Integrated Development Environment (`r glossary("IDE")`). Think of it as using a plain text editor like NotePad to write a book versus using a word processor like Microsoft Word. You could do it, but it would be much harder without things like spell-checking and formatting and you wouldn't be able to use some of the advanced features that Word has developed. In a similar way, you can use R without R Studio but we wouldn't recommend it. (You can use your favourite IDE, like VSCode, but the examples in this book will all be shown in RStudio.) RStudio serves as a text editor, file manager, spreadsheet viewer, and more. The key thing to remember is that although you will do all of your work using RStudio for this course, you are actually using two pieces of software, which means that from time to time, both of them may have separate updates.
+RStudio is an Integrated Development Environment (`r glossary("IDE")`). Think of it as using a plain text editor like NotePad to write a book versus using a word processor like Microsoft Word. You could do it, but it would be much harder without things like spell-checking and formatting and you wouldn't be able to use some of the advanced features that Word has developed. In a similar way, you can use R without R Studio but we wouldn't recommend it. (If you are e.g., a Computing Science student, you can use your favourite IDE, like VSCode, but the examples in this book will all be shown in RStudio.) RStudio serves as a text editor, file manager, spreadsheet viewer, and more. The key thing to remember is that although you will do all of your work using RStudio for this course, you are actually using two pieces of software, which means that from time to time, both of them may have separate updates.
 
 RStudio is arranged with four window `r glossary("panes")`.
 
@@ -66,7 +68,7 @@ You can change the location of panes and what tabs are shown in each pane under 
 
 ### Reproducibility {#sec-intro-reproducibility}
 
-In this class, you will be learning how to make reproducible reports. This involves writing scripts that transform data, create summaries and visualisations, and embed them in a report in a way that always gives you the same results.
+In this course, you will be learning how to make reproducible reports. This involves writing scripts that transform data, create summaries and visualisations, and embed them in a report in a way that always gives you the same results.
 
 When you do things reproducibly, others (and future you) can understand and check your work. You can also reuse your work more easily. For example, if you need to create a report every month with the social media analytics for your company, a reproducible report allows you to download a new month's data and create the report within seconds. It might take a little longer to set up the report in the first instance with reproducible methods, but the time it saves you in the long run is invaluable.
 
@@ -469,9 +471,9 @@ Add the following code to your script then run it, but change the values of `nam
 #| label: objects
 #| code-summary: "Run in the console"
 name <- "Emily"
-age <- 40
+age <- 41
 today <- Sys.Date()
-halloween <- as.Date("2026-10-31")
+halloween <- as.Date("2027-10-31")
 ```
 :::
 
@@ -504,7 +506,7 @@ how_long <- halloween - today
 
 ## Getting help {#sec-help}
 
-You will feel like you need a *lot* of help when you're starting to learn. This won't really go away; it's impossible to memorise everything. The goal is to learn enough about the structure of R that you can look things up quickly. This is why we'll introduce specialised jargon in the glossary for each chapter; it's easier to google "convert `r glossary("character")` to `r glossary("numeric")` in R" than "make numbers in quotes be actual numbers not words". In addition to the function help described above, here's some additional resources you should use often.
+You will feel like you need a *lot* of help when you're starting to learn. This won't really go away; it's impossible to memorise everything. The goal is to learn enough about the structure of R that you can look things up quickly. This is why we'll introduce specialised jargon in the glossary for each chapter; it's easier to google "convert `r glossary("character")` to `r glossary("numeric")` in R" than "make numbers in quotes be actual numbers not words". Even if you use AI for help, the more specific and technical you can be in your terminology, the higher chance it will give you a useful and accurate response. In addition to the function help described above, here's some additional resources you should use often.
 
 ### Package reference manuals
 
@@ -525,7 +527,7 @@ Generative AI platforms have exploded in popularity, particularly when it comes 
 
 While generative AI can be a very helpful tool to support coding, we ask you not to rely on it too heavily while you are building the essential skills for coding. The exercises are meant to build your mental models for understanding data. If you don't have a good understanding of how data is structured, you cannot evaluate if AI suggestions are correct, contain subtle errors, or are wildly off base.
 
-Coming back to the exercise analogy, while a forklift can lift heavy weights easier and faster than you can, it doesn't help your sporting performance if you get a forklift to lift weights at the gym for you. The same is true for AI and coding. The exercises we ask you to do are relatively simple for AI to solve, but it's important for you to be able to fluently solve them so that you have the necessary "fitness" to do more complex tasks.
+Coming back to the exercise analogy, while a forklift can lift heavy weights easier and faster than you can, it doesn't help you build muscle if you get a forklift to lift weights at the gym for you. The same is true for AI and coding. The exercises we ask you to do are relatively simple for AI to solve, but it's important for you to be able to fluently solve them so that you have the necessary "fitness" to do more complex tasks.
 
 ### Vignettes
 
