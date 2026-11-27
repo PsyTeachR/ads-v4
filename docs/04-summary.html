@@ -2700,7 +2700,7 @@ Warning
 <p>This message reminds you that the output of <code>summarise()</code> can still be grouped (it may do different things depending on how it’s used). You can set the argument <code>.groups</code> to “drop”, “drop_last”, “keep”, or “rowwise” (see the help for <code>?summarise</code>), but it’s good practice to explicitly use <code>ungroup()</code> when you’re done working by groups, regardless.</p>
 </div>
 </div>
-<p>Grouping is easy to miss because it’s hidden: a grouped table looks just like any other table when you view it. You can check with the <code><a href="https://rdrr.io/r/utils/str.html">str()</a></code> function, which shows the structure of an object. Here, the first line says <code>gropd_df</code> (a grouped data frame) and the <code>groups</code> attribute at the bottom shows that the table is still grouped by <code>delivery</code>, even after <code>summarise()</code>. This is why you need <code>ungroup()</code>.</p>
+<p>Grouping is easy to miss because it’s hidden: a grouped table looks just like any other table when you view it. You can check with the <code><a href="https://rdrr.io/r/utils/str.html">str()</a></code> function, which shows the structure of an object.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-label="1"></a>births_grouped <span class="ot">&lt;-</span> births <span class="sc">|&gt;</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-label="2"></a>  <span class="fu">group_by</span>(delivery, financial_year) <span class="sc">|&gt;</span></span>
@@ -2726,6 +2726,25 @@ Warning
   ..- attr(*, ".drop")= logi TRUE</code></pre>
 </div>
 </div>
+<p>The output is long, but there are only two places you need to look:</p>
+<ul>
+<li>The <strong>first line</strong> starts with <code>gropd_df</code> and includes <code>grouped_df</code> in the brackets. Both mean “grouped data frame”.</li>
+<li>The line that starts <strong><code>- attr(*, "groups")</code></strong>, just after the list of columns. The line underneath it, <code>..$ delivery</code>, names the variable that the table is still grouped by, even after <code>summarise()</code>.</li>
+</ul>
+<p>You can ignore everything after that; the lines of numbers just list which rows belong to each group.</p>
+<p>Compare this to the same table after <code>ungroup()</code>. The first line now starts with <code>tibble</code>, and there is no <code>groups</code> line at all.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-label="1"></a>births_grouped <span class="sc">|&gt;</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-label="2"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-label="3"></a>  <span class="fu">str</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>tibble [182 × 3] (S3: tbl_df/tbl/data.frame)
+ $ delivery      : Factor w/ 7 levels "Spontaneous",..: 1 1 1 1 1 1 1 1 1 1 ...
+ $ financial_year: chr [1:182] "1997/98" "1998/99" "1999/00" "2000/01" ...
+ $ n             : num [1:182] 39954 37819 35468 33851 32189 ...</code></pre>
+</div>
+</div>
+<p>If you see <code>gropd_df</code> and a <code>groups</code> line when you weren’t expecting them, you need <code>ungroup()</code>.</p>
 <div class="activity callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2747,8 +2766,8 @@ Tip
 <p>Calculating percent by groups is a great example of the flexibility of <code>group_by()</code> but also why you have to be very careful and always check the output of your code.</p>
 <p>When we just had one variable to count, adding percent was nice and easy:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-label="1"></a><span class="fu">count</span>(births, delivery) <span class="sc">|&gt;</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-label="1"></a><span class="fu">count</span>(births, delivery) <span class="sc">|&gt;</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -2800,9 +2819,9 @@ Tip
 </div>
 <p>With multiple variables, problems can arise if we use the exact same approach because by default, it will calculate the percent that each row contributes to the dataset as a whole (that is, all of the numbers in the percent column will add up to 100%). This might be what you want and this also provides a good time to introduce another helpful<code>janitor</code> function <code>adorn_totals()</code> which adds <code>row</code> or <code>col</code> totals to a table:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-label="1"></a><span class="fu">count</span>(births, age_group, induced, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
-<span id="cb42-3"><a href="#cb42-3" aria-label="3"></a>  <span class="fu">adorn_totals</span>(<span class="st">"row"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-label="1"></a><span class="fu">count</span>(births, age_group, induced, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
+<span id="cb44-3"><a href="#cb44-3" aria-label="3"></a>  <span class="fu">adorn_totals</span>(<span class="st">"row"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -2892,12 +2911,12 @@ Tip
 </div>
 <p>However, it’s more likely that you would want to calculate percent by groups. For example, what percent of people in the Induced category were in which age group? Or what percent of 25-34 year olds were induced? To calculate these numbers, we add in a call to <code>group_by()</code>. The column of percent totals now looks a bit mad at 400% and 300% but it’s a useful sense check for how many groups the percentages are being calculated by:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-label="1"></a><span class="co"># group by age, percentages within each age group will sum to 100</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-label="2"></a><span class="fu">count</span>(births, age_group, induced) <span class="sc">|&gt;</span> <span class="co">#age then induced</span></span>
-<span id="cb43-3"><a href="#cb43-3" aria-label="3"></a>  <span class="fu">group_by</span>(age_group) <span class="sc">|&gt;</span></span>
-<span id="cb43-4"><a href="#cb43-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
-<span id="cb43-5"><a href="#cb43-5" aria-label="5"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
-<span id="cb43-6"><a href="#cb43-6" aria-label="6"></a>  <span class="fu">adorn_totals</span>(<span class="st">"row"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-label="1"></a><span class="co"># group by age, percentages within each age group will sum to 100</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-label="2"></a><span class="fu">count</span>(births, age_group, induced) <span class="sc">|&gt;</span> <span class="co">#age then induced</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-label="3"></a>  <span class="fu">group_by</span>(age_group) <span class="sc">|&gt;</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-label="5"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb45-6"><a href="#cb45-6" aria-label="6"></a>  <span class="fu">adorn_totals</span>(<span class="st">"row"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -2986,12 +3005,12 @@ Tip
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-label="1"></a><span class="co"># group by induced, percentages within each induction group will sum to 100</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-label="2"></a><span class="fu">count</span>(births, induced, age_group) <span class="sc">|&gt;</span> <span class="co">#induced then age</span></span>
-<span id="cb44-3"><a href="#cb44-3" aria-label="3"></a>  <span class="fu">group_by</span>(induced) <span class="sc">|&gt;</span></span>
-<span id="cb44-4"><a href="#cb44-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
-<span id="cb44-5"><a href="#cb44-5" aria-label="5"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
-<span id="cb44-6"><a href="#cb44-6" aria-label="6"></a>  <span class="fu">adorn_totals</span>(<span class="st">"row"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-label="1"></a><span class="co"># group by induced, percentages within each induction group will sum to 100</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-label="2"></a><span class="fu">count</span>(births, induced, age_group) <span class="sc">|&gt;</span> <span class="co">#induced then age</span></span>
+<span id="cb46-3"><a href="#cb46-3" aria-label="3"></a>  <span class="fu">group_by</span>(induced) <span class="sc">|&gt;</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-label="5"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb46-6"><a href="#cb46-6" aria-label="6"></a>  <span class="fu">adorn_totals</span>(<span class="st">"row"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -3081,17 +3100,17 @@ Tip
 </div>
 <p>If you have updated <pkg>dplyr</pkg> then you can also use the <code>.by</code> argument in <code>mutate()</code>:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-label="1"></a><span class="co"># group by age, percentages within each age group will sum to 100</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-label="2"></a><span class="fu">count</span>(births, age_group, induced) <span class="sc">|&gt;</span> <span class="co">#age then induced</span></span>
-<span id="cb45-3"><a href="#cb45-3" aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>,</span>
-<span id="cb45-4"><a href="#cb45-4" aria-label="4"></a>         <span class="at">.by =</span> age_group) <span class="sc">|&gt;</span></span>
-<span id="cb45-5"><a href="#cb45-5" aria-label="5"></a>  <span class="fu">adorn_totals</span>(<span class="st">"row"</span>)</span>
-<span id="cb45-6"><a href="#cb45-6" aria-label="6"></a></span>
-<span id="cb45-7"><a href="#cb45-7" aria-label="7"></a><span class="co"># group by induced, percentages within each induction group will sum to 100</span></span>
-<span id="cb45-8"><a href="#cb45-8" aria-label="8"></a><span class="fu">count</span>(births, induced, age_group) <span class="sc">|&gt;</span> <span class="co">#induced then age</span></span>
-<span id="cb45-9"><a href="#cb45-9" aria-label="9"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>,</span>
-<span id="cb45-10"><a href="#cb45-10" aria-label="10"></a>         <span class="at">.by =</span> induced) <span class="sc">|&gt;</span></span>
-<span id="cb45-11"><a href="#cb45-11" aria-label="11"></a>  <span class="fu">adorn_totals</span>(<span class="st">"row"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-label="1"></a><span class="co"># group by age, percentages within each age group will sum to 100</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-label="2"></a><span class="fu">count</span>(births, age_group, induced) <span class="sc">|&gt;</span> <span class="co">#age then induced</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb47-4"><a href="#cb47-4" aria-label="4"></a>         <span class="at">.by =</span> age_group) <span class="sc">|&gt;</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-label="5"></a>  <span class="fu">adorn_totals</span>(<span class="st">"row"</span>)</span>
+<span id="cb47-6"><a href="#cb47-6" aria-label="6"></a></span>
+<span id="cb47-7"><a href="#cb47-7" aria-label="7"></a><span class="co"># group by induced, percentages within each induction group will sum to 100</span></span>
+<span id="cb47-8"><a href="#cb47-8" aria-label="8"></a><span class="fu">count</span>(births, induced, age_group) <span class="sc">|&gt;</span> <span class="co">#induced then age</span></span>
+<span id="cb47-9"><a href="#cb47-9" aria-label="9"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb47-10"><a href="#cb47-10" aria-label="10"></a>         <span class="at">.by =</span> induced) <span class="sc">|&gt;</span></span>
+<span id="cb47-11"><a href="#cb47-11" aria-label="11"></a>  <span class="fu">adorn_totals</span>(<span class="st">"row"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -3278,19 +3297,19 @@ Tip
 <li>filter your data to remove unknown ages and delivery types</li>
 </ul>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-label="1"></a>births_per_year_type_age <span class="ot">&lt;-</span> births <span class="sc">|&gt;</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">str_extract</span>(financial_year, <span class="st">".{4}"</span>), <span class="co"># takes first four digits</span></span>
-<span id="cb46-3"><a href="#cb46-3" aria-label="3"></a>         <span class="at">year =</span> <span class="fu">as.integer</span>(year)) <span class="sc">|&gt;</span> <span class="co"># transform to numeric</span></span>
-<span id="cb46-4"><a href="#cb46-4" aria-label="4"></a>  <span class="fu">filter</span>(age_group <span class="sc">!=</span> <span class="st">"Unknown"</span>, <span class="co"># remove unknown</span></span>
-<span id="cb46-5"><a href="#cb46-5" aria-label="5"></a>         delivery <span class="sc">!=</span> <span class="st">"Not Known"</span>) <span class="sc">|&gt;</span> <span class="co"># remove not known</span></span>
-<span id="cb46-6"><a href="#cb46-6" aria-label="6"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">sum</span>(livebirths),</span>
-<span id="cb46-7"><a href="#cb46-7" aria-label="7"></a>            <span class="at">.by =</span> <span class="fu">c</span>(year, delivery, age_group)) <span class="sc">|&gt;</span></span>
-<span id="cb46-8"><a href="#cb46-8" aria-label="8"></a>  <span class="fu">mutate</span>(<span class="at">pcnt =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>,</span>
-<span id="cb46-9"><a href="#cb46-9" aria-label="9"></a>         <span class="at">.by =</span> <span class="fu">c</span>(year, age_group))</span>
-<span id="cb46-10"><a href="#cb46-10" aria-label="10"></a></span>
-<span id="cb46-11"><a href="#cb46-11" aria-label="11"></a></span>
-<span id="cb46-12"><a href="#cb46-12" aria-label="12"></a><span class="co"># show just the first 6 rows</span></span>
-<span id="cb46-13"><a href="#cb46-13" aria-label="13"></a><span class="fu">head</span>(births_per_year_type_age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-label="1"></a>births_per_year_type_age <span class="ot">&lt;-</span> births <span class="sc">|&gt;</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">str_extract</span>(financial_year, <span class="st">".{4}"</span>), <span class="co"># takes first four digits</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-label="3"></a>         <span class="at">year =</span> <span class="fu">as.integer</span>(year)) <span class="sc">|&gt;</span> <span class="co"># transform to numeric</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-label="4"></a>  <span class="fu">filter</span>(age_group <span class="sc">!=</span> <span class="st">"Unknown"</span>, <span class="co"># remove unknown</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-label="5"></a>         delivery <span class="sc">!=</span> <span class="st">"Not Known"</span>) <span class="sc">|&gt;</span> <span class="co"># remove not known</span></span>
+<span id="cb48-6"><a href="#cb48-6" aria-label="6"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">sum</span>(livebirths),</span>
+<span id="cb48-7"><a href="#cb48-7" aria-label="7"></a>            <span class="at">.by =</span> <span class="fu">c</span>(year, delivery, age_group)) <span class="sc">|&gt;</span></span>
+<span id="cb48-8"><a href="#cb48-8" aria-label="8"></a>  <span class="fu">mutate</span>(<span class="at">pcnt =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb48-9"><a href="#cb48-9" aria-label="9"></a>         <span class="at">.by =</span> <span class="fu">c</span>(year, age_group))</span>
+<span id="cb48-10"><a href="#cb48-10" aria-label="10"></a></span>
+<span id="cb48-11"><a href="#cb48-11" aria-label="11"></a></span>
+<span id="cb48-12"><a href="#cb48-12" aria-label="12"></a><span class="co"># show just the first 6 rows</span></span>
+<span id="cb48-13"><a href="#cb48-13" aria-label="13"></a><span class="fu">head</span>(births_per_year_type_age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -3366,15 +3385,15 @@ Tip
 </div>
 <p>Now you can use your skills from <a href="03-viz.html" class="quarto-xref"><span>Chapter 3</span></a> to plot the data! The code below has a few elements you haven’t seen before. For example, it uses <code>expand_limits(y = 0)</code> to force all the y-axes to start at 0, but still allows different scales per facet. It also angles the text in the x-axis.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-label="1"></a>births_per_year_type_age <span class="sc">|&gt;</span></span>
-<span id="cb47-2"><a href="#cb47-2" aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> pcnt, <span class="at">colour =</span> age_group)) <span class="sc">+</span></span>
-<span id="cb47-3"><a href="#cb47-3" aria-label="3"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb47-4"><a href="#cb47-4" aria-label="4"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>delivery, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb47-5"><a href="#cb47-5" aria-label="5"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb47-6"><a href="#cb47-6" aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>,</span>
-<span id="cb47-7"><a href="#cb47-7" aria-label="7"></a>       <span class="at">y =</span> <span class="st">"Percent of Live Births per Year"</span>,</span>
-<span id="cb47-8"><a href="#cb47-8" aria-label="8"></a>       <span class="at">colour =</span> <span class="st">"Age Group"</span>) <span class="sc">+</span></span>
-<span id="cb47-9"><a href="#cb47-9" aria-label="9"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-label="1"></a>births_per_year_type_age <span class="sc">|&gt;</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> pcnt, <span class="at">colour =</span> age_group)) <span class="sc">+</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-label="3"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-label="4"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>delivery, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-label="5"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb49-6"><a href="#cb49-6" aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb49-7"><a href="#cb49-7" aria-label="7"></a>       <span class="at">y =</span> <span class="st">"Percent of Live Births per Year"</span>,</span>
+<span id="cb49-8"><a href="#cb49-8" aria-label="8"></a>       <span class="at">colour =</span> <span class="st">"Age Group"</span>) <span class="sc">+</span></span>
+<span id="cb49-9"><a href="#cb49-9" aria-label="9"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-birth-year-type-age" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six plots with year on the x-axis (2000 to 2020) and Percent of live births per year on the y-axis (0 to max for that plot). Three age groups are plotted, Under 25 = red, 25-34 = green, 35 and over = blue. Each plot shows one delivery type: Spontaneous, Caesarean - Emergency, Forceps, Vacuum, Caesarean - Elective, and Breech. For spontaneous, values start over 60% in 2000 and decline about 20% to 2020, with younger age group having the highest values. Caesarean - Emergency increases from 10-15% (depending on age group) in 2000 to 20% in all age groups in 2020. Forceps starts around 7.5%, increases to 10% in 2010, and decreases back towards 7.5%. Vacuum starts at 4% in 2000, increases to 6% around 2005, and decreases to 2-4% depending on age. Caesarean - Elective starts at 5-10% (more common in the older group) in 2000 and increases steadily to 10% for the younger group, 20% for the middle group, and nearly 30% for the older group. Breech births decline from about 0.4% to 0.2% from 2000 to 2020." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-birth-year-type-age-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3400,7 +3419,7 @@ Figure&nbsp;4.1: Percent of live births per year by age group and delivery type.
 <li><p>The Driver operates the keyboard, implements the next small step, narrates what they are doing.</p></li>
 <li><p>The Navigator reviews in real time, thinks ahead, checks naming, design, and help pages, and catches mistakes and typos.</p></li>
 </ul>
-<p>For the final step in this chapter, we will create a report of data visualisations. You may need to refer back to <a href="02-reports.html" class="quarto-xref"><span>Chapter 2</span></a>) to help you complete these exercises. We’d also recommend you <a href="https://psyteachr.github.io/glossary/r#render" target="_blank" class="glossary" title="To create a file (usually an image or PDF) or widget from source code">render</a> at every step so that you can see how your output changes.</p>
+<p>For the final step in this chapter, we will create a report of data summaries. You may need to refer back to <a href="02-reports.html" class="quarto-xref"><span>Chapter 2</span></a> to help you complete these exercises. We’d also recommend you <a href="https://psyteachr.github.io/glossary/r#render" target="_blank" class="glossary" title="To create a file (usually an image or PDF) or widget from source code">render</a> at every step so that you can see how your output changes.</p>
 <div class="activity callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

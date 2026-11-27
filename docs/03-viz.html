@@ -669,14 +669,26 @@ Tip
 </div>
 </div>
 <p>If you get the message <code>Error in library(x) : there is no package called ‘x’</code>, please refer to <a href="01-intro.html#sec-install-package" class="quarto-xref"><span>Section 1.4.1</span></a>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Keep notes as you go
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>We’d recommend making a new code chunk for each different activity, and using the white space to make notes on any errors you make, things you find interesting, or questions you’d like to ask the course team.</p>
+</div>
+</div>
 </section><section id="sec-plots" class="level2" data-number="3.1"><h2 data-number="3.1" class="anchored" data-anchor-id="sec-plots">
 <span class="header-section-number">3.1</span> Building plots</h2>
 <p>There are multiple approaches to data visualisation in R; in this course we will use the popular package <pkg>ggplot2</pkg>, which is part of the larger <pkg>tidyverse</pkg> collection of packages. A grammar of graphics (the “gg” in “ggplot”) is a standardised way to describe the components of a graphic. <pkg>ggplot2</pkg> uses a layered grammar of graphics, in which plots are built up in a series of layers. It may be helpful to think about any plot as having multiple elements that sit semi-transparently over each other. A good analogy is old Disney movies where artists would create a background and then add moveable elements on top of the background via transparencies.</p>
 <p><a href="#fig-layers" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> displays the evolution of a simple scatterplot using this layered approach. First, the plot space is built (layer 1); the variables are specified (layer 2); the type of visualisation (known as a <code>geom</code>) that is desired for these variables is specified (layer 3) - in this case <code>geom_point()</code> is called to visualise individual data points; a second geom is added to include a line of best fit (layer 4), the axis labels are edited for readability (layer 5), and finally, a theme is applied to change the overall appearance of the plot (layer 6).</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-layers" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A grid of 6 layers buidling up a plot. 1: A blank plot. 2: Adds the x-axis `gini` with ticks 0.3 to 0.6 and the y-axis `welfare_mean` with ticks form 0 to 80. 3: Adds blue scatterplot points. 4: Adds a linear trendline with error shading. 5: Changes the x-axis label to `Gini Index` with ticks every 0.1 and the y-axis label to `Mean Welfare` with ticks every 20. 6: Sets the y-axis to run from 0 to 100 and applies a light theme.">
+<div id="fig-layers" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A grid of 6 layers buidling up a plot. 1: A blank plot. 2: Adds the x-axis `gini` with ticks 0.3 to 0.6 and the y-axis `welfare_mean` with ticks form 0 to 80. 3: Adds blue scatterplot points. 4: Adds a linear trendline with error shading. 5: Changes the x-axis label to `Gini Index` with ticks every 0.1 and the y-axis label to `Mean Welfare` with ticks every 20. 6: Sets the y-axis to run from 0 to 100 and applies a light theme." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-layers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-layers-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A grid of 6 layers buidling up a plot. 1: A blank plot. 2: Adds the x-axis `gini` with ticks 0.3 to 0.6 and the y-axis `welfare_mean` with ticks form 0 to 80. 3: Adds blue scatterplot points. 4: Adds a linear trendline with error shading. 5: Changes the x-axis label to `Gini Index` with ticks every 0.1 and the y-axis label to `Mean Welfare` with ticks every 20. 6: Sets the y-axis to run from 0 to 100 and applies a light theme.">
 </div>
@@ -689,7 +701,7 @@ Figure&nbsp;3.1: Evolution of a layered plot
 <p>Importantly, each layer is independent and independently customisable. For example, the size, colour and position of each component can be adjusted, or one could, for example, remove the first geom (the data points) to only visualise the line of best fit, simply by removing the layer that draws the data points (<a href="#fig-remove-layer" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>). The use of layers makes it easy to build up complex plots step-by-step, and to adapt or extend plots from existing code.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-remove-layer" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A regression line with Gini Index on the x-axis and Mean Welfare (0 to 100) on the y-axis, showing a negative relationship falling from about 41 at a Gini index of 0.25 to about 0 at 0.63.">
+<div id="fig-remove-layer" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A regression line with Gini Index on the x-axis and Mean Welfare (0 to 100) on the y-axis, showing a negative relationship falling from about 41 at a Gini index of 0.25 to about 0 at 0.63." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-remove-layer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-remove-layer-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A regression line with Gini Index on the x-axis and Mean Welfare (0 to 100) on the y-axis, showing a negative relationship falling from about 41 at a Gini index of 0.25 to about 0 at 0.63.">
 </div>
@@ -778,7 +790,7 @@ Tip
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> pip)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-build-plot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A blank plot">
+<div id="fig-build-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A blank plot" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-build-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-build-plot-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A blank plot">
 </div>
@@ -811,7 +823,7 @@ Tip
 <span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>  <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> gini, <span class="at">y =</span> welfare_mean)</span>
 <span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-build-plot-mapping" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="An empty plot with `gini` on the x-axis and `welfare_mean` on the y-axis">
+<div id="fig-build-plot-mapping" class="quarto-float quarto-figure quarto-figure-center anchored" alt="An empty plot with `gini` on the x-axis and `welfare_mean` on the y-axis" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-build-plot-mapping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-build-plot-mapping-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="An empty plot with `gini` on the x-axis and `welfare_mean` on the y-axis">
 </div>
@@ -885,7 +897,7 @@ Tip
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="fu">ggplot</span>(pip, <span class="fu">aes</span>(<span class="at">x =</span> gini, <span class="at">y =</span> welfare_mean)) <span class="sc">+</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">geom_point</span>() <span class="co"># scatterplot</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-build-plot-labels" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A plot with axis labels and points">
+<div id="fig-build-plot-labels" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A plot with axis labels and points" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-build-plot-labels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-build-plot-labels-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A plot with axis labels and points">
 </div>
@@ -917,7 +929,7 @@ Figure&nbsp;3.5: Adding a scatterplot layer.
 ℹ Did you accidentally put `+` on a new line?</code></pre>
 </div>
 <div class="cell-output-display">
-<div id="fig-plus-error" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A plot with axis labels, but no scatterplot">
+<div id="fig-plus-error" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A plot with axis labels, but no scatterplot" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-plus-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-plus-error-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A plot with axis labels, but no scatterplot">
 </div>
@@ -941,10 +953,10 @@ Figure&nbsp;3.6: A misplaced + draws the base layer, then gives an error.
 <span id="cb11-7"><a href="#cb11-7" aria-label="7"></a><span class="fu">ggplot</span>(pip, <span class="fu">aes</span>(<span class="at">x =</span> welfare_mean, <span class="at">y =</span> region_name)) <span class="sc">+</span></span>
 <span id="cb11-8"><a href="#cb11-8" aria-label="8"></a>  <span class="fu">geom_jitter</span>(<span class="at">height =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
 <span id="cb11-9"><a href="#cb11-9" aria-label="9"></a>  <span class="fu">geom_boxplot</span>(<span class="at">width =</span> <span class="fl">0.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell quarto-layout-panel" data-layout-ncol="2" data-layout-align="center">
+<div class="cell quarto-layout-panel" data-layout-align="center" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-build-plot-geom2-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A boxplot of mean welfare for each region with the raw data points drawn on top of the boxplot.">
+<div id="fig-build-plot-geom2-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A boxplot of mean welfare for each region with the raw data points drawn on top of the boxplot." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-build-plot-geom2-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-build-plot-geom2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A boxplot of mean welfare for each region with the raw data points drawn on top of the boxplot.">
 </div>
@@ -954,7 +966,7 @@ Figure&nbsp;3.7: Points on top vs points underneath
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-build-plot-geom2-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The same boxplot of mean welfare for each region, but with the raw data points drawn underneath the boxplot.">
+<div id="fig-build-plot-geom2-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same boxplot of mean welfare for each region, but with the raw data points drawn underneath the boxplot." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-build-plot-geom2-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-build-plot-geom2-2.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="The same boxplot of mean welfare for each region, but with the raw data points drawn underneath the boxplot.">
 </div>
@@ -1004,7 +1016,7 @@ Tip
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a><span class="co"># add plots together in 1 row</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-label="2"></a>points_top <span class="sc">+</span> points_bottom <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">nrow =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-build-plot-geom2b" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The points_top and points_bottom plots displayed in one image side-by-side.">
+<div id="fig-build-plot-geom2b" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The points_top and points_bottom plots displayed in one image side-by-side." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-build-plot-geom2b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-build-plot-geom2b-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="The points_top and points_bottom plots displayed in one image side-by-side.">
 </div>
@@ -1050,7 +1062,7 @@ Tip
 <span id="cb15-9"><a href="#cb15-9" aria-label="9"></a>              <span class="at">colour =</span> <span class="fu">rgb</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.8</span>),</span>
 <span id="cb15-10"><a href="#cb15-10" aria-label="10"></a>              <span class="at">linetype =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-build-plot-style" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The same scatter-line plot as above, but the points are transparent blue diamonds instead of solid black circles, and the regression line is dotted and blue instead of solid and blue.">
+<div id="fig-build-plot-style" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same scatter-line plot as above, but the points are transparent blue diamonds instead of solid black circles, and the regression line is dotted and blue instead of solid and blue." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-build-plot-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-build-plot-style-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="The same scatter-line plot as above, but the points are transparent blue diamonds instead of solid black circles, and the regression line is dotted and blue instead of solid and blue.">
 </div>
@@ -1110,7 +1122,7 @@ Tip
 <span id="cb16-10"><a href="#cb16-10" aria-label="10"></a></span>
 <span id="cb16-11"><a href="#cb16-11" aria-label="11"></a>box_fill <span class="sc">+</span> box_colour</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-fill-colour" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Two horizontal boxplots of Mean Welfare per Capita (0-90) on the x-axis for each of the 7 regions on the y-axis. In the left plot, titled fill, each box is filled with a different rainbow colour and has black outlines, whiskers, and outlier points. In the right plot, titled colour, the boxes are white, but the outlines, median lines, whiskers, and outlier points are each drawn in a different rainbow colour.">
+<div id="fig-fill-colour" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two horizontal boxplots of Mean Welfare per Capita (0-90) on the x-axis for each of the 7 regions on the y-axis. In the left plot, titled fill, each box is filled with a different rainbow colour and has black outlines, whiskers, and outlier points. In the right plot, titled colour, the boxes are white, but the outlines, median lines, whiskers, and outlier points are each drawn in a different rainbow colour." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-fill-colour-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-fill-colour-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Two horizontal boxplots of Mean Welfare per Capita (0-90) on the x-axis for each of the 7 regions on the y-axis. In the left plot, titled fill, each box is filled with a different rainbow colour and has black outlines, whiskers, and outlier points. In the right plot, titled colour, the boxes are white, but the outlines, median lines, whiskers, and outlier points are each drawn in a different rainbow colour.">
 </div>
@@ -1135,7 +1147,7 @@ Figure&nbsp;3.11: Mapping a variable to fill (left) versus colour (right).
 <span id="cb17-7"><a href="#cb17-7" aria-label="7"></a>  <span class="co"># customise axis labels and breaks</span></span>
 <span id="cb17-8"><a href="#cb17-8" aria-label="8"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">0</span>, <span class="at">to =</span> <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-build-plot-axes" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The same scatter-line plot as above, but the points are transparent blue circles, and the regression line is a solid blue.">
+<div id="fig-build-plot-axes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same scatter-line plot as above, but the points are transparent blue circles, and the regression line is a solid blue." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-build-plot-axes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-build-plot-axes-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="The same scatter-line plot as above, but the points are transparent blue circles, and the regression line is a solid blue.">
 </div>
@@ -1167,7 +1179,7 @@ Tip
 </div>
 <div class="cell" data-layout-align="center" data-webex.hide="true">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1176,7 +1188,7 @@ Tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-label="1"></a><span class="fu">ggplot</span>(pip, <span class="fu">aes</span>(<span class="at">x =</span> gini, <span class="at">y =</span> welfare_mean)) <span class="sc">+</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-label="2"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"dodgerblue"</span>,</span>
@@ -1189,7 +1201,7 @@ Tip
 <span id="cb20-9"><a href="#cb20-9" aria-label="9"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">0</span>, <span class="at">to =</span> <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">20</span>),</span>
 <span id="cb20-10"><a href="#cb20-10" aria-label="10"></a>                     <span class="at">minor_breaks =</span> <span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">0</span>, <span class="at">to =</span> <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-scale-y-continuous" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The plot above with the x-axis labelled 'Gini Index' and breaks at 0.3, 0.4, 0.5, and 0.6, and the y-axis labelled 'Mean Welfare per Capita' and breaks at 0, 20, 40, 60, and 80.">
+<div id="fig-scale-y-continuous" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The plot above with the x-axis labelled 'Gini Index' and breaks at 0.3, 0.4, 0.5, and 0.6, and the y-axis labelled 'Mean Welfare per Capita' and breaks at 0, 20, 40, 60, and 80." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-scale-y-continuous-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-scale-y-continuous-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="The plot above with the x-axis labelled 'Gini Index' and breaks at 0.3, 0.4, 0.5, and 0.6, and the y-axis labelled 'Mean Welfare per Capita' and breaks at 0, 20, 40, 60, and 80.">
 </div>
@@ -1234,7 +1246,7 @@ Figure&nbsp;3.13: Customising the y-axis breaks.
 <span id="cb22-10"><a href="#cb22-10" aria-label="10"></a>  <span class="co"># set axis limits</span></span>
 <span id="cb22-11"><a href="#cb22-11" aria-label="11"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-build-plot-limits" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The plot above with the x-axis from 0 to 100.">
+<div id="fig-build-plot-limits" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The plot above with the x-axis from 0 to 100." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-build-plot-limits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-build-plot-limits-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="The plot above with the x-axis from 0 to 100.">
 </div>
@@ -1291,7 +1303,7 @@ Tip
 <span id="cb23-11"><a href="#cb23-11" aria-label="11"></a>  <span class="co"># change the theme</span></span>
 <span id="cb23-12"><a href="#cb23-12" aria-label="12"></a>  <span class="fu">theme_light</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-build-plot-theme" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The plot above with a style that makes the border around the plot lighter">
+<div id="fig-build-plot-theme" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The plot above with a style that makes the border around the plot lighter" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-build-plot-theme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-build-plot-theme-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="The plot above with a style that makes the border around the plot lighter">
 </div>
@@ -1319,7 +1331,7 @@ Figure&nbsp;3.15: Changing the theme to another style.
 <span id="cb24-12"><a href="#cb24-12" aria-label="12"></a>  <span class="co"># customise theme elements</span></span>
 <span id="cb24-13"><a href="#cb24-13" aria-label="13"></a>  <span class="fu">theme</span>(<span class="at">plot.background =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-build-plot-custom-theme" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The plot above with no plot border">
+<div id="fig-build-plot-custom-theme" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The plot above with no plot border" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-build-plot-custom-theme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-build-plot-custom-theme-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="The plot above with no plot border">
 </div>
@@ -1350,7 +1362,7 @@ Figure&nbsp;3.16: Customising the theme to remove the x-axis line and background
 <span id="cb25-15"><a href="#cb25-15" aria-label="15"></a>       <span class="at">subtitle =</span> <span class="st">"Data from 2010"</span>,</span>
 <span id="cb25-16"><a href="#cb25-16" aria-label="16"></a>       <span class="at">caption =</span> <span class="st">"Figure 1. Inequality and welfare have a negative relationship."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-caption" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The plot above with the title and subtitle written above the plot: 'The relationship between Gini index and mean welfare per captita' and 'Data from 2010', and the caption written below: 'Figure 1. Inequality and welfare have a negative relationship.'">
+<div id="fig-caption" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The plot above with the title and subtitle written above the plot: 'The relationship between Gini index and mean welfare per captita' and 'Data from 2010', and the caption written below: 'Figure 1. Inequality and welfare have a negative relationship.'" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-caption-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-caption-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="The plot above with the title and subtitle written above the plot: 'The relationship between Gini index and mean welfare per captita' and 'Data from 2010', and the caption written below: 'Figure 1. Inequality and welfare have a negative relationship.'">
 </div>
@@ -1458,7 +1470,7 @@ Note
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-label="1"></a><span class="fu">ggplot</span>(pip, <span class="fu">aes</span>(<span class="at">x =</span> region_code)) <span class="sc">+</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-label="2"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-bar" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A bar plot with region_code on the x-axis with 7 categories and count on the y-axis, ranging from 0 to 30. The x-axis labels are: SAS, MNA, EAP, SSA, LAC, ECA, OHI. Bars increase from about 3 to 27.">
+<div id="fig-bar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A bar plot with region_code on the x-axis with 7 categories and count on the y-axis, ranging from 0 to 30. The x-axis labels are: SAS, MNA, EAP, SSA, LAC, ECA, OHI. Bars increase from about 3 to 27." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-bar-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A bar plot with region_code on the x-axis with 7 categories and count on the y-axis, ranging from 0 to 30. The x-axis labels are: SAS, MNA, EAP, SSA, LAC, ECA, OHI. Bars increase from about 3 to 27.">
 </div>
@@ -1481,7 +1493,7 @@ Tip
 <p>You probably want to customise some things, like the colours, order of the columns, and their labels. Inspect the code below and try running it layer by layer to figure out where these things change. The functions <code>scale_fill_manual()</code> and <code>scale_x_discrete()</code> are new, but work in the same way as the other <code>scale_</code> functions. You can learn more about this in <a href="app-plots.html" class="quarto-xref"><span>Appendix H</span></a>.</p>
 <div class="cell" data-layout-align="center" data-webex.hide="Code">
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1490,7 +1502,7 @@ Tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-label="1"></a><span class="fu">ggplot</span>(pip, <span class="fu">aes</span>(<span class="at">x =</span> region_code,</span>
 <span id="cb30-2"><a href="#cb30-2" aria-label="2"></a>                <span class="at">fill =</span> region_code)) <span class="sc">+</span></span>
@@ -1620,7 +1632,7 @@ Tip
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-label="1"></a><span class="fu">ggplot</span>(count_data, <span class="fu">aes</span>(<span class="at">x =</span> region_code, <span class="at">y =</span> n)) <span class="sc">+</span></span>
 <span id="cb32-2"><a href="#cb32-2" aria-label="2"></a>  <span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-col" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A column plot identical to the bar plot above, except the y-axis label is n and not count. It has Region on the x-axis with 7 categories and n on the y-axis, ranging from 0 to 30. The x-axis labels are: SAS, MNA, EAP, SSA, LAC, ECA, OHI. Bars increase from about 3 to 27.">
+<div id="fig-col" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A column plot identical to the bar plot above, except the y-axis label is n and not count. It has Region on the x-axis with 7 categories and n on the y-axis, ranging from 0 to 30. The x-axis labels are: SAS, MNA, EAP, SSA, LAC, ECA, OHI. Bars increase from about 3 to 27." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-col-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-col-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A column plot identical to the bar plot above, except the y-axis label is n and not count. It has Region on the x-axis with 7 categories and n on the y-axis, ranging from 0 to 30. The x-axis labels are: SAS, MNA, EAP, SSA, LAC, ECA, OHI. Bars increase from about 3 to 27.">
 </div>
@@ -1638,7 +1650,7 @@ Figure&nbsp;3.19: A basic column plot.
 <span id="cb33-4"><a href="#cb33-4" aria-label="4"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
 <span id="cb33-5"><a href="#cb33-5" aria-label="5"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Region"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-col-reorder" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A column plot with Region on the x-axis and n on the y-axis, ranging from 0 to 30. The bars are ordered from shortest to tallest: SAS, MNA, EAP, SSA, LAC, ECA, OHI.">
+<div id="fig-col-reorder" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A column plot with Region on the x-axis and n on the y-axis, ranging from 0 to 30. The bars are ordered from shortest to tallest: SAS, MNA, EAP, SSA, LAC, ECA, OHI." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-col-reorder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-col-reorder-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A column plot with Region on the x-axis and n on the y-axis, ranging from 0 to 30. The bars are ordered from shortest to tallest: SAS, MNA, EAP, SSA, LAC, ECA, OHI.">
 </div>
@@ -1657,7 +1669,7 @@ Figure&nbsp;3.20: A column plot with the bars ordered by count.
 <span id="cb34-3"><a href="#cb34-3" aria-label="3"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
 <span id="cb34-4"><a href="#cb34-4" aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Region"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-lump" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A bar plot with Region on the x-axis with 5 categories and count on the y-axis, ranging from 0 to 30. The x-axis labels are: ECA, LAC, OHI, SSA, Other. The bars are 21, 11, 27, 10 and 14 high, so Other, which combines the three smallest regions, is the third tallest bar.">
+<div id="fig-lump" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A bar plot with Region on the x-axis with 5 categories and count on the y-axis, ranging from 0 to 30. The x-axis labels are: ECA, LAC, OHI, SSA, Other. The bars are 21, 11, 27, 10 and 14 high, so Other, which combines the three smallest regions, is the third tallest bar." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-lump-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-lump-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A bar plot with Region on the x-axis with 5 categories and count on the y-axis, ranging from 0 to 30. The x-axis labels are: ECA, LAC, OHI, SSA, Other. The bars are 21, 11, 27, 10 and 14 high, so Other, which combines the three smallest regions, is the third tallest bar.">
 </div>
@@ -1674,7 +1686,7 @@ Figure&nbsp;3.21: Bar plot showing the four most common regions, with the rest c
 <span id="cb35-3"><a href="#cb35-3" aria-label="3"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
 <span id="cb35-4"><a href="#cb35-4" aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Region"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-lump-col" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A column plot identical to the bar plot above, except the y-axis label is n and not count. It has Region on the x-axis with 5 categories (ECA, LAC, OHI, SSA, Other) and n on the y-axis, ranging from 0 to 30. The bars are 21, 11, 27, 10 and 14 high.">
+<div id="fig-lump-col" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A column plot identical to the bar plot above, except the y-axis label is n and not count. It has Region on the x-axis with 5 categories (ECA, LAC, OHI, SSA, Other) and n on the y-axis, ranging from 0 to 30. The bars are 21, 11, 27, 10 and 14 high." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-lump-col-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-lump-col-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A column plot identical to the bar plot above, except the y-axis label is n and not count. It has Region on the x-axis with 5 categories (ECA, LAC, OHI, SSA, Other) and n on the y-axis, ranging from 0 to 30. The bars are 21, 11, 27, 10 and 14 high.">
 </div>
@@ -1744,7 +1756,7 @@ Tip
 <span id="cb37-14"><a href="#cb37-14" aria-label="14"></a><span class="co"># combine in 1 row and collect the legends into a single legend</span></span>
 <span id="cb37-15"><a href="#cb37-15" aria-label="15"></a>bar_stack <span class="sc">+</span> bar_fill <span class="sc">+</span> bar_dodge <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">nrow =</span> <span class="dv">1</span>, <span class="at">guides =</span> <span class="st">"collect"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-bar-position" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Three bar plots with Region on the x-axis (EAP, ECA, LAC, MNA, OHI, SAS, SSA) and bars filled by inequality (High in red, Low in blue-green), with a single shared legend on the right. The first, titled position = 'stack', shows count from 0 to about 27: OHI and ECA have the most countries, almost all Low; LAC has 11 countries, all High; SSA has 7 High and 3 Low. The second, titled position = 'fill', shows the proportion from 0 to 1, with every bar the same height: LAC is entirely High, SSA is 70% High, and MNA and SAS are entirely Low. The third, titled position = 'dodge', shows the High and Low counts as separate bars side by side; regions with only one category have a single wide bar.">
+<div id="fig-bar-position" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three bar plots with Region on the x-axis (EAP, ECA, LAC, MNA, OHI, SAS, SSA) and bars filled by inequality (High in red, Low in blue-green), with a single shared legend on the right. The first, titled position = 'stack', shows count from 0 to about 27: OHI and ECA have the most countries, almost all Low; LAC has 11 countries, all High; SSA has 7 High and 3 Low. The second, titled position = 'fill', shows the proportion from 0 to 1, with every bar the same height: LAC is entirely High, SSA is 70% High, and MNA and SAS are entirely Low. The third, titled position = 'dodge', shows the High and Low counts as separate bars side by side; regions with only one category have a single wide bar." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bar-position-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-bar-position-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Three bar plots with Region on the x-axis (EAP, ECA, LAC, MNA, OHI, SAS, SSA) and bars filled by inequality (High in red, Low in blue-green), with a single shared legend on the right. The first, titled position = 'stack', shows count from 0 to about 27: OHI and ECA have the most countries, almost all Low; LAC has 11 countries, all High; SSA has 7 High and 3 Low. The second, titled position = 'fill', shows the proportion from 0 to 1, with every bar the same height: LAC is entirely High, SSA is 70% High, and MNA and SAS are entirely Low. The third, titled position = 'dodge', shows the High and Low counts as separate bars side by side; regions with only one category have a single wide bar.">
 </div>
@@ -1756,7 +1768,7 @@ Figure&nbsp;3.23: Stacked, percent stacked, and grouped (dodged) bar plots of th
 </div>
 <p>Which one should you use? It depends on the story you want the data to tell. The stacked plot keeps the raw numbers, so you can see that OHI and ECA have the most countries in the data, and nearly all of them have low inequality. But it is hard to compare the <em>mix</em> of high and low inequality across regions of very different sizes. The percent stacked plot makes that comparison easy: every country in LAC has high inequality, as do 70% of the countries in SSA. However, you lose the information about how many countries are in each region. The dodged plot shows the counts for each group side by side, which makes it easy to compare high and low within a region. Notice that regions with only one category get a single, wider bar; if you’d rather keep all the bars the same width, use <code>position = position_dodge(preserve = "single")</code>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1765,7 +1777,7 @@ Figure&nbsp;3.23: Stacked, percent stacked, and grouped (dodged) bar plots of th
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div id="callout-31" class="callout-31-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>If the <code>fill</code> variable has missing values, <code>geom_bar()</code> treats <code>NA</code> as another category, shown in grey by default. You can change its colour with the <code>na.value</code> argument of the <code>scale_fill_</code> functions, e.g., <code>scale_fill_discrete(na.value = "black")</code>.</p>
 <p>If you don’t want the missing values in the plot, you need to remove them from the data first with <code>drop_na()</code> (see <a href="09-wrangle.html#sec-missing-values" class="quarto-xref"><span>Section 9.4.2</span></a>). Be careful, though: with <code>position = "fill"</code>, the bars will then show the proportions of countries <em>with data</em>, which might give a misleading impression if a lot of values are missing.</p>
@@ -1863,7 +1875,7 @@ Tip
 <pre><code>`stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
 </div>
 <div class="cell-output-display">
-<div id="fig-histogram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A plot with Mean Welfare per Capita on the x-axis, ranging from 0 to 90, and count on the y-axis, ranging from 0 to 11. The histogram shows most values between 0 and 25, with fewer spread out between 30 and 90.">
+<div id="fig-histogram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A plot with Mean Welfare per Capita on the x-axis, ranging from 0 to 90, and count on the y-axis, ranging from 0 to 11. The histogram shows most values between 0 and 25, with fewer spread out between 30 and 90." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-histogram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-histogram-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A plot with Mean Welfare per Capita on the x-axis, ranging from 0 to 90, and count on the y-axis, ranging from 0 to 11. The histogram shows most values between 0 and 25, with fewer spread out between 30 and 90.">
 </div>
@@ -1888,7 +1900,7 @@ Figure&nbsp;3.24: Histogram of mean welfare per capita.
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-label="1"></a><span class="fu">ggplot</span>(pip, <span class="fu">aes</span>(<span class="at">x =</span> welfare_mean)) <span class="sc">+</span></span>
 <span id="cb41-2"><a href="#cb41-2" aria-label="2"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">5</span>, <span class="at">boundary =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-histogram-boundary0" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The same plot as above, but the first bar spans 0-5 instead of 2.5 to 7.5.">
+<div id="fig-histogram-boundary0" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same plot as above, but the first bar spans 0-5 instead of 2.5 to 7.5." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-histogram-boundary0-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-histogram-boundary0-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="The same plot as above, but the first bar spans 0-5 instead of 2.5 to 7.5.">
 </div>
@@ -1908,7 +1920,7 @@ Figure&nbsp;3.25: A histogram with the boundary set to 0.
 <span id="cb42-6"><a href="#cb42-6" aria-label="6"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">name =</span> <span class="st">"Mean Welfare per Capita"</span>,</span>
 <span id="cb42-7"><a href="#cb42-7" aria-label="7"></a>                     <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-histogram-custom" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The same plot as above, but the bars are white with black borders, instead of grey with grey borders.">
+<div id="fig-histogram-custom" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same plot as above, but the bars are white with black borders, instead of grey with grey borders." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-histogram-custom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-histogram-custom-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="The same plot as above, but the bars are white with black borders, instead of grey with grey borders.">
 </div>
@@ -1958,7 +1970,7 @@ Tip
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1967,7 +1979,7 @@ Tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>If you’re curious how we got the x-axis labels to read “100K” instead of “100000”, you just need to add a vector of <code>labels</code> the same length as <code>breaks</code>.</p>
 <div class="cell" data-layout-align="center">
@@ -1990,7 +2002,7 @@ Tip
 <span id="cb44-3"><a href="#cb44-3" aria-label="3"></a>                 <span class="at">binwidth =</span> <span class="dv">5</span>,</span>
 <span id="cb44-4"><a href="#cb44-4" aria-label="4"></a>                 <span class="at">colour =</span> <span class="st">"black"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-hist-fill" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A stacked histogram with welfare_mean on the x-axis ranging from 0-90 and count on the y-axis ranging from 0-15. Each region_code is represented by a different colour. OHI is pink and has most of the welfare scores above 30, while the other countries are rainbow coloours red to purple and mostly have welfare scores 0-30.">
+<div id="fig-hist-fill" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A stacked histogram with welfare_mean on the x-axis ranging from 0-90 and count on the y-axis ranging from 0-15. Each region_code is represented by a different colour. OHI is pink and has most of the welfare scores above 30, while the other countries are rainbow coloours red to purple and mostly have welfare scores 0-30." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-hist-fill-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-hist-fill-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A stacked histogram with welfare_mean on the x-axis ranging from 0-90 and count on the y-axis ranging from 0-15. Each region_code is represented by a different colour. OHI is pink and has most of the welfare scores above 30, while the other countries are rainbow coloours red to purple and mostly have welfare scores 0-30.">
 </div>
@@ -2025,7 +2037,7 @@ Figure&nbsp;3.27: Histogram with categories represented by fill.
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2034,7 +2046,7 @@ Figure&nbsp;3.27: Histogram with categories represented by fill.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The function <code>geom_area()</code> gives a similar effect when <code>stat = "bin"</code>.</p>
 <div class="cell" data-layout-align="center">
@@ -2045,7 +2057,7 @@ Figure&nbsp;3.27: Histogram with categories represented by fill.
 <span id="cb47-5"><a href="#cb47-5" aria-label="5"></a>            <span class="at">binwidth =</span> <span class="dv">5</span>,</span>
 <span id="cb47-6"><a href="#cb47-6" aria-label="6"></a>            <span class="at">colour =</span> <span class="st">"black"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-stacked-area" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A stacked area plot like the previous stacked histogram, but the value for each bin is connected by lines and the area underneath coloured in.">
+<div id="fig-stacked-area" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A stacked area plot like the previous stacked histogram, but the value for each bin is connected by lines and the area underneath coloured in." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-stacked-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-stacked-area-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A stacked area plot like the previous stacked histogram, but the value for each bin is connected by lines and the area underneath coloured in.">
 </div>
@@ -2072,7 +2084,7 @@ Figure&nbsp;3.28: Stacked area plot.
 <span id="cb48-8"><a href="#cb48-8" aria-label="8"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">name =</span> <span class="st">"Mean Welfare per Capita"</span>,</span>
 <span id="cb48-9"><a href="#cb48-9" aria-label="9"></a>                     <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-histogram-dodge" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A histogram with welfare_mean on the x-axis ranging from 0-90 and count on the y-axis ranging from 0-7. Instead of stacking bars, each bar is very thin and placed next to the others (it is hard to read). Each region_code is represented by a different colour. OHI is pink and has most of the welfare scores above 30, while the other countries are rainbow coloours red to purple and mostly have welfare scores 0-30.">
+<div id="fig-histogram-dodge" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A histogram with welfare_mean on the x-axis ranging from 0-90 and count on the y-axis ranging from 0-7. Instead of stacking bars, each bar is very thin and placed next to the others (it is hard to read). Each region_code is represented by a different colour. OHI is pink and has most of the welfare scores above 30, while the other countries are rainbow coloours red to purple and mostly have welfare scores 0-30." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-histogram-dodge-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-histogram-dodge-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A histogram with welfare_mean on the x-axis ranging from 0-90 and count on the y-axis ranging from 0-7. Instead of stacking bars, each bar is very thin and placed next to the others (it is hard to read). Each region_code is represented by a different colour. OHI is pink and has most of the welfare scores above 30, while the other countries are rainbow coloours red to purple and mostly have welfare scores 0-30.">
 </div>
@@ -2083,7 +2095,7 @@ Figure&nbsp;3.29: A histogram with multiple groups.
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2092,7 +2104,7 @@ Figure&nbsp;3.29: A histogram with multiple groups.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-36" class="callout-36-contents callout-collapse collapse">
+<div id="callout-37" class="callout-37-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Alternatively, you can use <code>geom_freqpoly()</code> to plot a line connecting the top of each bin.</p>
 <div class="cell" data-layout-align="center">
@@ -2105,7 +2117,7 @@ Figure&nbsp;3.29: A histogram with multiple groups.
 <span id="cb49-7"><a href="#cb49-7" aria-label="7"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">name =</span> <span class="st">"Mean Welfare per Capita"</span>,</span>
 <span id="cb49-8"><a href="#cb49-8" aria-label="8"></a>                     <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-groups-freqpoly" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A plot like above, but showing lines connecting the levels instead of bars.">
+<div id="fig-groups-freqpoly" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A plot like above, but showing lines connecting the levels instead of bars." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-groups-freqpoly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-groups-freqpoly-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A plot like above, but showing lines connecting the levels instead of bars.">
 </div>
@@ -2140,7 +2152,7 @@ Figure&nbsp;3.30: A frequency plot with multiple groups.
 <span id="cb50-15"><a href="#cb50-15" aria-label="15"></a></span>
 <span id="cb50-16"><a href="#cb50-16" aria-label="16"></a>violin_area <span class="sc">/</span> violin_count <span class="sc">/</span> violin_width</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-violin-plot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Three versions of violin plots. The top panel shows scale = 'area' (default). The middle panel shows scale = 'count'. The bottom panel shows scale = 'width'.">
+<div id="fig-violin-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three versions of violin plots. The top panel shows scale = 'area' (default). The middle panel shows scale = 'count'. The bottom panel shows scale = 'width'." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-violin-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-violin-plot-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Three versions of violin plots. The top panel shows scale = 'area' (default). The middle panel shows scale = 'count'. The bottom panel shows scale = 'width'.">
 </div>
@@ -2170,7 +2182,7 @@ Figure&nbsp;3.31: The default violin plot gives each shape the same area. Set sc
 <span id="cb51-13"><a href="#cb51-13" aria-label="13"></a></span>
 <span id="cb51-14"><a href="#cb51-14" aria-label="14"></a>boxplot_default <span class="sc">+</span> custom</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-box-plot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Two boxplots. The left plot is labelled 'Default vertical boxpplot' and shows the 7 region_codes along the x-axis and melfare_mean (0-90) on the y-axis. Boxplots are white with black outlines and show the median, whiskers, and outlier points. The right plot is labelled `Customised horizontal boxplot and has grey fill in the boxes, capped whiskers, and red asterisks for outliers.">
+<div id="fig-box-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two boxplots. The left plot is labelled 'Default vertical boxpplot' and shows the 7 region_codes along the x-axis and melfare_mean (0-90) on the y-axis. Boxplots are white with black outlines and show the median, whiskers, and outlier points. The right plot is labelled `Customised horizontal boxplot and has grey fill in the boxes, capped whiskers, and red asterisks for outliers." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-box-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-box-plot-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Two boxplots. The left plot is labelled 'Default vertical boxpplot' and shows the 7 region_codes along the x-axis and melfare_mean (0-90) on the y-axis. Boxplots are white with black outlines and show the median, whiskers, and outlier points. The right plot is labelled `Customised horizontal boxplot and has grey fill in the boxes, capped whiskers, and red asterisks for outliers.">
 </div>
@@ -2211,7 +2223,7 @@ Figure&nbsp;3.32: Boxplots.
 <span id="cb52-25"><a href="#cb52-25" aria-label="25"></a>               <span class="at">shape =</span> <span class="dv">18</span>) <span class="sc">+</span></span>
 <span id="cb52-26"><a href="#cb52-26" aria-label="26"></a>  <span class="fu">ggtitle</span>(<span class="st">"ViolinBox"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-violin-combos" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A plot labelled 'ViolinBox' with 'Mean welfare per Capita' on the y-axis (0-90) and 'Region' (7 categories) on the x-axis. Each region is represented by a rainbow coloured violin with a boxplot inside it.">
+<div id="fig-violin-combos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A plot labelled 'ViolinBox' with 'Mean welfare per Capita' on the y-axis (0-90) and 'Region' (7 categories) on the x-axis. Each region is represented by a rainbow coloured violin with a boxplot inside it." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-violin-combos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-violin-combos-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A plot labelled 'ViolinBox' with 'Mean welfare per Capita' on the y-axis (0-90) and 'Region' (7 categories) on the x-axis. Each region is represented by a rainbow coloured violin with a boxplot inside it.">
 </div>
@@ -2273,7 +2285,7 @@ Tip
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-label="1"></a><span class="fu">ggplot</span>(pip, <span class="fu">aes</span>(<span class="at">x =</span> gini, <span class="at">y =</span> welfare_mean)) <span class="sc">+</span></span>
 <span id="cb53-2"><a href="#cb53-2" aria-label="2"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-demo-point" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A scatterplot with gini (0.2-0.7) on the x-axis and welfare_mean (0-90) on the y-axis. The dots are solid black.">
+<div id="fig-demo-point" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatterplot with gini (0.2-0.7) on the x-axis and welfare_mean (0-90) on the y-axis. The dots are solid black." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-demo-point-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-demo-point-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A scatterplot with gini (0.2-0.7) on the x-axis and welfare_mean (0-90) on the y-axis. The dots are solid black.">
 </div>
@@ -2309,7 +2321,7 @@ Figure&nbsp;3.34: Scatterplot with geom_point().
 <span id="cb54-18"><a href="#cb54-18" aria-label="18"></a></span>
 <span id="cb54-19"><a href="#cb54-19" aria-label="19"></a>loess_plot <span class="sc">/</span> lm_plot <span class="sc">/</span> lm2_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-2-continuous" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Thre versions of a trend line trhough the scatterplot above with gini (0.2-0.7) on the x-axis and welfare_mean (0-90) on the y-axis. The dots are transparent black. The top plot 'Default: method = loess, formula = y~x' shows a wavy line through the points. The middle plot 'Linear: method = lm, formula = y~x' shows a straight line. The bottom plot 'Quadratic: method = lm, formula = y~x + I(x^2)' shows a smoothly curved line.">
+<div id="fig-2-continuous" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Thre versions of a trend line trhough the scatterplot above with gini (0.2-0.7) on the x-axis and welfare_mean (0-90) on the y-axis. The dots are transparent black. The top plot 'Default: method = loess, formula = y~x' shows a wavy line through the points. The middle plot 'Linear: method = lm, formula = y~x' shows a straight line. The bottom plot 'Quadratic: method = lm, formula = y~x + I(x^2)' shows a smoothly curved line." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-2-continuous-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-2-continuous-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Thre versions of a trend line trhough the scatterplot above with gini (0.2-0.7) on the x-axis and welfare_mean (0-90) on the y-axis. The dots are transparent black. The top plot 'Default: method = loess, formula = y~x' shows a wavy line through the points. The middle plot 'Linear: method = lm, formula = y~x' shows a straight line. The bottom plot 'Quadratic: method = lm, formula = y~x + I(x^2)' shows a smoothly curved line.">
 </div>
@@ -2367,7 +2379,7 @@ Tip
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2376,7 +2388,7 @@ Tip
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-40" class="callout-40-contents callout-collapse collapse">
+<div id="callout-41" class="callout-41-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>This fixes the random-number generator so that every time you run the simulation, you get the same random values. This is essential for reproducibility, especially in teaching materials.</li>
@@ -2420,7 +2432,7 @@ Tip
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-label="1"></a><span class="fu">ggplot</span>(simdat, <span class="fu">aes</span>(<span class="at">x =</span> score, <span class="at">y =</span> rating)) <span class="sc">+</span></span>
 <span id="cb60-2"><a href="#cb60-2" aria-label="2"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-over-plot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A point plot with score (0-100) on the xi-axis and rating (1-5) on the y-axis. Since there are only 5 scores, all of the points are bunched up on the same 5 lines and span nearly the whole x-axis range. This is difficult to read.">
+<div id="fig-over-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A point plot with score (0-100) on the xi-axis and rating (1-5) on the y-axis. Since there are only 5 scores, all of the points are bunched up on the same 5 lines and span nearly the whole x-axis range. This is difficult to read." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-over-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-over-plot-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A point plot with score (0-100) on the xi-axis and rating (1-5) on the y-axis. Since there are only 5 scores, all of the points are bunched up on the same 5 lines and span nearly the whole x-axis range. This is difficult to read.">
 </div>
@@ -2465,7 +2477,7 @@ Tip
 <span id="cb62-9"><a href="#cb62-9" aria-label="9"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">name =</span> <span class="st">"Score"</span>,</span>
 <span id="cb62-10"><a href="#cb62-10" aria-label="10"></a>                     <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-facet-plot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Five plots, one for each rating level, showing a histogram of the score distribution. The x-axis shows score ranging from 0 to 100 and the y-axis shows count ranging from 0 to 300. All plots show a normal distribution centered around 45, 50, 55, 50, and 45 for the ratings 1-5.">
+<div id="fig-facet-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Five plots, one for each rating level, showing a histogram of the score distribution. The x-axis shows score ranging from 0 to 100 and the y-axis shows count ranging from 0 to 300. All plots show a normal distribution centered around 45, 50, 55, 50, and 45 for the ratings 1-5." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-facet-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-facet-plot-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Five plots, one for each rating level, showing a histogram of the score distribution. The x-axis shows score ranging from 0 to 100 and the y-axis shows count ranging from 0 to 300. All plots show a normal distribution centered around 45, 50, 55, 50, and 45 for the ratings 1-5.">
 </div>
@@ -2497,7 +2509,7 @@ Figure&nbsp;3.37: A histogram with facets.
 ℹ Do you need to adjust the group aesthetic?</code></pre>
 </div>
 <div class="cell-output-display">
-<div id="fig-line-nogroup" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="An empty plot with month on the x-axis (Jan to Dec) and mean_score on the y-axis (about 44 to 55). The axes and gridlines are drawn but there is no line and there are no points.">
+<div id="fig-line-nogroup" class="quarto-float quarto-figure quarto-figure-center anchored" alt="An empty plot with month on the x-axis (Jan to Dec) and mean_score on the y-axis (about 44 to 55). The axes and gridlines are drawn but there is no line and there are no points." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-line-nogroup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-line-nogroup-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="An empty plot with month on the x-axis (Jan to Dec) and mean_score on the y-axis (about 44 to 55). The axes and gridlines are drawn but there is no line and there are no points.">
 </div>
@@ -2513,7 +2525,7 @@ Figure&nbsp;3.38: A line graph with no line.
 <span id="cb66-2"><a href="#cb66-2" aria-label="2"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
 <span id="cb66-3"><a href="#cb66-3" aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Month"</span>, <span class="at">y =</span> <span class="st">"Mean score"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-line" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A line graph with Month on the x-axis (Jan to Dec) and Mean score on the y-axis (about 44 to 55). A single black line rises fairly steadily from about 44 in January to about 55 in December, with a small dip from 52 in August to 51.5 in September.">
+<div id="fig-line" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A line graph with Month on the x-axis (Jan to Dec) and Mean score on the y-axis (about 44 to 55). A single black line rises fairly steadily from about 44 in January to about 55 in December, with a small dip from 52 in August to 51.5 in September." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="03-viz_files/figure-html/fig-line-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="A line graph with Month on the x-axis (Jan to Dec) and Mean score on the y-axis (about 44 to 55). A single black line rises fairly steadily from about 44 in January to about 55 in December, with a small dip from 52 in August to 51.5 in September.">
 </div>
@@ -2586,7 +2598,7 @@ Tip
 <li><p>The Driver operates the keyboard, implements the next small step, narrates what they are doing.</p></li>
 <li><p>The Navigator reviews in real time, thinks ahead, checks naming, design, and help pages, and catches mistakes and typos.</p></li>
 </ul>
-<p>For the final step in this chapter, we will create a report of data visualisations. You may need to refer back to <a href="02-reports.html" class="quarto-xref"><span>Chapter 2</span></a>) to help you complete these exercises. We’d also recommend you <a href="https://psyteachr.github.io/glossary/r#render" target="_blank" class="glossary" title="To create a file (usually an image or PDF) or widget from source code">render</a> at every step so that you can see how your output changes.</p>
+<p>For the final step in this chapter, we will create a report of data visualisations. You may need to refer back to <a href="02-reports.html" class="quarto-xref"><span>Chapter 2</span></a> to help you complete these exercises. We’d also recommend you <a href="https://psyteachr.github.io/glossary/r#render" target="_blank" class="glossary" title="To create a file (usually an image or PDF) or widget from source code">render</a> at every step so that you can see how your output changes.</p>
 <div class="activity callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
